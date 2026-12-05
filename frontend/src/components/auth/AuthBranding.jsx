@@ -10,11 +10,11 @@ const AuthBranding = () => {
       {logo ? (
         <img src={logo} alt={siteName} className="h-10 w-auto max-w-[160px] object-contain" />
       ) : (
-        <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center">
-          <HomeIcon className="w-6 h-6 text-white" />
+        <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary-hover rounded-xl flex items-center justify-center">
+          <HomeIcon className="w-6 h-6 text-on-primary" />
         </div>
       )}
-      <span className="text-xl font-bold text-gray-900">{siteName}</span>
+      <span className="text-xl font-bold text-text">{siteName}</span>
     </Link>
   );
 };

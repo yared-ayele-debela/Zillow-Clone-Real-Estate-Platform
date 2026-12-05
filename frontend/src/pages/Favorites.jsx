@@ -53,7 +53,7 @@ const Favorites = () => {
   if (!isAuthenticated) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 px-4 py-3 rounded">
+        <div className="bg-warning-soft border border-warning text-warning px-4 py-3 rounded">
           Please <Link to="/login" className="underline">login</Link> to view your favorites.
         </div>
       </div>
@@ -63,7 +63,7 @@ const Favorites = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
       </div>
     );
   }
@@ -71,7 +71,7 @@ const Favorites = () => {
   if (error) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <div className="bg-red-50 border border-red-400 text-red-700 px-4 py-3 rounded">
+        <div className="bg-danger-soft border border-danger text-danger px-4 py-3 rounded">
           {error}
         </div>
       </div>
@@ -81,18 +81,18 @@ const Favorites = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">My Favorites</h1>
-        <p className="text-gray-600 mt-2">
+        <h1 className="text-3xl font-bold text-text">My Favorites</h1>
+        <p className="text-text-muted mt-2">
           {pagination.total} {pagination.total === 1 ? 'property' : 'properties'} saved
         </p>
       </div>
 
       {favorites.length === 0 ? (
-        <div className="bg-white rounded-lg shadow p-12 text-center">
-          <p className="text-gray-500 text-lg mb-4">You haven't saved any properties yet.</p>
+        <div className="bg-surface rounded-lg shadow p-12 text-center">
+          <p className="text-text-muted text-lg mb-4">You haven't saved any properties yet.</p>
           <Link
             to="/properties"
-            className="inline-block bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700"
+            className="inline-block bg-primary text-on-primary px-6 py-2 rounded-md hover:bg-primary-hover"
           >
             Browse Properties
           </Link>
@@ -105,7 +105,7 @@ const Favorites = () => {
                 <PropertyCard property={property} />
                 <button
                   onClick={() => handleRemoveFavorite(property.id)}
-                  className="absolute top-2 right-2 bg-white rounded-full p-2 shadow-lg hover:bg-red-50 text-red-500"
+                  className="absolute top-2 right-2 bg-surface rounded-full p-2 shadow-lg hover:bg-danger-soft text-danger"
                   title="Remove from favorites"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -126,7 +126,7 @@ const Favorites = () => {
               <button
                 onClick={() => fetchFavorites(pagination.current_page - 1)}
                 disabled={pagination.current_page === 1}
-                className="px-4 py-2 border rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+                className="px-4 py-2 border rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-bg"
               >
                 Previous
               </button>
@@ -148,8 +148,8 @@ const Favorites = () => {
                       onClick={() => fetchFavorites(page)}
                       className={`px-4 py-2 border rounded ${
                         pagination.current_page === page
-                          ? 'bg-indigo-600 text-white'
-                          : 'hover:bg-gray-50'
+                          ? 'bg-primary text-on-primary'
+                          : 'hover:bg-bg'
                       }`}
                     >
                       {page}
@@ -160,7 +160,7 @@ const Favorites = () => {
               <button
                 onClick={() => fetchFavorites(pagination.current_page + 1)}
                 disabled={pagination.current_page === pagination.last_page}
-                className="px-4 py-2 border rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+                className="px-4 py-2 border rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-bg"
               >
                 Next
               </button>

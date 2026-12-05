@@ -17,9 +17,9 @@ const PropertyCard = ({
     : DEFAULT_PROPERTY_IMAGE;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 border border-gray-100">
+    <div className="bg-surface rounded-xl shadow-sm overflow-hidden hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 border border-border">
       <Link to={`/properties/${propertySlug(property)}`}>
-        <div className="relative h-48 bg-gray-200">
+        <div className="relative h-48 bg-surface-2">
           <img
             src={imageUrl}
             alt={property.title}
@@ -30,7 +30,7 @@ const PropertyCard = ({
             }}
           />
           {property.is_featured && (
-            <span className="absolute top-2 left-2 bg-yellow-400 text-yellow-900 px-2 py-1 rounded text-xs font-semibold">
+            <span className="absolute top-2 left-2 bg-warning-fill text-inverse px-2 py-1 rounded text-xs font-semibold">
               Featured
             </span>
           )}
@@ -45,20 +45,20 @@ const PropertyCard = ({
               type="button"
               className={`inline-flex items-center rounded-full border px-2 py-1 text-[11px] font-medium backdrop-blur-sm transition-colors ${
                 isSelectedForCompare
-                  ? 'border-indigo-600 bg-indigo-600/90 text-white shadow-sm'
-                  : 'border-white/70 bg-black/30 text-white hover:bg-black/40'
+                  ? 'border-primary bg-primary text-on-primary shadow-sm'
+                  : 'border-border bg-overlay text-inverse hover:bg-overlay'
               }`}
               onClick={onCompareToggle}
             >
               <span
                 className={`mr-1 inline-flex h-3 w-3 items-center justify-center rounded-[3px] border ${
                   isSelectedForCompare
-                    ? 'border-white bg-white'
-                    : 'border-white/70 bg-transparent'
+                    ? 'border-border bg-surface'
+                    : 'border-border bg-transparent'
                 }`}
               >
                 {isSelectedForCompare && (
-                  <span className="block h-2 w-2 rounded-[2px] bg-indigo-600" />
+                  <span className="block h-2 w-2 rounded-[2px] bg-primary" />
                 )}
               </span>
               <Squares2X2Icon className="mr-1 h-3 w-3" />
@@ -75,12 +75,12 @@ const PropertyCard = ({
 
       <div className="p-4">
         <Link to={`/properties/${propertySlug(property)}`}>
-          <h3 className="text-lg font-semibold text-gray-900 mb-2 hover:text-indigo-600 transition-colors">
+          <h3 className="text-lg font-semibold text-text mb-2 hover:text-primary transition-colors">
             {property.title}
           </h3>
         </Link>
 
-        <div className="flex items-center text-gray-600 mb-2">
+        <div className="flex items-center text-text-muted mb-2">
           <MapPinIcon className="w-4 h-4 mr-1" />
           <span className="text-sm">
             {property.address}, {property.city}, {property.state} {property.zip_code}
@@ -88,20 +88,20 @@ const PropertyCard = ({
         </div>
 
         <div className="flex items-center justify-between mb-3">
-          <span className="text-2xl font-bold text-indigo-600">
+          <span className="text-2xl font-bold text-primary">
             {property.formatted_price || `$${Number(property.price).toLocaleString()}`}
           </span>
-          <span className="text-sm text-gray-500 capitalize">{property.status.replace('_', ' ')}</span>
+          <span className="text-sm text-text-muted capitalize">{property.status.replace('_', ' ')}</span>
         </div>
 
         {(property.virtual_tour_url || property.video_tour_url) && (
-          <div className="mb-2 inline-flex items-center rounded-full bg-indigo-50 text-indigo-700 px-2 py-1 text-[11px] font-medium">
+          <div className="mb-2 inline-flex items-center rounded-full bg-primary-soft text-primary px-2 py-1 text-[11px] font-medium">
             <PlayCircleIcon className="w-3 h-3 mr-1" />
             Virtual tour available
           </div>
         )}
 
-        <div className="flex items-center gap-4 text-sm text-gray-600 border-t pt-3">
+        <div className="flex items-center gap-4 text-sm text-text-muted border-t pt-3">
           {property.bedrooms && (
             <span>
               <strong>{property.bedrooms}</strong> Bed{property.bedrooms !== 1 ? 's' : ''}
@@ -121,7 +121,7 @@ const PropertyCard = ({
 
         {property.property_type && (
           <div className="mt-2">
-            <span className="inline-block bg-white text-gray-700 text-xs px-2 py-1 rounded capitalize">
+            <span className="inline-block bg-surface text-text text-xs px-2 py-1 rounded capitalize">
               {property.property_type}
             </span>
           </div>
@@ -131,7 +131,7 @@ const PropertyCard = ({
           <div className="mt-3 text-sm">
             <Link
               to={`/agents/${property.user.id}`}
-              className="text-indigo-600 hover:text-indigo-600"
+              className="text-primary hover:text-primary"
             >
               Listed by {property.user.name}
             </Link>

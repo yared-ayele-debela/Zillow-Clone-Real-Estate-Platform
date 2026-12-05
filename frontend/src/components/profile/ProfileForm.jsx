@@ -105,19 +105,19 @@ const ProfileForm = () => {
   };
 
   return (
-    <div className="bg-white shadow rounded-lg">
+    <div className="bg-surface shadow rounded-lg">
       <div className="px-4 py-5 sm:p-6">
-        <h1 className="text-2xl font-bold text-gray-900 mb-6">Profile Settings</h1>
+        <h1 className="text-2xl font-bold text-text mb-6">Profile Settings</h1>
 
-        <div className="border-b border-gray-200 mb-6">
+        <div className="border-b border-border mb-6">
           <nav className="-mb-px flex space-x-8">
             <button
               type="button"
               onClick={() => setActiveTab('profile')}
               className={`${
                 activeTab === 'profile'
-                  ? 'border-indigo-500 text-indigo-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-text-muted hover:text-text hover:border-border'
               } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}
             >
               Profile
@@ -127,8 +127,8 @@ const ProfileForm = () => {
               onClick={() => setActiveTab('password')}
               className={`${
                 activeTab === 'password'
-                  ? 'border-indigo-500 text-indigo-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-text-muted hover:text-text hover:border-border'
               } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}
             >
               Change Password
@@ -137,13 +137,13 @@ const ProfileForm = () => {
         </div>
 
         {error && (
-          <div className="mb-4 bg-red-50 border border-red-400 text-red-700 px-4 py-3 rounded">
+          <div className="mb-4 bg-danger-soft border border-danger text-danger px-4 py-3 rounded">
             {error}
           </div>
         )}
 
         {success && (
-          <div className="mb-4 bg-green-50 border border-green-400 text-green-700 px-4 py-3 rounded">
+          <div className="mb-4 bg-success-soft border border-success text-success px-4 py-3 rounded">
             {success}
           </div>
         )}
@@ -151,13 +151,13 @@ const ProfileForm = () => {
         {activeTab === 'profile' && (
           <form onSubmit={handleSubmitProfile(onProfileSubmit)} className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Avatar</label>
+              <label className="block text-sm font-medium text-text mb-2">Avatar</label>
               <div
                 {...getRootProps()}
                 className={`border-2 border-dashed rounded-lg p-6 text-center cursor-pointer ${
                   isDragActive
-                    ? 'border-indigo-500 bg-indigo-50'
-                    : 'border-gray-300 hover:border-gray-400'
+                    ? 'border-primary bg-primary-soft'
+                    : 'border-border hover:border-border'
                 }`}
               >
                 <input {...getInputProps()} />
@@ -168,13 +168,13 @@ const ProfileForm = () => {
                     className="mx-auto h-24 w-24 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="mx-auto h-24 w-24 rounded-full bg-gray-200 flex items-center justify-center">
-                    <span className="text-gray-400 text-4xl">
+                  <div className="mx-auto h-24 w-24 rounded-full bg-surface-2 flex items-center justify-center">
+                    <span className="text-text-muted text-4xl">
                       {user?.name?.charAt(0)?.toUpperCase()}
                     </span>
                   </div>
                 )}
-                <p className="mt-2 text-sm text-gray-600">
+                <p className="mt-2 text-sm text-text-muted">
                   {isDragActive ? 'Drop the image here' : 'Drag & drop an image here, or click to select'}
                 </p>
               </div>
@@ -182,18 +182,18 @@ const ProfileForm = () => {
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Full Name</label>
+                <label className="block text-sm font-medium text-text">Full Name</label>
                 <input
                   {...registerProfile('name', { required: 'Name is required' })}
                   type="text"
-                  className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full border border-border rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
                 />
                 {profileErrors.name && (
-                  <p className="mt-1 text-sm text-red-600">{profileErrors.name.message}</p>
+                  <p className="mt-1 text-sm text-danger">{profileErrors.name.message}</p>
                 )}
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Email</label>
+                <label className="block text-sm font-medium text-text">Email</label>
                 <input
                   {...registerProfile('email', {
                     required: 'Email is required',
@@ -203,36 +203,36 @@ const ProfileForm = () => {
                     },
                   })}
                   type="email"
-                  className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full border border-border rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
                 />
                 {profileErrors.email && (
-                  <p className="mt-1 text-sm text-red-600">{profileErrors.email.message}</p>
+                  <p className="mt-1 text-sm text-danger">{profileErrors.email.message}</p>
                 )}
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Phone</label>
+                <label className="block text-sm font-medium text-text">Phone</label>
                 <input
                   {...registerProfile('phone')}
                   type="tel"
-                  className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                  className="mt-1 block w-full border border-border rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
                 />
               </div>
               {user?.role === 'agent' && (
                 <>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700">Company Name</label>
+                    <label className="block text-sm font-medium text-text">Company Name</label>
                     <input
                       {...registerProfile('company_name')}
                       type="text"
-                      className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                      className="mt-1 block w-full border border-border rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700">License Number</label>
+                    <label className="block text-sm font-medium text-text">License Number</label>
                     <input
                       {...registerProfile('license_number')}
                       type="text"
-                      className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                      className="mt-1 block w-full border border-border rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
                     />
                   </div>
                 </>
@@ -240,11 +240,11 @@ const ProfileForm = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">Bio</label>
+              <label className="block text-sm font-medium text-text">Bio</label>
               <textarea
                 {...registerProfile('bio')}
                 rows={4}
-                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                className="mt-1 block w-full border border-border rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
               />
             </div>
 
@@ -252,7 +252,7 @@ const ProfileForm = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
+                className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-on-primary bg-primary hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-50"
               >
                 {isLoading ? 'Updating...' : 'Update Profile'}
               </button>
@@ -263,22 +263,22 @@ const ProfileForm = () => {
         {activeTab === 'password' && (
           <form onSubmit={handleSubmitPassword(onPasswordSubmit)} className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700">Current Password</label>
+              <label className="block text-sm font-medium text-text">Current Password</label>
               <input
                 {...registerPassword('current_password', {
                   required: 'Current password is required',
                 })}
                 type="password"
-                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                className="mt-1 block w-full border border-border rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
               />
               {passwordErrors.current_password && (
-                <p className="mt-1 text-sm text-red-600">
+                <p className="mt-1 text-sm text-danger">
                   {passwordErrors.current_password.message}
                 </p>
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700">New Password</label>
+              <label className="block text-sm font-medium text-text">New Password</label>
               <input
                 {...registerPassword('password', {
                   required: 'Password is required',
@@ -288,24 +288,24 @@ const ProfileForm = () => {
                   },
                 })}
                 type="password"
-                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                className="mt-1 block w-full border border-border rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
               />
               {passwordErrors.password && (
-                <p className="mt-1 text-sm text-red-600">{passwordErrors.password.message}</p>
+                <p className="mt-1 text-sm text-danger">{passwordErrors.password.message}</p>
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700">Confirm New Password</label>
+              <label className="block text-sm font-medium text-text">Confirm New Password</label>
               <input
                 {...registerPassword('password_confirmation', {
                   required: 'Please confirm your password',
                   validate: (value) => value === password || 'Passwords do not match',
                 })}
                 type="password"
-                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                className="mt-1 block w-full border border-border rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
               />
               {passwordErrors.password_confirmation && (
-                <p className="mt-1 text-sm text-red-600">
+                <p className="mt-1 text-sm text-danger">
                   {passwordErrors.password_confirmation.message}
                 </p>
               )}
@@ -314,7 +314,7 @@ const ProfileForm = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
+                className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-on-primary bg-primary hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-50"
               >
                 {isLoading ? 'Changing...' : 'Change Password'}
               </button>

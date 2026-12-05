@@ -7,15 +7,16 @@ const PaymentHistory = () => {
   const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [pagination, setPagination] = useState({});
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
-    fetchPayments();
-  }, []);
+    fetchPayments(page);
+  }, [page]);
 
-  const fetchPayments = async () => {
+  const fetchPayments = async (requestedPage = page) => {
     try {
       setLoading(true);
-      const data = await paymentService.getPaymentHistory();
+      const data = await paymentService.getPaymentHistory({ page: requestedPage });
       setPayments(data.data || []);
       setPagination(data);
     } catch (err) {
@@ -41,6 +42,7 @@ const PaymentHistory = () => {
 
   const downloadInvoice = (payment) => {
     // Generate invoice HTML
+    const textColor = getComputedStyle(document.documentElement).getPropertyValue('--text').trim();
     const invoiceHTML = `
       <!DOCTYPE html>
       <html>
@@ -48,7 +50,8 @@ const PaymentHistory = () => {
         <title>Invoice #${payment.id}</title>
         <style>
           body { font-family: Arial, sans-serif; padding: 20px; }
-          .header { border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 20px; }
+          body { color: ${textColor}; }
+          .header { border-bottom: 2px solid ${textColor}; padding-bottom: 20px; margin-bottom: 20px; }
           .details { margin: 20px 0; }
           .total { font-size: 18px; font-weight: bold; margin-top: 20px; }
         </style>
@@ -85,65 +88,65 @@ const PaymentHistory = () => {
   const getStatusColor = (status) => {
     switch (status) {
       case 'completed':
-        return 'bg-emerald-100 text-emerald-700';
+        return 'bg-success-soft text-success';
       case 'pending':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-warning-soft text-warning';
       case 'failed':
-        return 'bg-red-100 text-red-800';
+        return 'bg-danger-soft text-danger';
       case 'refunded':
-        return 'bg-white text-gray-900';
+        return 'bg-surface text-text';
       default:
-        return 'bg-white text-gray-900';
+        return 'bg-surface text-text';
     }
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-bg flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading payment history...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
+          <p className="mt-4 text-text-muted">Loading payment history...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-bg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Payment History</h1>
+        <h1 className="text-3xl font-bold text-text mb-8">Payment History</h1>
 
         {payments.length === 0 ? (
-          <div className="bg-white rounded-lg shadow p-12 text-center">
-            <p className="text-gray-500">No payments found</p>
+          <div className="bg-surface rounded-lg shadow p-12 text-center">
+            <p className="text-text-muted">No payments found</p>
           </div>
         ) : (
-          <div className="bg-white rounded-lg shadow overflow-hidden">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+          <div className="bg-surface rounded-lg shadow overflow-hidden">
+            <table className="min-w-full divide-y divide-border">
+              <thead className="bg-bg">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Type</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Property</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Amount</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase">Date</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase">Type</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase">Property</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase">Amount</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase">Status</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase">Actions</th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-surface divide-y divide-border">
                 {payments.map((payment) => (
                   <tr key={payment.id}>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-text">
                       {new Date(payment.created_at).toLocaleDateString()}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-text">
                       {payment.type.replace('_', ' ')}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-text">
                       {payment.property ? (
                         <Link
                           to={`/properties/${payment.property.uuid || payment.property.id}`}
-                          className="text-indigo-600 hover:text-indigo-600"
+                          className="text-primary hover:text-primary"
                         >
                           {payment.property.title}
                         </Link>
@@ -151,7 +154,7 @@ const PaymentHistory = () => {
                         'N/A'
                       )}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-text">
                       ${payment.amount.toFixed(2)}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -167,7 +170,7 @@ const PaymentHistory = () => {
                       <div className="flex gap-2">
                         <button
                           onClick={() => downloadInvoice(payment)}
-                          className="text-indigo-600 hover:text-indigo-600"
+                          className="text-primary hover:text-primary"
                           title="Download Invoice"
                         >
                           <ArrowDownTrayIcon className="h-5 w-5" />
@@ -175,7 +178,7 @@ const PaymentHistory = () => {
                         {payment.status === 'completed' && (
                           <button
                             onClick={() => handleRefund(payment.id)}
-                            className="text-red-600 hover:text-red-900 text-sm"
+                            className="text-danger hover:text-danger text-sm"
                           >
                             Request Refund
                           </button>
@@ -195,14 +198,11 @@ const PaymentHistory = () => {
             {Array.from({ length: pagination.last_page }, (_, i) => i + 1).map((page) => (
               <button
                 key={page}
-                onClick={() => {
-                  // Would need to add page parameter
-                  console.log('Page:', page);
-                }}
+                onClick={() => setPage(page)}
                 className={`px-4 py-2 border rounded ${
                   pagination.current_page === page
-                    ? 'bg-indigo-600 text-white'
-                    : 'hover:bg-gray-50'
+                    ? 'bg-primary text-on-primary'
+                    : 'hover:bg-bg'
                 }`}
               >
                 {page}

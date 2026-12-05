@@ -90,25 +90,25 @@ const FeaturedListing = () => {
   const canFeature = limits?.can_feature_listing !== false;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-bg">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Feature Your Property</h1>
+        <h1 className="text-3xl font-bold text-text mb-8">Feature Your Property</h1>
 
         {limits && !canFeature && (
-          <div className="mb-6 bg-amber-50 border border-amber-400 text-amber-800 px-4 py-3 rounded">
+          <div className="mb-6 bg-warning-soft border border-warning text-warning px-4 py-3 rounded">
             You have reached your featured listing limit ({limits.current_featured_listings} / {limits.max_featured_listings}).
             <Link to="/subscription" className="ml-2 underline font-medium">Upgrade your plan</Link> to feature more properties.
           </div>
         )}
 
-        <div className="bg-white rounded-lg shadow p-6 mb-6">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">Select Property</h2>
+        <div className="bg-surface rounded-lg shadow p-6 mb-6">
+          <h2 className="text-xl font-semibold text-text mb-4">Select Property</h2>
           {properties.length === 0 ? (
             <div className="text-center py-8">
-              <p className="text-gray-500 mb-4">You don't have any properties yet.</p>
+              <p className="text-text-muted mb-4">You don't have any properties yet.</p>
               <Link
                 to="/properties/new"
-                className="inline-block px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+                className="inline-block px-4 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover"
               >
                 Create Your First Property
               </Link>
@@ -121,8 +121,8 @@ const FeaturedListing = () => {
                   onClick={() => setSelectedProperty(property)}
                   className={`p-4 border-2 rounded-lg text-left transition ${
                     selectedProperty?.id === property.id
-                      ? 'border-indigo-600 bg-indigo-50'
-                      : 'border-gray-200 hover:border-gray-300'
+                      ? 'border-primary bg-primary-soft'
+                      : 'border-border hover:border-border'
                   }`}
                 >
                   <div className="flex items-start gap-4">
@@ -140,15 +140,15 @@ const FeaturedListing = () => {
                       }}
                     />
                     <div className="flex-1">
-                      <h3 className="font-medium text-gray-900">{property.title}</h3>
-                      <p className="text-sm text-gray-600 mt-1">
+                      <h3 className="font-medium text-text">{property.title}</h3>
+                      <p className="text-sm text-text-muted mt-1">
                         {property.address}, {property.city}
                       </p>
-                      <p className="text-sm font-semibold text-indigo-600 mt-1">
+                      <p className="text-sm font-semibold text-primary mt-1">
                         ${property.price?.toLocaleString()}
                       </p>
                       {property.is_featured && (
-                        <span className="inline-flex items-center gap-1 mt-2 text-xs text-yellow-600">
+                        <span className="inline-flex items-center gap-1 mt-2 text-xs text-warning">
                           <StarIcon className="h-4 w-4" />
                           Currently Featured
                         </span>
@@ -162,8 +162,8 @@ const FeaturedListing = () => {
         </div>
 
         {selectedProperty && (
-          <div className="bg-white rounded-lg shadow p-6 mb-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Select Duration</h2>
+          <div className="bg-surface rounded-lg shadow p-6 mb-6">
+            <h2 className="text-xl font-semibold text-text mb-4">Select Duration</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {packages.map((option) => (
                 <button
@@ -171,13 +171,13 @@ const FeaturedListing = () => {
                   onClick={() => setSelectedPackageId(option.id)}
                   className={`p-4 border-2 rounded-lg text-center transition ${
                     selectedPackageId === option.id
-                      ? 'border-indigo-600 bg-indigo-50'
-                      : 'border-gray-200 hover:border-gray-300'
+                      ? 'border-primary bg-primary-soft'
+                      : 'border-border hover:border-border'
                   }`}
                 >
-                  <p className="font-semibold text-gray-900">{option.name}</p>
-                  <p className="text-sm text-gray-500">{option.duration_days} days</p>
-                  <p className="text-2xl font-bold text-indigo-600 mt-2">
+                  <p className="font-semibold text-text">{option.name}</p>
+                  <p className="text-sm text-text-muted">{option.duration_days} days</p>
+                  <p className="text-2xl font-bold text-primary mt-2">
                     ${option.price}
                   </p>
                 </button>
@@ -187,23 +187,23 @@ const FeaturedListing = () => {
         )}
 
         {selectedProperty && (
-          <div className="bg-white rounded-lg shadow p-6">
+          <div className="bg-surface rounded-lg shadow p-6">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-xl font-semibold text-gray-900">Payment Summary</h2>
-                <p className="text-sm text-gray-600 mt-1">
+                <h2 className="text-xl font-semibold text-text">Payment Summary</h2>
+                <p className="text-sm text-text-muted mt-1">
                   Feature "{selectedProperty.title}" for {selectedPackage?.duration_days || 0} days
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-sm text-gray-600">Total</p>
-                <p className="text-2xl font-bold text-indigo-600">${selectedPackage?.price || 0}</p>
+                <p className="text-sm text-text-muted">Total</p>
+                <p className="text-2xl font-bold text-primary">${selectedPackage?.price || 0}</p>
               </div>
             </div>
             <button
               onClick={handleFeatureRequest}
               disabled={loading || !canFeature}
-              className="w-full bg-indigo-600 text-white py-3 px-4 rounded-md hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-primary text-on-primary py-3 px-4 rounded-md hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? 'Processing...' : !canFeature ? 'Featured limit reached — Upgrade to add more' : 'Proceed to Payment'}
             </button>

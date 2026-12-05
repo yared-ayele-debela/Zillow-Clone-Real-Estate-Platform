@@ -61,7 +61,7 @@ Route::get('/reviews', [ReviewController::class, 'index']);
 Route::get('/subscription-plans', [PaymentConfigController::class, 'plans']);
 Route::get('/featured-packages', [PaymentConfigController::class, 'featuredPackages']);
 
-// Public web settings (site name, logo, favicon)
+// Public web settings (site identity, logo, favicon, and brand colors)
 Route::get('/web-settings', [WebSettingsController::class, 'publicSettings']);
 
 // Stripe Webhook (must be public, no auth middleware)

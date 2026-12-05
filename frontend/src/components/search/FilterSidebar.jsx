@@ -180,17 +180,17 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
-      <div className="absolute inset-0 bg-black bg-opacity-50" onClick={onClose}></div>
+      <div className="absolute inset-0 bg-overlay" onClick={onClose}></div>
       <div className="relative min-h-full flex items-start justify-center p-4 md:p-8">
-        <div className="relative w-full max-w-6xl bg-white rounded-xl shadow-xl border border-gray-200 max-h-[90vh] overflow-y-auto">
-        <div className="sticky top-0 bg-white border-b px-6 py-4 flex items-center justify-between z-10 rounded-t-xl">
-          <h2 className="text-xl font-semibold text-gray-900 flex items-center">
+        <div className="relative w-full max-w-6xl bg-surface rounded-xl shadow-xl border border-border max-h-[90vh] overflow-y-auto">
+        <div className="sticky top-0 bg-surface border-b px-6 py-4 flex items-center justify-between z-10 rounded-t-xl">
+          <h2 className="text-xl font-semibold text-text flex items-center">
             <FunnelIcon className="w-5 h-5 mr-2" />
             Filters
           </h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600"
+            className="text-text-muted hover:text-text-muted"
           >
             <XMarkIcon className="w-6 h-6" />
           </button>
@@ -200,7 +200,7 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {/* Property Type */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-text mb-2">
               Property Type
             </label>
             <div className="space-y-2">
@@ -212,14 +212,14 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
                     value={type}
                     checked={filters.property_type === type}
                     onChange={(e) => handleFilterChange('property_type', e.target.value)}
-                    className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                    className="rounded border-border text-primary focus:ring-primary"
                   />
-                  <span className="ml-2 text-sm text-gray-700 capitalize">{type}</span>
+                  <span className="ml-2 text-sm text-text capitalize">{type}</span>
                 </label>
               ))}
               <button
                 onClick={() => handleFilterChange('property_type', '')}
-                className="text-xs text-indigo-600 hover:text-indigo-800"
+                className="text-xs text-primary hover:text-primary"
               >
                 Clear
               </button>
@@ -228,7 +228,7 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
 
           {/* Status */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-text mb-2">
               Status
             </label>
             <div className="space-y-2">
@@ -240,16 +240,16 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
                     value={status}
                     checked={filters.status === status}
                     onChange={(e) => handleFilterChange('status', e.target.value)}
-                    className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                    className="rounded border-border text-primary focus:ring-primary"
                   />
-                  <span className="ml-2 text-sm text-gray-700 capitalize">
+                  <span className="ml-2 text-sm text-text capitalize">
                     {status.replace('_', ' ')}
                   </span>
                 </label>
               ))}
               <button
                 onClick={() => handleFilterChange('status', '')}
-                className="text-xs text-indigo-600 hover:text-indigo-800"
+                className="text-xs text-primary hover:text-primary"
               >
                 Clear
               </button>
@@ -258,7 +258,7 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
 
           {/* Price Range */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-text mb-2">
               Price Range
             </label>
             <div className="grid grid-cols-2 gap-4">
@@ -268,7 +268,7 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
                   placeholder="Min"
                   value={filters.min_price}
                   onChange={(e) => handleFilterChange('min_price', e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                 />
               </div>
               <div>
@@ -277,7 +277,7 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
                   placeholder="Max"
                   value={filters.max_price}
                   onChange={(e) => handleFilterChange('max_price', e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                 />
               </div>
             </div>
@@ -285,13 +285,13 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
 
           {/* Bedrooms */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-text mb-2">
               Bedrooms
             </label>
             <select
               value={filters.bedrooms}
               onChange={(e) => handleFilterChange('bedrooms', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+              className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
             >
               <option value="">Any</option>
               {filterOptions.bedroom_options?.map((beds) => (
@@ -304,13 +304,13 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
 
           {/* Bathrooms */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-text mb-2">
               Bathrooms
             </label>
             <select
               value={filters.bathrooms}
               onChange={(e) => handleFilterChange('bathrooms', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+              className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
             >
               <option value="">Any</option>
               {filterOptions.bathroom_options?.map((baths) => (
@@ -323,7 +323,7 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
 
           {/* Square Feet */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-text mb-2">
               Square Feet
             </label>
             <div className="grid grid-cols-2 gap-4">
@@ -332,21 +332,21 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
                 placeholder="Min"
                 value={filters.min_square_feet}
                 onChange={(e) => handleFilterChange('min_square_feet', e.target.value)}
-                className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
               />
               <input
                 type="number"
                 placeholder="Max"
                 value={filters.max_square_feet}
                 onChange={(e) => handleFilterChange('max_square_feet', e.target.value)}
-                className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
               />
             </div>
           </div>
 
           {/* Year Built */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-text mb-2">
               Year Built
             </label>
             <div className="grid grid-cols-2 gap-4">
@@ -355,21 +355,21 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
                 placeholder="Min"
                 value={filters.min_year_built}
                 onChange={(e) => handleFilterChange('min_year_built', e.target.value)}
-                className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
               />
               <input
                 type="number"
                 placeholder="Max"
                 value={filters.max_year_built}
                 onChange={(e) => handleFilterChange('max_year_built', e.target.value)}
-                className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
               />
             </div>
           </div>
 
           {/* Location */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-text mb-2">
               City
             </label>
             <input
@@ -377,18 +377,18 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
               value={filters.city}
               onChange={(e) => handleFilterChange('city', e.target.value)}
               placeholder="Enter city"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+              className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-text mb-2">
               State
             </label>
             <select
               value={filters.state}
               onChange={(e) => handleFilterChange('state', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+              className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
             >
               <option value="">Any State</option>
               {filterOptions.states?.map((state) => (
@@ -402,13 +402,13 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
           {/* Amenities */}
           {filterOptions.amenities && Object.keys(filterOptions.amenities).length > 0 && (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-text mb-2">
                 Amenities
               </label>
               <div className="max-h-48 overflow-y-auto space-y-2">
                 {Object.entries(filterOptions.amenities).map(([category, amenities]) => (
                   <div key={category} className="mb-4">
-                    <h4 className="text-xs font-semibold text-gray-500 uppercase mb-2">
+                    <h4 className="text-xs font-semibold text-text-muted uppercase mb-2">
                       {category}
                     </h4>
                     {amenities.map((amenity) => (
@@ -417,9 +417,9 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
                           type="checkbox"
                           checked={filters.amenities?.includes(amenity.id)}
                           onChange={() => handleAmenityToggle(amenity.id)}
-                          className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                          className="rounded border-border text-primary focus:ring-primary"
                         />
-                        <span className="ml-2 text-sm text-gray-700">{amenity.name}</span>
+                        <span className="ml-2 text-sm text-text">{amenity.name}</span>
                       </label>
                     ))}
                   </div>
@@ -435,24 +435,24 @@ const FilterSidebar = ({ isOpen, onClose, onApplyFilters }) => {
                 type="checkbox"
                 checked={filters.featured}
                 onChange={(e) => handleFilterChange('featured', e.target.checked)}
-                className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                className="rounded border-border text-primary focus:ring-primary"
               />
-              <span className="ml-2 text-sm text-gray-700">Featured Properties Only</span>
+              <span className="ml-2 text-sm text-text">Featured Properties Only</span>
             </label>
           </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="sticky bottom-0 bg-white border-t pt-4 pb-4 flex items-center justify-end gap-2">
+          <div className="sticky bottom-0 bg-surface border-t pt-4 pb-4 flex items-center justify-end gap-2">
             <button
               onClick={handleResetFilters}
-              className="bg-gray-200 text-gray-700 py-2 px-4 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-500"
+              className="bg-surface-2 text-text py-2 px-4 rounded-md hover:bg-surface-2 focus:outline-none focus:ring-2 focus:ring-border"
             >
               Reset Filters
             </button>
             <button
               onClick={handleApplyFilters}
-              className="bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="bg-primary text-on-primary py-2 px-4 rounded-md hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary"
             >
               Apply Filters
             </button>

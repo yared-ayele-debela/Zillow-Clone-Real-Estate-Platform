@@ -1,29 +1,31 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useState, useEffect } from 'react';
 import { HeartIcon } from '@heroicons/react/24/outline';
 import { HeartIcon as HeartIconSolid } from '@heroicons/react/24/solid';
 import { favoriteService } from '../../services/favoriteService';
 import useAuthStore from '../../store/authStore';
 
-const FavoriteButton = ({ propertyId, savesCount = 0, onToggle }) => {
+const FavoriteButton = ({ propertyId, savesCount = 0, isFavorite: isFavoriteProp, onToggle }) => {
   const { isAuthenticated } = useAuthStore();
   const [isFavorite, setIsFavorite] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [currentSavesCount, setCurrentSavesCount] = useState(savesCount);
 
-  useEffect(() => {
-    if (isAuthenticated && propertyId) {
-      checkFavoriteStatus();
-    }
-  }, [isAuthenticated, propertyId]);
-
-  const checkFavoriteStatus = async () => {
+  const checkFavoriteStatus = useCallback(async () => {
     try {
       const response = await favoriteService.checkFavorite(propertyId);
       setIsFavorite(response.is_favorite);
     } catch (error) {
       console.error('Failed to check favorite status:', error);
     }
-  };
+  }, [propertyId]);
+
+  useEffect(() => {
+    if (typeof isFavoriteProp === 'boolean') {
+      setIsFavorite(isFavoriteProp);
+    } else if (isAuthenticated && propertyId) {
+      checkFavoriteStatus();
+    }
+  }, [isAuthenticated, propertyId, isFavoriteProp, checkFavoriteStatus]);
 
   const handleToggle = async (e) => {
     e.preventDefault();
@@ -42,7 +44,7 @@ const FavoriteButton = ({ propertyId, savesCount = 0, onToggle }) => {
       setCurrentSavesCount(response.saves_count);
       
       if (onToggle) {
-        onToggle(response.is_favorite);
+        onToggle(propertyId, response.is_favorite);
       }
     } catch (error) {
       console.error('Failed to toggle favorite:', error);
@@ -56,7 +58,7 @@ const FavoriteButton = ({ propertyId, savesCount = 0, onToggle }) => {
     return (
       <button
         onClick={handleToggle}
-        className="flex items-center gap-1 text-gray-600 hover:text-red-500 transition-colors"
+        className="flex items-center gap-1 text-text-muted hover:text-danger transition-colors"
         title="Login to save favorites"
       >
         <HeartIcon className="w-5 h-5" />
@@ -71,8 +73,8 @@ const FavoriteButton = ({ propertyId, savesCount = 0, onToggle }) => {
       disabled={isLoading}
       className={`flex items-center gap-1 transition-colors ${
         isFavorite
-          ? 'text-red-500 hover:text-red-600'
-          : 'text-gray-600 hover:text-red-500'
+          ? 'text-danger hover:text-danger'
+          : 'text-text-muted hover:text-danger'
       } ${isLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
       title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
     >

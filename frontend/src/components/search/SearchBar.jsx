@@ -114,7 +114,7 @@ const SearchBar = ({ onSearch, className = '' }) => {
     <div className={`relative ${className}`} ref={searchRef}>
       <div className="relative">
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <MagnifyingGlassIcon className="h-5 w-5 text-gray-400" />
+          <MagnifyingGlassIcon className="h-5 w-5 text-text-muted" />
         </div>
         <input
           type="text"
@@ -123,14 +123,14 @@ const SearchBar = ({ onSearch, className = '' }) => {
           onKeyPress={handleKeyPress}
           onFocus={() => searchQuery.length >= 2 && setShowSuggestions(true)}
           placeholder="Search by location, property type, or keywords..."
-          className="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+          className="block w-full pl-10 pr-10 py-3 border border-border rounded-lg leading-5 bg-surface placeholder-text-muted focus:outline-none focus:placeholder-text-muted focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm"
         />
         {searchQuery && (
           <button
             onClick={handleClear}
             className="absolute inset-y-0 right-0 pr-3 flex items-center"
           >
-            <XMarkIcon className="h-5 w-5 text-gray-400 hover:text-gray-600" />
+            <XMarkIcon className="h-5 w-5 text-text-muted hover:text-text-muted" />
           </button>
         )}
       </div>
@@ -139,21 +139,21 @@ const SearchBar = ({ onSearch, className = '' }) => {
       {showSuggestions && suggestions.length > 0 && (
         <div
           ref={suggestionsRef}
-          className="absolute z-50 mt-1 w-full bg-white shadow-lg max-h-60 rounded-md py-1 text-base ring-1 ring-black ring-opacity-5 overflow-auto focus:outline-none sm:text-sm"
+          className="absolute z-50 mt-1 w-full bg-surface shadow-lg max-h-60 rounded-md py-1 text-base ring-1 ring-border ring-opacity-5 overflow-auto focus:outline-none sm:text-sm"
         >
           {suggestions.map((suggestion, index) => (
             <button
               key={index}
               onClick={() => handleSuggestionClick(suggestion)}
-              className="w-full text-left px-4 py-2 hover:bg-indigo-50 hover:text-indigo-900 cursor-pointer"
+              className="w-full text-left px-4 py-2 hover:bg-primary-soft hover:text-primary cursor-pointer"
             >
               <div className="flex items-center">
                 <span className="font-medium">{suggestion.label}</span>
-                <span className="ml-2 text-xs text-gray-500 capitalize">
+                <span className="ml-2 text-xs text-text-muted capitalize">
                   {suggestion.type.replace('_', ' ')}
                 </span>
                 {suggestion.count && (
-                  <span className="ml-auto text-xs text-gray-400">
+                  <span className="ml-auto text-xs text-text-muted">
                     {suggestion.count} properties
                   </span>
                 )}

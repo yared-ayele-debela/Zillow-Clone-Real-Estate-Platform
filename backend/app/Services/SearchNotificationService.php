@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\SavedSearch;
 use App\Models\Property;
+use App\Models\Notification;
 use App\Services\PropertySearchService;
 use App\Services\NotificationService;
 use Illuminate\Support\Facades\Log;
@@ -38,7 +39,7 @@ class SearchNotificationService
     public function checkNewMatches(SavedSearch $savedSearch): array
     {
         $filters = $savedSearch->filters;
-        
+
         // Add filter to only get properties created after last notification
         if ($savedSearch->last_notified_at) {
             $filters['created_after'] = $savedSearch->last_notified_at->toDateTimeString();
@@ -49,7 +50,7 @@ class SearchNotificationService
 
         // Build query with filters
         $query = $this->searchService->buildSearchQuery($filters);
-        
+
         // Filter by created_at if specified
         if (isset($filters['created_after'])) {
             $query->where('created_at', '>', $filters['created_after']);
@@ -58,8 +59,9 @@ class SearchNotificationService
         $newProperties = $query->limit(10)->get();
 
         if ($newProperties->count() > 0) {
-            $this->sendNotification($savedSearch, $newProperties);
-            $savedSearch->update(['last_notified_at' => now()]);
+            if ($this->sendNotification($savedSearch, $newProperties)) {
+                $savedSearch->update(['last_notified_at' => now()]);
+            }
         }
 
         return $newProperties->toArray();
@@ -68,7 +70,7 @@ class SearchNotificationService
     /**
      * Send in-app (and optionally email) notification for new matches.
      */
-    protected function sendNotification(SavedSearch $savedSearch, $properties): void
+    protected function sendNotification(SavedSearch $savedSearch, $properties): bool
     {
         $user = $savedSearch->user;
         $count = $properties->count();
@@ -84,6 +86,15 @@ class SearchNotificationService
             'saved_search_name' => $savedSearch->name,
             'property_ids' => $properties->pluck('id')->values()->all(),
             'count' => $count,
+            'details' => [
+                'Saved search' => $savedSearch->name,
+                'New matches' => $count,
+            ],
+            'properties' => $properties->map(fn (Property $property) => [
+                'title' => $property->title,
+                'price' => $property->formatted_price,
+                'url' => rtrim(config('app.frontend_url'), '/').'/properties/'.($property->uuid ?: $property->id),
+            ])->all(),
         ];
 
         try {
@@ -96,11 +107,15 @@ class SearchNotificationService
                 $first?->id,
                 $savedSearch->email_notifications
             );
+
+            return true;
         } catch (\Exception $e) {
             Log::error('Failed to send search notification', [
                 'saved_search_id' => $savedSearch->id,
                 'error' => $e->getMessage(),
             ]);
+
+            return false;
         }
     }
 
@@ -116,7 +131,7 @@ class SearchNotificationService
 
         foreach ($properties as $property) {
             $priceHistory = $property->price_history ?? [];
-            
+
             if (count($priceHistory) < 2) {
                 continue; // Need at least 2 entries to detect price drop
             }
@@ -140,16 +155,41 @@ class SearchNotificationService
 
         foreach ($users as $user) {
             try {
-                // TODO: Create a Mailable class for price drop notifications
-                Log::info('Price drop notification', [
-                    'property_id' => $property->id,
-                    'user_id' => $user->id,
-                    'old_price' => $oldPrice,
-                    'new_price' => $newPrice,
-                ]);
+                $alreadyNotified = Notification::query()
+                    ->where('user_id', $user->id)
+                    ->where('property_id', $property->id)
+                    ->where('type', 'price_drop')
+                    ->get(['data'])
+                    ->contains(fn (Notification $notification) => (float) ($notification->data['old_price'] ?? 0) === $oldPrice
+                        && (float) ($notification->data['new_price'] ?? 0) === $newPrice);
 
-                // In production, you would send an email:
-                // Mail::to($user->email)->send(new PriceDropMail($property, $oldPrice, $newPrice));
+                if ($alreadyNotified) {
+                    continue;
+                }
+
+                $this->notificationService->send(
+                    $user,
+                    'price_drop',
+                    'Price drop on a saved property',
+                    sprintf(
+                        '%s has dropped in price from %s to %s.',
+                        $property->title,
+                        '$'.number_format($oldPrice, 2),
+                        '$'.number_format($newPrice, 2)
+                    ),
+                    [
+                        'old_price' => $oldPrice,
+                        'new_price' => $newPrice,
+                        'details' => [
+                            'Property' => $property->title,
+                            'Previous price' => '$'.number_format($oldPrice, 2),
+                            'New price' => '$'.number_format($newPrice, 2),
+                        ],
+                        'action_url' => rtrim(config('app.frontend_url'), '/').'/properties/'.($property->uuid ?: $property->id),
+                    ],
+                    $property->id,
+                    true
+                );
             } catch (\Exception $e) {
                 Log::error('Failed to send price drop notification', [
                     'property_id' => $property->id,

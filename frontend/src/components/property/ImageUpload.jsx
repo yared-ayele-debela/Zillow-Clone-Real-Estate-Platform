@@ -94,18 +94,18 @@ const ImageUpload = ({ images = [], onImagesChange, onReorder, onSetPrimary, onD
         {...getRootProps()}
         className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors ${
           isDragActive
-            ? 'border-indigo-500 bg-indigo-50'
-            : 'border-gray-300 hover:border-gray-400 bg-gray-50'
+            ? 'border-primary bg-primary-soft'
+            : 'border-border hover:border-border bg-bg'
         }`}
       >
         <input {...getInputProps()} />
-        <PhotoIcon className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-        <p className="text-gray-600 mb-2">
+        <PhotoIcon className="mx-auto h-12 w-12 text-text-muted mb-4" />
+        <p className="text-text-muted mb-2">
           {isDragActive
             ? 'Drop the images here'
             : 'Drag & drop images here, or click to select'}
         </p>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-text-muted">
           PNG, JPG, GIF up to 5MB (max 20 images)
         </p>
       </div>
@@ -118,7 +118,7 @@ const ImageUpload = ({ images = [], onImagesChange, onReorder, onSetPrimary, onD
             return (
               <div
                 key={image.id}
-                className="relative group bg-gray-100 rounded-lg overflow-hidden aspect-square"
+                className="relative group bg-surface-2 rounded-lg overflow-hidden aspect-square"
               >
                 {imageUrl ? (
                   <img
@@ -127,27 +127,27 @@ const ImageUpload = ({ images = [], onImagesChange, onReorder, onSetPrimary, onD
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-gray-400">
+                  <div className="w-full h-full flex items-center justify-center text-text-muted">
                     <PhotoIcon className="w-12 h-12" />
                   </div>
                 )}
 
                 {/* Primary Badge */}
                 {image.is_primary && (
-                  <div className="absolute top-2 left-2 bg-yellow-400 text-yellow-900 px-2 py-1 rounded text-xs font-semibold flex items-center gap-1">
+                  <div className="absolute top-2 left-2 bg-warning-fill text-inverse px-2 py-1 rounded text-xs font-semibold flex items-center gap-1">
                     <StarIcon className="w-3 h-3" />
                     Primary
                   </div>
                 )}
 
                 {/* Overlay Controls */}
-                <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-200 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100">
+                <div className="absolute inset-0 bg-overlay bg-opacity-0 group-hover:bg-primary-soft transition-all duration-200 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100">
                   <button
                     onClick={() => handleSetPrimary(image.id)}
                     className={`p-2 rounded ${
                       image.is_primary
-                        ? 'bg-yellow-400 text-yellow-900'
-                        : 'bg-white text-gray-700 hover:bg-gray-100'
+                        ? 'bg-warning-fill text-inverse'
+                        : 'bg-surface text-text hover:bg-surface-2'
                     }`}
                     title="Set as primary"
                   >
@@ -157,7 +157,7 @@ const ImageUpload = ({ images = [], onImagesChange, onReorder, onSetPrimary, onD
                   <button
                     onClick={() => handleMoveUp(index)}
                     disabled={index === 0}
-                    className="p-2 bg-white text-gray-700 rounded hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="p-2 bg-surface text-text rounded hover:bg-surface-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     title="Move up"
                   >
                     <ArrowUpIcon className="w-5 h-5" />
@@ -166,7 +166,7 @@ const ImageUpload = ({ images = [], onImagesChange, onReorder, onSetPrimary, onD
                   <button
                     onClick={() => handleMoveDown(index)}
                     disabled={index === images.length - 1}
-                    className="p-2 bg-white text-gray-700 rounded hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="p-2 bg-surface text-text rounded hover:bg-surface-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     title="Move down"
                   >
                     <ArrowDownIcon className="w-5 h-5" />
@@ -174,7 +174,7 @@ const ImageUpload = ({ images = [], onImagesChange, onReorder, onSetPrimary, onD
 
                   <button
                     onClick={() => handleDelete(image.id)}
-                    className="p-2 bg-red-500 text-white rounded hover:bg-red-600"
+                    className="p-2 bg-danger-fill text-inverse rounded hover:bg-danger-fill"
                     title="Delete"
                   >
                     <XMarkIcon className="w-5 h-5" />
@@ -182,7 +182,7 @@ const ImageUpload = ({ images = [], onImagesChange, onReorder, onSetPrimary, onD
                 </div>
 
                 {/* Image Number */}
-                <div className="absolute bottom-2 right-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded text-xs">
+                <div className="absolute bottom-2 right-2 bg-overlay text-inverse px-2 py-1 rounded text-xs">
                   {index + 1}
                 </div>
               </div>
@@ -193,8 +193,8 @@ const ImageUpload = ({ images = [], onImagesChange, onReorder, onSetPrimary, onD
 
       {uploading && (
         <div className="text-center py-4">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600 mx-auto"></div>
-          <p className="mt-2 text-sm text-gray-600">Uploading images...</p>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
+          <p className="mt-2 text-sm text-text-muted">Uploading images...</p>
         </div>
       )}
     </div>

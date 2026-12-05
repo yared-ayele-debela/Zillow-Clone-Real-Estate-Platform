@@ -29,9 +29,9 @@ const PriceHistoryChart = ({ priceHistory = [] }) => {
 
   if (chartData.length === 0) {
     return (
-      <div className="bg-white rounded-lg shadow p-6">
+      <div className="bg-surface rounded-lg shadow p-6">
         <h2 className="text-xl font-semibold mb-4">Price History</h2>
-        <div className="h-64 flex items-center justify-center text-gray-500">
+        <div className="h-64 flex items-center justify-center text-text-muted">
           <p>No price history available</p>
         </div>
       </div>
@@ -42,13 +42,13 @@ const PriceHistoryChart = ({ priceHistory = [] }) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
       return (
-        <div className="bg-white p-3 border border-gray-200 rounded shadow-lg">
+        <div className="bg-surface p-3 border border-border rounded shadow-lg">
           <p className="font-semibold">{data.date}</p>
-          <p className="text-indigo-600">
+          <p className="text-primary">
             Price: ${data.price.toLocaleString()}
           </p>
           {data.change !== 0 && (
-            <p className={data.change > 0 ? 'text-green-600' : 'text-red-600'}>
+            <p className={data.change > 0 ? 'text-success' : 'text-danger'}>
               Change: {data.change > 0 ? '+' : ''}
               {data.change.toLocaleString()} ({data.changePercent > 0 ? '+' : ''}
               {data.changePercent}%)
@@ -69,22 +69,22 @@ const PriceHistoryChart = ({ priceHistory = [] }) => {
   ];
 
   return (
-    <div className="bg-white rounded-lg shadow p-6">
+    <div className="bg-surface rounded-lg shadow p-6">
       <h2 className="text-xl font-semibold mb-4">Price History</h2>
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={chartData} margin={{ top: 5, right: 20, bottom: 5, left: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
             <XAxis
               dataKey="date"
-              stroke="#6b7280"
+              stroke="var(--text-muted)"
               style={{ fontSize: '12px' }}
               angle={-45}
               textAnchor="end"
               height={60}
             />
             <YAxis
-              stroke="#6b7280"
+              stroke="var(--text-muted)"
               style={{ fontSize: '12px' }}
               domain={yAxisDomain}
               tickFormatter={(value) => `$${(value / 1000).toFixed(0)}k`}
@@ -93,9 +93,9 @@ const PriceHistoryChart = ({ priceHistory = [] }) => {
             <Line
               type="monotone"
               dataKey="price"
-              stroke="#4f46e5"
+              stroke="var(--primary)"
               strokeWidth={2}
-              dot={{ fill: '#4f46e5', r: 4 }}
+              dot={{ fill: 'var(--primary)', r: 4 }}
               activeDot={{ r: 6 }}
             />
           </LineChart>
@@ -105,25 +105,25 @@ const PriceHistoryChart = ({ priceHistory = [] }) => {
         <div className="mt-4 pt-4 border-t">
           <div className="grid grid-cols-2 gap-4 text-sm">
             <div>
-              <span className="text-gray-600">First Listed: </span>
+              <span className="text-text-muted">First Listed: </span>
               <span className="font-semibold">
                 ${chartData[0].price.toLocaleString()}
               </span>
             </div>
             <div>
-              <span className="text-gray-600">Current Price: </span>
-              <span className="font-semibold text-indigo-600">
+              <span className="text-text-muted">Current Price: </span>
+              <span className="font-semibold text-primary">
                 ${chartData[chartData.length - 1].price.toLocaleString()}
               </span>
             </div>
             {chartData.length > 1 && (
               <div className="col-span-2">
-                <span className="text-gray-600">Total Change: </span>
+                <span className="text-text-muted">Total Change: </span>
                 <span
                   className={`font-semibold ${
                     chartData[chartData.length - 1].price >= chartData[0].price
-                      ? 'text-green-600'
-                      : 'text-red-600'
+                      ? 'text-success'
+                      : 'text-danger'
                   }`}
                 >
                   {chartData[chartData.length - 1].price >= chartData[0].price ? '+' : ''}

@@ -3,9 +3,13 @@
 namespace App\Services;
 
 use App\Events\NotificationCreated;
+use App\Mail\PlatformNotificationMail;
+use App\Models\EmailSetting;
 use App\Models\Notification;
+use App\Models\Payment;
 use App\Models\User;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class NotificationService
 {
@@ -21,27 +25,126 @@ class NotificationService
         ?int $propertyId = null,
         bool $sendEmail = false
     ): Notification {
-        $notification = $this->sendInApp($user, $type, $title, $message, $data, $propertyId);
-
         if ($sendEmail) {
             $this->sendEmail($user, $title, $message, $data);
         }
 
-        return $notification;
+        return $this->sendInApp($user, $type, $title, $message, $data, $propertyId);
     }
 
     /**
-     * Log email notification dispatch (extend with Mailables as needed).
+     * Deliver a notification email using the configured mail transport.
      */
     public function sendEmail(User $user, string $title, string $message, ?array $data = null): void
     {
-        Log::info('Email notification dispatch', [
-            'user_id' => $user->id,
-            'email' => $user->email,
-            'title' => $title,
-            'message' => $message,
-            'data' => $data,
+        if (! $user->email) {
+            throw new \InvalidArgumentException('Cannot send an email notification to a user without an email address.');
+        }
+
+        $mailer = $this->configureMailer();
+
+        Mail::mailer($mailer)
+            ->to($user->email, $user->name)
+            ->send(new PlatformNotificationMail($title, $message, $data ?? []));
+    }
+
+    /**
+     * Send a payment confirmation once, regardless of whether the API or Stripe
+     * webhook confirms the payment first.
+     */
+    public function sendPaymentConfirmation(Payment $payment): void
+    {
+        $claimed = Payment::query()
+            ->whereKey($payment->getKey())
+            ->whereNull('confirmation_email_sent_at')
+            ->update([
+                'confirmation_email_sent_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+        if (! $claimed) {
+            return;
+        }
+
+        $payment->loadMissing(['user', 'property']);
+        $details = [
+            'Payment' => '#'.$payment->id,
+            'Type' => str_replace('_', ' ', ucfirst($payment->type)),
+            'Amount' => strtoupper($payment->currency).' '.number_format((float) $payment->amount, 2),
+            'Status' => ucfirst($payment->status),
+        ];
+
+        if ($payment->transaction_id) {
+            $details['Transaction'] = $payment->transaction_id;
+        }
+
+        if ($payment->property) {
+            $details['Property'] = $payment->property->title;
+        }
+
+        $data = [
+            'details' => $details,
+            'action_url' => rtrim(config('app.frontend_url'), '/').'/payments/history',
+        ];
+
+        try {
+            $this->sendEmail(
+                $payment->user,
+                'Payment confirmed',
+                'Your payment has been successfully confirmed.',
+                $data
+            );
+        } catch (Throwable $exception) {
+            Payment::query()
+                ->whereKey($payment->getKey())
+                ->whereNotNull('confirmation_email_sent_at')
+                ->update([
+                    'confirmation_email_sent_at' => null,
+                    'updated_at' => now(),
+                ]);
+
+            throw $exception;
+        }
+    }
+
+    /**
+     * Apply the admin-configured SMTP settings to a dedicated runtime mailer.
+     */
+    protected function configureMailer(): string
+    {
+        $settings = EmailSetting::query()->first();
+        if (! $settings) {
+            return config('mail.default');
+        }
+
+        $transport = match ($settings->mail_driver) {
+            'smtp', 'mailgun' => 'smtp',
+            'ses' => 'ses',
+            'postmark' => 'postmark',
+            default => throw new \InvalidArgumentException(
+                'Unsupported configured mail driver: '.$settings->mail_driver
+            ),
+        };
+
+        $mailerConfig = config('mail.mailers.'.$transport);
+        if ($transport === 'smtp') {
+            $mailerConfig = array_merge($mailerConfig, [
+                'url' => null,
+                'host' => $settings->mail_host,
+                'port' => (int) $settings->mail_port,
+                'username' => $settings->mail_username,
+                'password' => $settings->mail_password,
+            ]);
+        }
+
+        config([
+            'mail.mailers.notification_delivery' => $mailerConfig,
+            'mail.from.address' => $settings->mail_from_address,
+            'mail.from.name' => $settings->mail_from_name,
         ]);
+        Mail::purge('notification_delivery');
+
+        return 'notification_delivery';
     }
 
     /**

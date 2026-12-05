@@ -19,12 +19,12 @@ const PageHero = ({
   children,
 }) => {
   return (
-    <div className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 text-white">
+    <div className="bg-gradient-to-br from-primary to-primary-hover text-on-primary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         {backLink && (
           <Link
             to={backLink.to}
-            className="inline-flex items-center gap-2 text-indigo-100 hover:text-white text-sm font-medium mb-6 transition-colors"
+            className="inline-flex items-center gap-2 text-on-primary hover:opacity-80 text-sm font-medium mb-6 transition-opacity"
           >
             <ArrowLeftIcon className="w-4 h-4" />
             {backLink.label}
@@ -44,7 +44,7 @@ const PageHero = ({
             </h1>
             {subtitle && (
               <p
-                className={`mt-2 sm:mt-3 text-indigo-100 text-base sm:text-lg ${
+                className={`mt-2 sm:mt-3 text-on-primary text-base sm:text-lg ${
                   centered ? '' : 'max-w-xl'
                 }`}
               >
@@ -53,7 +53,7 @@ const PageHero = ({
             )}
           </div>
           {badge && !centered && (
-            <p className="text-indigo-200 text-sm font-medium shrink-0">
+            <p className="text-on-primary text-sm font-medium shrink-0">
               {badge}
             </p>
           )}

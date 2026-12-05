@@ -112,7 +112,7 @@ const SavedSearches = () => {
   if (!isAuthenticated) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 px-4 py-3 rounded">
+        <div className="bg-warning-soft border border-warning text-warning px-4 py-3 rounded">
           Please <Link to="/login" className="underline">login</Link> to view your saved searches.
         </div>
       </div>
@@ -122,7 +122,7 @@ const SavedSearches = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
       </div>
     );
   }
@@ -130,7 +130,7 @@ const SavedSearches = () => {
   if (error) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <div className="bg-red-50 border border-red-400 text-red-700 px-4 py-3 rounded">
+        <div className="bg-danger-soft border border-danger text-danger px-4 py-3 rounded">
           {error}
         </div>
       </div>
@@ -140,18 +140,18 @@ const SavedSearches = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Saved Searches</h1>
-        <p className="text-gray-600 mt-2">
+        <h1 className="text-3xl font-bold text-text">Saved Searches</h1>
+        <p className="text-text-muted mt-2">
           {savedSearches.length} {savedSearches.length === 1 ? 'search' : 'searches'} saved
         </p>
       </div>
 
       {savedSearches.length === 0 ? (
-        <div className="bg-white rounded-lg shadow p-12 text-center">
-          <p className="text-gray-500 text-lg mb-4">You haven't saved any searches yet.</p>
+        <div className="bg-surface rounded-lg shadow p-12 text-center">
+          <p className="text-text-muted text-lg mb-4">You haven't saved any searches yet.</p>
           <Link
             to="/properties"
-            className="inline-block bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700"
+            className="inline-block bg-primary text-on-primary px-6 py-2 rounded-md hover:bg-primary-hover"
           >
             Browse Properties
           </Link>
@@ -161,7 +161,7 @@ const SavedSearches = () => {
           {savedSearches.map((savedSearch) => (
             <div
               key={savedSearch.id}
-              className="bg-white rounded-lg shadow p-6 hover:shadow-lg transition-shadow"
+              className="bg-surface rounded-lg shadow p-6 hover:shadow-lg transition-shadow"
             >
               <div className="flex items-start justify-between">
                 <div className="flex-1">
@@ -171,7 +171,7 @@ const SavedSearches = () => {
                         type="text"
                         value={editName}
                         onChange={(e) => setEditName(e.target.value)}
-                        className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                        className="flex-1 px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                         onKeyPress={(e) => {
                           if (e.key === 'Enter') {
                             handleSaveEdit(savedSearch.id);
@@ -180,19 +180,19 @@ const SavedSearches = () => {
                       />
                       <button
                         onClick={() => handleSaveEdit(savedSearch.id)}
-                        className="px-3 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+                        className="px-3 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover"
                       >
                         Save
                       </button>
                       <button
                         onClick={handleCancelEdit}
-                        className="px-3 py-2 border border-gray-300 rounded-md hover:bg-gray-50"
+                        className="px-3 py-2 border border-border rounded-md hover:bg-bg"
                       >
                         Cancel
                       </button>
                     </div>
                   ) : (
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                    <h3 className="text-lg font-semibold text-text mb-2">
                       {savedSearch.name}
                     </h3>
                   )}
@@ -205,7 +205,7 @@ const SavedSearches = () => {
                       return (
                         <span
                           key={key}
-                          className="px-2 py-1 bg-gray-100 text-gray-700 rounded text-sm"
+                          className="px-2 py-1 bg-surface-2 text-text rounded text-sm"
                         >
                           {key}: {Array.isArray(value) ? value.join(', ') : value}
                         </span>
@@ -213,7 +213,7 @@ const SavedSearches = () => {
                     })}
                   </div>
 
-                  <div className="flex items-center gap-4 text-sm text-gray-600">
+                  <div className="flex items-center gap-4 text-sm text-text-muted">
                     <span>
                       Created: {new Date(savedSearch.created_at).toLocaleDateString()}
                     </span>
@@ -228,10 +228,10 @@ const SavedSearches = () => {
                 <div className="flex items-center gap-2 ml-4">
                   <button
                     onClick={() => handleToggleNotifications(savedSearch)}
-                    className={`p-2 rounded hover:bg-gray-100 ${
+                    className={`p-2 rounded hover:bg-surface-2 ${
                       savedSearch.email_notifications
-                        ? 'text-indigo-600'
-                        : 'text-gray-400'
+                        ? 'text-primary'
+                        : 'text-text-muted'
                     }`}
                     title={
                       savedSearch.email_notifications
@@ -247,14 +247,14 @@ const SavedSearches = () => {
                   </button>
                   <button
                     onClick={() => handleStartEdit(savedSearch)}
-                    className="p-2 rounded hover:bg-gray-100 text-gray-600"
+                    className="p-2 rounded hover:bg-surface-2 text-text-muted"
                     title="Edit name"
                   >
                     <PencilIcon className="w-5 h-5" />
                   </button>
                   <button
                     onClick={() => handleDelete(savedSearch.id)}
-                    className="p-2 rounded hover:bg-red-50 text-red-600"
+                    className="p-2 rounded hover:bg-danger-soft text-danger"
                     title="Delete"
                   >
                     <TrashIcon className="w-5 h-5" />
@@ -265,7 +265,7 @@ const SavedSearches = () => {
               <div className="mt-4 pt-4 border-t">
                 <button
                   onClick={() => handleRunSearch(savedSearch)}
-                  className="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700"
+                  className="bg-primary text-on-primary px-4 py-2 rounded-md hover:bg-primary-hover"
                 >
                   Run Search
                 </button>

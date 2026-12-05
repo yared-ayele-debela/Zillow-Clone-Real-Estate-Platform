@@ -18,8 +18,8 @@ const ImageGallery = ({ images = [], propertyTitle = '' }) => {
 
   if (!images || images.length === 0) {
     return (
-      <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-        <div className="relative h-96 bg-gray-200">
+      <div className="bg-surface rounded-lg shadow-lg overflow-hidden">
+        <div className="relative h-96 bg-surface-2">
           <img
             src={DEFAULT_PROPERTY_IMAGE}
             alt={propertyTitle || 'No images available'}
@@ -64,10 +64,10 @@ const ImageGallery = ({ images = [], propertyTitle = '' }) => {
 
   return (
     <>
-      <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+      <div className="bg-surface rounded-lg shadow-lg overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-2">
           {/* Main Image */}
-          <div className="lg:col-span-3 relative h-96 bg-gray-200 group">
+          <div className="lg:col-span-3 relative h-96 bg-surface-2 group">
             <>
                 <img
                   src={imageUrl}
@@ -81,9 +81,9 @@ const ImageGallery = ({ images = [], propertyTitle = '' }) => {
                 />
                 <button
                   onClick={() => openLightbox(selectedIndex)}
-                  className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-opacity flex items-center justify-center"
+                  className="absolute inset-0 bg-transparent group-hover:bg-overlay transition-opacity flex items-center justify-center"
                 >
-                  <span className="text-white bg-black bg-opacity-50 px-3 py-1 rounded text-sm opacity-0 group-hover:opacity-100">
+                  <span className="text-inverse bg-overlay px-3 py-1 rounded text-sm opacity-0 group-hover:opacity-100">
                     Click to enlarge
                   </span>
                 </button>
@@ -94,24 +94,24 @@ const ImageGallery = ({ images = [], propertyTitle = '' }) => {
               <>
                 <button
                   onClick={prevImage}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 rounded-full p-2 shadow-lg transition-opacity"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 bg-surface hover:bg-primary-soft rounded-full p-2 shadow-lg transition-opacity"
                   aria-label="Previous image"
                 >
-                  <ChevronLeftIcon className="w-6 h-6 text-gray-800" />
+                  <ChevronLeftIcon className="w-6 h-6 text-text" />
                 </button>
                 <button
                   onClick={nextImage}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 rounded-full p-2 shadow-lg transition-opacity"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 bg-surface hover:bg-primary-soft rounded-full p-2 shadow-lg transition-opacity"
                   aria-label="Next image"
                 >
-                  <ChevronRightIcon className="w-6 h-6 text-gray-800" />
+                  <ChevronRightIcon className="w-6 h-6 text-text" />
                 </button>
               </>
             )}
 
             {/* Image Counter */}
             {images.length > 1 && (
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black bg-opacity-50 text-white px-3 py-1 rounded text-sm">
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-overlay text-inverse px-3 py-1 rounded text-sm">
                 {selectedIndex + 1} / {images.length}
               </div>
             )}
@@ -126,9 +126,9 @@ const ImageGallery = ({ images = [], propertyTitle = '' }) => {
                   <button
                     key={image.id || index}
                     onClick={() => setSelectedIndex(index)}
-                    className={`relative h-24 bg-gray-200 rounded overflow-hidden transition-all ${
+                    className={`relative h-24 bg-surface-2 rounded overflow-hidden transition-all ${
                       index === selectedIndex
-                        ? 'ring-2 ring-indigo-600 scale-105'
+                        ? 'ring-2 ring-primary scale-105'
                         : 'hover:opacity-75 hover:scale-105'
                     }`}
                   >
@@ -152,13 +152,13 @@ const ImageGallery = ({ images = [], propertyTitle = '' }) => {
       {/* Lightbox */}
       {isLightboxOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black bg-opacity-95 flex items-center justify-center"
+          className="fixed inset-0 z-50 bg-overlay flex items-center justify-center"
           onKeyDown={handleKeyDown}
           tabIndex={-1}
         >
           <button
             onClick={closeLightbox}
-            className="absolute top-4 right-4 text-white hover:text-gray-300 z-10"
+            className="absolute top-4 right-4 text-inverse hover:text-text-muted z-10"
             aria-label="Close lightbox"
           >
             <XMarkIcon className="w-8 h-8" />
@@ -168,14 +168,14 @@ const ImageGallery = ({ images = [], propertyTitle = '' }) => {
             <>
               <button
                 onClick={prevImage}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-gray-300 z-10"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-inverse hover:text-text-muted z-10"
                 aria-label="Previous image"
               >
                 <ChevronLeftIcon className="w-10 h-10" />
               </button>
               <button
                 onClick={nextImage}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-gray-300 z-10"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-inverse hover:text-text-muted z-10"
                 aria-label="Next image"
               >
                 <ChevronRightIcon className="w-10 h-10" />
@@ -206,7 +206,7 @@ const ImageGallery = ({ images = [], propertyTitle = '' }) => {
                     onClick={() => setLightboxIndex(index)}
                     className={`flex-shrink-0 w-20 h-20 rounded overflow-hidden border-2 ${
                       index === lightboxIndex
-                        ? 'border-white'
+                        ? 'border-border'
                         : 'border-transparent opacity-50 hover:opacity-75'
                     }`}
                   >
@@ -227,7 +227,7 @@ const ImageGallery = ({ images = [], propertyTitle = '' }) => {
 
           {/* Image Counter in Lightbox */}
           {images.length > 1 && (
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 text-white text-sm">
+            <div className="absolute top-4 left-1/2 -translate-x-1/2 text-inverse text-sm">
               {lightboxIndex + 1} / {images.length}
             </div>
           )}

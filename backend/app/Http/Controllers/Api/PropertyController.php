@@ -497,12 +497,11 @@ class PropertyController extends Controller
             ->where('type', 'inquiry')
             ->count();
 
-        // Get views over time (last 30 days)
-        // Note: This would require a views_log table for detailed tracking
-        // For now, we'll return the total views
         $viewsData = [
             'total' => $property->views,
-            'last_30_days' => $property->views, // Placeholder - would need tracking table
+            'last_30_days' => $property->viewEvents()
+                ->where('created_at', '>=', now()->subDays(30))
+                ->count(),
         ];
 
         // Get saves count

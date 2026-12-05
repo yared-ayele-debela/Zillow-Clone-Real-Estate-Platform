@@ -16,6 +16,7 @@ import SaveSearchModal from '../search/SaveSearchModal';
 import MapSearch from '../search/MapSearch';
 import useAuthStore from '../../store/authStore';
 import { propertySlug } from '../../utils/propertyRoute';
+import { favoriteService } from '../../services/favoriteService';
 
 const PROPERTY_TYPES = [
   { value: 'house', label: 'House' },
@@ -79,6 +80,7 @@ const PropertyList = () => {
   const [areaFilterIds, setAreaFilterIds] = useState(null);
   const [selectedAreaName, setSelectedAreaName] = useState('');
   const [compareIds, setCompareIds] = useState([]);
+  const [favoriteIds, setFavoriteIds] = useState(() => new Set());
 
   const activeFilterCount = countActiveFilters(searchParams);
 
@@ -119,9 +121,45 @@ const PropertyList = () => {
     fetchProperties(page, params);
   }, [searchParams, fetchProperties, viewMode]);
 
-  const handleFavoriteToggle = (propertyId) => {
-    // TODO: Implement favorite toggle
-    console.log('Toggle favorite for property:', propertyId);
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setFavoriteIds(new Set());
+      return;
+    }
+
+    let cancelled = false;
+
+    Promise.all(
+      properties.map(async (property) => {
+        const id = propertySlug(property);
+        try {
+          const response = await favoriteService.checkFavorite(id);
+          return response.is_favorite ? id : null;
+        } catch (error) {
+          return null;
+        }
+      })
+    ).then((ids) => {
+      if (!cancelled) {
+        setFavoriteIds(new Set(ids.filter(Boolean)));
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [properties, isAuthenticated]);
+
+  const handleFavoriteToggle = (propertyId, isFavorite) => {
+    setFavoriteIds((current) => {
+      const next = new Set(current);
+      if (isFavorite) {
+        next.add(propertyId);
+      } else {
+        next.delete(propertyId);
+      }
+      return next;
+    });
   };
 
   const handleCompareToggle = (propertyId) => {
@@ -195,25 +233,25 @@ const PropertyList = () => {
   if (isLoading && properties.length === 0) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="bg-red-50 border border-red-400 text-red-700 px-4 py-3 rounded">
+      <div className="bg-danger-soft border border-danger text-danger px-4 py-3 rounded">
         {error}
       </div>
     );
   }
 
   const inputClass =
-    'w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500';
-  const labelClass = 'block text-xs font-medium text-gray-500 uppercase tracking-wide mb-1';
+    'w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder-text-muted transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
+  const labelClass = 'block text-xs font-medium text-text-muted uppercase tracking-wide mb-1';
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-bg">
       {/* <PageHero
         title="Browse Properties"
         subtitle="Find your perfect home. Search listings, filter by criteria, and explore on the map."
@@ -224,21 +262,21 @@ const PropertyList = () => {
         {/* Toolbar */}
         <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-3">
-            <h2 className="text-lg font-semibold text-gray-900 sm:text-xl">
+            <h2 className="text-lg font-semibold text-text sm:text-xl">
               Results
-              <span className="ml-2 text-gray-500 font-normal">
+              <span className="ml-2 text-text-muted font-normal">
                 {pagination.total !== undefined ? `(${pagination.total})` : ''}
               </span>
             </h2>
             <button
               type="button"
               onClick={() => setFiltersOpen((o) => !o)}
-              className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 lg:hidden"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-text shadow-sm hover:bg-bg lg:hidden"
             >
               <FunnelIcon className="h-4 w-4" />
               Filters
               {activeFilterCount > 0 && (
-                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-indigo-100 px-1.5 text-xs font-semibold text-indigo-700">
+                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary-soft px-1.5 text-xs font-semibold text-primary">
                   {activeFilterCount}
                 </span>
               )}
@@ -269,12 +307,12 @@ const PropertyList = () => {
               <option value="saves_desc">Most saved</option>
             </select>
 
-            <div className="flex rounded-lg border border-gray-300 bg-white p-0.5 shadow-sm" role="group" aria-label="View mode">
+            <div className="flex rounded-lg border border-border bg-surface p-0.5 shadow-sm" role="group" aria-label="View mode">
               <button
                 type="button"
                 onClick={() => setViewMode('split')}
                 className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                  viewMode === 'split' ? 'bg-indigo-600 text-white shadow' : 'text-gray-600 hover:bg-gray-100'
+                  viewMode === 'split' ? 'bg-primary text-on-primary shadow' : 'text-text-muted hover:bg-surface-2'
                 }`}
                 title="Map + List"
               >
@@ -285,7 +323,7 @@ const PropertyList = () => {
                 type="button"
                 onClick={() => setViewMode('list')}
                 className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                  viewMode === 'list' ? 'bg-indigo-600 text-white shadow' : 'text-gray-600 hover:bg-gray-100'
+                  viewMode === 'list' ? 'bg-primary text-on-primary shadow' : 'text-text-muted hover:bg-surface-2'
                 }`}
                 title="List only"
               >
@@ -298,7 +336,7 @@ const PropertyList = () => {
               <button
                 type="button"
                 onClick={() => navigate(`/compare?ids=${compareIds.join(',')}`)}
-                className="inline-flex items-center rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700"
+                className="inline-flex items-center rounded-lg bg-primary px-3 py-2 text-sm font-medium text-on-primary shadow-sm hover:bg-primary-hover"
               >
                 Compare ({compareIds.length})
               </button>
@@ -308,7 +346,7 @@ const PropertyList = () => {
               <button
                 type="button"
                 onClick={() => setShowSaveSearch(true)}
-                className="inline-flex items-center gap-2 rounded-lg border border-indigo-600 bg-white px-3 py-2 text-sm font-medium text-indigo-600 hover:bg-indigo-50"
+                className="inline-flex items-center gap-2 rounded-lg border border-primary bg-surface px-3 py-2 text-sm font-medium text-primary hover:bg-primary-soft"
               >
                 <MagnifyingGlassIcon className="h-4 w-4" />
                 Save search
@@ -319,18 +357,18 @@ const PropertyList = () => {
 
         {/* Filter panel (desktop: always visible or toggled; mobile: collapsible) */}
         <div
-          className={`mb-6 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-200 ${
+          className={`mb-6 overflow-hidden rounded-xl border border-border bg-surface shadow-sm transition-all duration-200 ${
             filtersOpen ? 'block' : 'hidden lg:block'
           }`}
         >
-          <div className="border-b border-gray-100 px-4 py-3 sm:px-6 flex items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold text-gray-900">Filters</h2>
+          <div className="border-b border-border px-4 py-3 sm:px-6 flex items-center justify-between gap-3">
+            <h2 className="text-sm font-semibold text-text">Filters</h2>
             <div className="flex items-center gap-2">
               {activeFilterCount > 0 && (
                 <button
                   type="button"
                   onClick={clearAllFilters}
-                  className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
+                  className="text-sm font-medium text-primary hover:text-primary"
                 >
                   Clear all
                 </button>
@@ -338,7 +376,7 @@ const PropertyList = () => {
               <button
                 type="button"
                 onClick={() => setFilterBodyExpanded((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-text shadow-sm hover:bg-bg"
                 aria-expanded={filterBodyExpanded}
               >
                 {filterBodyExpanded ? (
@@ -500,16 +538,16 @@ const PropertyList = () => {
                 />
               </div>
               <div className="flex items-end sm:col-span-2 lg:col-span-1">
-                <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 bg-gray-50/50 px-4 py-3 transition-colors hover:bg-gray-50">
+                <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-bg px-4 py-3 transition-colors hover:bg-bg">
                   <input
                     type="checkbox"
                     checked={searchParams.get('featured') === 'true'}
                     onChange={() =>
                       updateFilterParam('featured', searchParams.get('featured') === 'true' ? '' : 'true')
                     }
-                    className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                    className="h-4 w-4 rounded border-border text-primary focus:ring-primary"
                   />
-                  <span className="text-sm font-medium text-gray-700">Featured only</span>
+                  <span className="text-sm font-medium text-text">Featured only</span>
                 </label>
               </div>
             </div>
@@ -527,7 +565,7 @@ const PropertyList = () => {
               return (
                 <span
                   key={`${key}-${value}`}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 py-1.5 pl-3 pr-1.5 text-sm text-indigo-800"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft py-1.5 pl-3 pr-1.5 text-sm text-primary"
                 >
                   {label}
                   <button
@@ -538,7 +576,7 @@ const PropertyList = () => {
                       params.set('page', '1');
                       setSearchParams(params);
                     }}
-                    className="rounded-full p-0.5 text-indigo-600 hover:bg-indigo-100"
+                    className="rounded-full p-0.5 text-primary hover:bg-primary-soft"
                     aria-label={`Remove ${label}`}
                   >
                     <XMarkIcon className="h-4 w-4" />
@@ -562,8 +600,8 @@ const PropertyList = () => {
 
       {properties.length === 0 ? (
         <div className="text-center py-12">
-          <p className="text-gray-500 text-lg">No properties found</p>
-          <p className="text-gray-400 mt-2">Try adjusting your filters</p>
+          <p className="text-text-muted text-lg">No properties found</p>
+          <p className="text-text-muted mt-2">Try adjusting your filters</p>
         </div>
       ) : (
         <>
@@ -594,7 +632,7 @@ const PropertyList = () => {
 
             <div className={viewMode === 'split' ? 'xl:col-span-5' : ''}>
               {viewMode === 'split' && selectedAreaName && (
-                <div className="mb-3 px-3 py-2 rounded-md bg-indigo-50 text-indigo-700 text-sm font-medium">
+                <div className="mb-3 px-3 py-2 rounded-md bg-primary-soft text-primary text-sm font-medium">
                   Showing properties in: {selectedAreaName} ({displayedProperties.length})
                   <button
                     onClick={() => {
@@ -602,14 +640,14 @@ const PropertyList = () => {
                       setSelectedAreaName('');
                       setSelectedPropertyId(null);
                     }}
-                    className="ml-3 text-indigo-700 underline"
+                    className="ml-3 text-primary underline"
                   >
                     Remove Boundary
                   </button>
                 </div>
               )}
               {viewMode === 'split' && selectedAreaName && displayedProperties.length === 0 && (
-                <div className="mb-3 px-3 py-3 rounded-md bg-amber-50 text-amber-800 text-sm">
+                <div className="mb-3 px-3 py-3 rounded-md bg-warning-soft text-warning text-sm">
                   No properties found inside this selected boundary. Try another area.
                 </div>
               )}
@@ -623,12 +661,12 @@ const PropertyList = () => {
                 {displayedProperties.map((property) => (
                   <div
                     key={property.id}
-                    className={selectedPropertyId === property.id ? 'ring-2 ring-red-500 rounded-lg' : ''}
+                    className={selectedPropertyId === property.id ? 'ring-2 ring-danger rounded-lg' : ''}
                   >
                     <PropertyCard
                       property={property}
                       onFavoriteToggle={handleFavoriteToggle}
-                      isFavorite={false} // TODO: Get from favorites store
+                      isFavorite={favoriteIds.has(propertySlug(property))}
                       isSelectedForCompare={compareIds.includes(propertySlug(property))}
                       onCompareToggle={() => handleCompareToggle(propertySlug(property))}
                     />
@@ -648,7 +686,7 @@ const PropertyList = () => {
                 type="button"
                 onClick={() => handlePageChange(pagination.current_page - 1)}
                 disabled={pagination.current_page === 1}
-                className="inline-flex items-center rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-text shadow-sm hover:bg-bg disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Previous
               </button>
@@ -664,15 +702,15 @@ const PropertyList = () => {
                   .map((page, index, array) => (
                     <span key={page} className="flex items-center gap-1">
                       {index > 0 && array[index - 1] !== page - 1 && (
-                        <span className="px-2 text-gray-400">…</span>
+                        <span className="px-2 text-text-muted">…</span>
                       )}
                       <button
                         type="button"
                         onClick={() => handlePageChange(page)}
                         className={`min-w-[2.25rem] rounded-lg border px-3 py-2 text-sm font-medium shadow-sm transition-colors ${
                           pagination.current_page === page
-                            ? 'border-indigo-600 bg-indigo-600 text-white'
-                            : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50'
+                            ? 'border-primary bg-primary text-on-primary'
+                            : 'border-border bg-surface text-text hover:bg-bg'
                         }`}
                       >
                         {page}
@@ -684,7 +722,7 @@ const PropertyList = () => {
                 type="button"
                 onClick={() => handlePageChange(pagination.current_page + 1)}
                 disabled={pagination.current_page === pagination.last_page}
-                className="inline-flex items-center rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-text shadow-sm hover:bg-bg disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Next
               </button>

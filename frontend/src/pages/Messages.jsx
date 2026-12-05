@@ -87,33 +87,33 @@ const Messages = () => {
 
   if (loading && messages.length === 0) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-bg flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading messages...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
+          <p className="mt-4 text-text-muted">Loading messages...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-bg">
       <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Messages</h1>
-          <p className="mt-2 text-gray-600">Manage your conversations</p>
+          <h1 className="text-3xl font-bold text-text">Messages</h1>
+          <p className="mt-2 text-text-muted">Manage your conversations</p>
         </div>
 
         {/* Filters */}
-        <div className="bg-white rounded-lg shadow p-6 mb-6">
+        <div className="bg-surface rounded-lg shadow p-6 mb-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Folder</label>
+              <label className="block text-sm font-medium text-text mb-1">Folder</label>
               <select
                 value={filters.folder}
                 onChange={(e) => setFilters({ ...filters, folder: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                className="w-full px-3 py-2 border border-border rounded-md"
               >
                 <option value="received">Inbox ({unreadCount} unread)</option>
                 <option value="sent">Sent</option>
@@ -121,11 +121,11 @@ const Messages = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Type</label>
+              <label className="block text-sm font-medium text-text mb-1">Type</label>
               <select
                 value={filters.type}
                 onChange={(e) => setFilters({ ...filters, type: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                className="w-full px-3 py-2 border border-border rounded-md"
               >
                 <option value="">All Types</option>
                 <option value="inquiry">Inquiry</option>
@@ -134,11 +134,11 @@ const Messages = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Read Status</label>
+              <label className="block text-sm font-medium text-text mb-1">Read Status</label>
               <select
                 value={filters.is_read}
                 onChange={(e) => setFilters({ ...filters, is_read: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                className="w-full px-3 py-2 border border-border rounded-md"
               >
                 <option value="">All</option>
                 <option value="false">Unread</option>
@@ -146,20 +146,20 @@ const Messages = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Property ID</label>
+              <label className="block text-sm font-medium text-text mb-1">Property ID</label>
               <input
                 type="number"
                 value={filters.property_id}
                 onChange={(e) => setFilters({ ...filters, property_id: e.target.value })}
                 placeholder="Filter by property..."
-                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                className="w-full px-3 py-2 border border-border rounded-md"
               />
             </div>
           </div>
         </div>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-6">
+          <div className="bg-danger-soft border border-danger text-danger px-4 py-3 rounded mb-6">
             {error}
           </div>
         )}
@@ -167,17 +167,17 @@ const Messages = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Messages List */}
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-lg shadow">
-              <div className="p-4 border-b border-gray-200">
-                <h2 className="font-semibold text-gray-900">
+            <div className="bg-surface rounded-lg shadow">
+              <div className="p-4 border-b border-border">
+                <h2 className="font-semibold text-text">
                   {filters.folder === 'sent' ? 'Sent Messages' : 'Inbox'}
                 </h2>
               </div>
-              <div className="divide-y divide-gray-200 max-h-[600px] overflow-y-auto">
+              <div className="divide-y divide-border max-h-[600px] overflow-y-auto">
                 {messages.length === 0 ? (
                   <div className="p-8 text-center">
-                    <InboxIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                    <p className="text-gray-500">No messages found</p>
+                    <InboxIcon className="h-12 w-12 text-text-muted mx-auto mb-4" />
+                    <p className="text-text-muted">No messages found</p>
                   </div>
                 ) : (
                   messages.map((message) => {
@@ -187,34 +187,34 @@ const Messages = () => {
                       <button
                         key={message.id}
                         onClick={() => handleSelectMessage(message.id)}
-                        className={`w-full text-left p-4 hover:bg-gray-50 transition ${
-                          selectedMessage?.id === message.id ? 'bg-indigo-50' : ''
-                        } ${!message.is_read && message.receiver_id === user?.id ? 'bg-blue-50' : ''}`}
+                        className={`w-full text-left p-4 hover:bg-bg transition ${
+                          selectedMessage?.id === message.id ? 'bg-primary-soft' : ''
+                        } ${!message.is_read && message.receiver_id === user?.id ? 'bg-primary-soft' : ''}`}
                       >
                         <div className="flex items-start justify-between">
                           <div className="flex-1 min-w-0">
-                            <p className="font-medium text-gray-900 truncate">
+                            <p className="font-medium text-text truncate">
                               {otherUser?.name || 'Unknown'}
                             </p>
                             {message.property && (
-                              <p className="text-sm text-gray-600 truncate mt-1">
+                              <p className="text-sm text-text-muted truncate mt-1">
                                 Re: {message.property.title}
                               </p>
                             )}
                             {message.subject && (
-                              <p className="text-sm font-medium text-gray-900 truncate mt-1">
+                              <p className="text-sm font-medium text-text truncate mt-1">
                                 {message.subject}
                               </p>
                             )}
-                            <p className="text-sm text-gray-500 truncate mt-1">
+                            <p className="text-sm text-text-muted truncate mt-1">
                               {message.message.substring(0, 60)}...
                             </p>
                           </div>
                           <div className="ml-2 flex-shrink-0">
                             {!message.is_read && message.receiver_id === user?.id && (
-                              <span className="w-2 h-2 bg-indigo-600 rounded-full block"></span>
+                              <span className="w-2 h-2 bg-primary rounded-full block"></span>
                             )}
-                            <span className="text-xs text-gray-400 block mt-2">
+                            <span className="text-xs text-text-muted block mt-2">
                               {new Date(message.created_at).toLocaleDateString()}
                             </span>
                           </div>
@@ -230,23 +230,23 @@ const Messages = () => {
           {/* Message Thread */}
           <div className="lg:col-span-2">
             {selectedMessage ? (
-              <div className="bg-white rounded-lg shadow">
-                <div className="p-6 border-b border-gray-200">
+              <div className="bg-surface rounded-lg shadow">
+                <div className="p-6 border-b border-border">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h2 className="text-xl font-semibold text-gray-900">
+                      <h2 className="text-xl font-semibold text-text">
                         {selectedMessage.subject || 'No Subject'}
                       </h2>
                       {selectedMessage.property && (
                         <Link
                           to={`/properties/${selectedMessage.property.uuid || selectedMessage.property.id}`}
-                          className="text-sm text-indigo-600 hover:text-indigo-700 mt-1 inline-block"
+                          className="text-sm text-primary hover:text-primary mt-1 inline-block"
                         >
                           View Property: {selectedMessage.property.title}
                         </Link>
                       )}
                     </div>
-                    <span className="text-sm text-gray-500">
+                    <span className="text-sm text-text-muted">
                       {new Date(selectedMessage.created_at).toLocaleString()}
                     </span>
                   </div>
@@ -263,8 +263,8 @@ const Messages = () => {
                         <div
                           className={`p-4 rounded-lg ${
                             isSent
-                              ? 'bg-indigo-600 text-white'
-                              : 'bg-gray-100 text-gray-900'
+                              ? 'bg-primary text-on-primary'
+                              : 'bg-surface-2 text-text'
                           }`}
                         >
                           <div className="flex items-center justify-between mb-2">
@@ -273,7 +273,7 @@ const Messages = () => {
                             </p>
                             <span
                               className={`text-xs ${
-                                isSent ? 'text-indigo-200' : 'text-gray-500'
+                                isSent ? 'text-primary' : 'text-text-muted'
                               }`}
                             >
                               {new Date(msg.created_at).toLocaleString()}
@@ -287,21 +287,21 @@ const Messages = () => {
                 </div>
 
                 {/* Reply Form */}
-                <div className="p-6 border-t border-gray-200">
+                <div className="p-6 border-t border-border">
                   <form onSubmit={handleReply}>
                     <textarea
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
                       placeholder="Type your reply..."
                       rows={4}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 mb-3"
+                      className="w-full px-3 py-2 border border-border rounded-md focus:ring-primary focus:border-primary mb-3"
                       required
                     />
                     <div className="flex justify-end">
                       <button
                         type="submit"
                         disabled={replying || !replyText.trim()}
-                        className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         <PaperAirplaneIcon className="h-5 w-5" />
                         {replying ? 'Sending...' : 'Send Reply'}
@@ -311,9 +311,9 @@ const Messages = () => {
                 </div>
               </div>
             ) : (
-              <div className="bg-white rounded-lg shadow p-12 text-center">
-                <EnvelopeIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                <p className="text-gray-500">Select a message to view</p>
+              <div className="bg-surface rounded-lg shadow p-12 text-center">
+                <EnvelopeIcon className="h-12 w-12 text-text-muted mx-auto mb-4" />
+                <p className="text-text-muted">Select a message to view</p>
               </div>
             )}
           </div>

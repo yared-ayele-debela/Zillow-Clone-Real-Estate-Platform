@@ -45,10 +45,10 @@ const Analytics = () => {
   if (loading) {
     return (
       <AgentLayout>
-        <div className="min-h-[calc(100vh-4rem)] bg-gray-50 flex items-center justify-center">
+        <div className="min-h-[calc(100vh-4rem)] bg-bg flex items-center justify-center">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-            <p className="mt-4 text-gray-600">Loading analytics...</p>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
+            <p className="mt-4 text-text-muted">Loading analytics...</p>
           </div>
         </div>
       </AgentLayout>
@@ -58,12 +58,12 @@ const Analytics = () => {
   if (error) {
     return (
       <AgentLayout>
-        <div className="min-h-[calc(100vh-4rem)] bg-gray-50 flex items-center justify-center">
+        <div className="min-h-[calc(100vh-4rem)] bg-bg flex items-center justify-center">
           <div className="text-center">
-            <p className="text-red-600 mb-4">{error}</p>
+            <p className="text-danger mb-4">{error}</p>
             <button
               onClick={fetchData}
-              className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-600"
+              className="px-4 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover"
             >
               Retry
             </button>
@@ -92,37 +92,37 @@ const Analytics = () => {
 
   return (
     <AgentLayout>
-      <div className="min-h-[calc(100vh-4rem)] bg-gray-50">
+      <div className="min-h-[calc(100vh-4rem)] bg-bg">
         <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Analytics</h1>
-          <p className="mt-2 text-gray-600">Track your property performance and insights</p>
+          <h1 className="text-3xl font-bold text-text">Analytics</h1>
+          <p className="mt-2 text-text-muted">Track your property performance and insights</p>
         </div>
 
         {/* Summary Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white rounded-lg shadow p-6">
-            <p className="text-sm font-medium text-gray-600">Total Views</p>
-            <p className="text-3xl font-bold text-gray-900 mt-2">
+          <div className="bg-surface rounded-lg shadow p-6">
+            <p className="text-sm font-medium text-text-muted">Total Views</p>
+            <p className="text-3xl font-bold text-text mt-2">
               {dashboardData?.statistics?.total_views?.toLocaleString() || 0}
             </p>
           </div>
-          <div className="bg-white rounded-lg shadow p-6">
-            <p className="text-sm font-medium text-gray-600">Total Saves</p>
-            <p className="text-3xl font-bold text-gray-900 mt-2">
+          <div className="bg-surface rounded-lg shadow p-6">
+            <p className="text-sm font-medium text-text-muted">Total Saves</p>
+            <p className="text-3xl font-bold text-text mt-2">
               {dashboardData?.statistics?.total_saves?.toLocaleString() || 0}
             </p>
           </div>
-          <div className="bg-white rounded-lg shadow p-6">
-            <p className="text-sm font-medium text-gray-600">Total Inquiries</p>
-            <p className="text-3xl font-bold text-gray-900 mt-2">
+          <div className="bg-surface rounded-lg shadow p-6">
+            <p className="text-sm font-medium text-text-muted">Total Inquiries</p>
+            <p className="text-3xl font-bold text-text mt-2">
               {dashboardData?.statistics?.total_inquiries?.toLocaleString() || 0}
             </p>
           </div>
-          <div className="bg-white rounded-lg shadow p-6">
-            <p className="text-sm font-medium text-gray-600">Active Listings</p>
-            <p className="text-3xl font-bold text-gray-900 mt-2">
+          <div className="bg-surface rounded-lg shadow p-6">
+            <p className="text-sm font-medium text-text-muted">Active Listings</p>
+            <p className="text-3xl font-bold text-text mt-2">
               {dashboardData?.statistics?.active_listings?.toLocaleString() || 0}
             </p>
           </div>
@@ -131,88 +131,88 @@ const Analytics = () => {
         {/* Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
           {/* Property Performance Chart */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Top Properties by Views</h2>
+          <div className="bg-surface rounded-lg shadow p-6">
+            <h2 className="text-xl font-semibold text-text mb-4">Top Properties by Views</h2>
             {performanceData.length > 0 ? (
               <ResponsiveContainer width="100%" height={500}>
                 <BarChart data={performanceData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="name" angle={-45} textAnchor="end" height={100} />
-                  <YAxis />
-                  <Tooltip />
-                  <Legend />
-                  <Bar dataKey="views" fill="#4F46E5" name="Views" />
-                  <Bar dataKey="saves" fill="#10B981" name="Saves" />
+                  <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
+                  <XAxis dataKey="name" angle={-45} textAnchor="end" height={100} stroke="var(--text-muted)" />
+                  <YAxis stroke="var(--text-muted)" />
+                  <Tooltip contentStyle={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)', color: 'var(--text)' }} labelStyle={{ color: 'var(--text)' }} itemStyle={{ color: 'var(--text)' }} />
+                  <Legend wrapperStyle={{ color: 'var(--text-muted)' }} />
+                  <Bar dataKey="views" fill="var(--primary)" name="Views" />
+                  <Bar dataKey="saves" fill="var(--success)" name="Saves" />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <p className="text-gray-500 text-center py-12">No data available</p>
+              <p className="text-text-muted text-center py-12">No data available</p>
             )}
           </div>
 
           {/* Status Distribution */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Status Distribution</h2>
+          <div className="bg-surface rounded-lg shadow p-6">
+            <h2 className="text-xl font-semibold text-text mb-4">Status Distribution</h2>
             {statusChartData.length > 0 ? (
               <ResponsiveContainer width="100%" height={500}>
                 <BarChart data={statusChartData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="name" />
-                  <YAxis />
-                  <Tooltip />
-                  <Bar dataKey="count" fill="#8B5CF6" />
+                  <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
+                  <XAxis dataKey="name" stroke="var(--text-muted)" />
+                  <YAxis stroke="var(--text-muted)" />
+                  <Tooltip contentStyle={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)', color: 'var(--text)' }} labelStyle={{ color: 'var(--text)' }} itemStyle={{ color: 'var(--text)' }} />
+                  <Bar dataKey="count" fill="var(--primary-hover)" />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <p className="text-gray-500 text-center py-12">No data available</p>
+              <p className="text-text-muted text-center py-12">No data available</p>
             )}
           </div>
         </div>
 
         {/* Property Performance Table */}
-        <div className="bg-white rounded-lg shadow">
-          <div className="p-6 border-b border-gray-200">
-            <h2 className="text-xl font-semibold text-gray-900">Property Performance</h2>
+        <div className="bg-surface rounded-lg shadow">
+          <div className="p-6 border-b border-border">
+            <h2 className="text-xl font-semibold text-text">Property Performance</h2>
           </div>
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-border">
+              <thead className="bg-bg">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                     Property
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                     Views
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                     Saves
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                     Status
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-surface divide-y divide-border">
                 {properties.slice(0, 10).map((property) => (
                   <tr key={property.id}>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm font-medium text-gray-900">{property.title}</div>
-                      <div className="text-sm text-gray-500">{property.address}</div>
+                      <div className="text-sm font-medium text-text">{property.title}</div>
+                      <div className="text-sm text-text-muted">{property.address}</div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-text">
                       {property.views || 0}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-text">
                       {property.saves || 0}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span
                         className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
                           property.status === 'for_sale'
-                            ? 'bg-emerald-100 text-emerald-700'
+                            ? 'bg-success-soft text-success'
                             : property.status === 'for_rent'
-                            ? 'bg-blue-100 text-blue-800'
-                            : 'bg-white text-gray-900'
+                            ? 'bg-primary-soft text-primary'
+                            : 'bg-surface text-text'
                         }`}
                       >
                         {property.status?.replace('_', ' ')}

@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
+const themeColor = (token) => getComputedStyle(document.documentElement).getPropertyValue(`--${token}`).trim();
+
 const MapSearch = ({
   properties = [],
   onPropertyClick,
@@ -79,8 +81,8 @@ const MapSearch = ({
 
       const clickMarker = L.circleMarker([lat, lng], {
         radius: 6,
-        color: '#dc2626',
-        fillColor: '#ef4444',
+        color: themeColor('danger'),
+        fillColor: themeColor('danger'),
         fillOpacity: 0.9,
         weight: 1.5,
       }).addTo(cityLayer.current);
@@ -107,15 +109,15 @@ const MapSearch = ({
 
         const areaGeoJson = L.geoJSON(feature, {
           style: {
-            color: '#2563eb',
+            color: themeColor('primary'),
             weight: 2,
-            fillColor: '#60a5fa',
+            fillColor: themeColor('primary'),
             fillOpacity: 0.2,
           },
           pointToLayer: (_f, latlng) => L.circleMarker(latlng, {
             radius: 8,
-            color: '#2563eb',
-            fillColor: '#60a5fa',
+            color: themeColor('primary'),
+            fillColor: themeColor('primary'),
             fillOpacity: 0.9,
             weight: 1.5,
           }),
@@ -175,12 +177,12 @@ const MapSearch = ({
               <div style="
                 padding:4px 8px;
                 border-radius:9999px;
-                background:#B91C1C;
-                color:#fff;
+                background:var(--primary);
+                color:var(--on-primary);
                 font-size:11px;
                 font-weight:700;
-                border:2px solid #fff;
-                box-shadow:0 2px 8px rgba(0,0,0,0.35);
+                border:2px solid var(--surface);
+                box-shadow:0 2px 8px var(--overlay);
                 white-space:nowrap;
               ">
                 ${priceText}
@@ -194,7 +196,7 @@ const MapSearch = ({
         marker.bindPopup(`
           <div class="p-2">
             <h3 style="font-weight:600;font-size:13px;margin:0 0 4px 0;">${property.title}</h3>
-            <p style="font-size:12px;color:#4b5563;margin:0;">$${Number(property.price || 0).toLocaleString()}</p>
+            <p style="font-size:12px;color:var(--text-muted);margin:0;">$${Number(property.price || 0).toLocaleString()}</p>
           </div>
         `);
 

@@ -2,16 +2,107 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+  color-scheme: light;
+  --bg: #f5f7f6;
+  --surface: #ffffff;
+  --surface-2: #edf2ef;
+  --border: #d6dfda;
+  --text: #17211c;
+  --text-muted: #52615a;
+  --primary: #3da44e;
+  --primary-hover: #368f45;
+  --primary-soft: rgba(61, 164, 78, 0.12);
+  --on-primary: #111827;
+  --primary-text: #267334;
+  --success: #166534;
+  --success-soft: rgba(22, 101, 52, 0.12);
+  --success-fill: #166534;
+  --warning: #92400e;
+  --warning-soft: rgba(146, 64, 14, 0.12);
+  --warning-fill: #92400e;
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.12);
+  --danger-fill: #b91c1c;
+  --overlay: rgb(15 23 42 / 0.55);
+  --text-inverse: #ffffff;
+  --google-blue: #4285f4;
+  --google-green: #34a853;
+  --google-yellow: #fbbc05;
+  --google-red: #ea4335;
+  --radius: 0.75rem;
+  --radius-sm: 4px;
+  --radius-lg: 14px;
+  --radius-xl: 17px;
+  --radius-2xl: 22px;
+  --radius-3xl: 26px;
+  --font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #101815;
+  --surface: #17211c;
+  --surface-2: #202c26;
+  --border: #34433b;
+  --text: #f1f5f2;
+  --text-muted: #b8c5bd;
+  --primary-text: #69d77a;
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  --success-fill: #166534;
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --warning-fill: #92400e;
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --danger-fill: #b91c1c;
+  --overlay: rgb(0 0 0 / 0.7);
+  --text-inverse: #ffffff;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  input,
+  textarea,
+  select {
+    border-color: var(--border);
+    background-color: var(--surface);
+    color: var(--text);
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: var(--primary);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-muted);
+  }
+}
+
+.recharts-text,
+.recharts-cartesian-axis-tick-value,
+.recharts-polar-angle-axis-tick-value,
+.recharts-polar-radius-axis-tick-value,
+.recharts-pie-label-text {
+  fill: var(--text-muted);
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }

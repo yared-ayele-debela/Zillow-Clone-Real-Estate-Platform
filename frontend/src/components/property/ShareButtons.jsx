@@ -57,14 +57,14 @@ const ShareButtons = ({ property, url }) => {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow p-6">
+    <div className="bg-surface rounded-lg shadow p-6">
       <h3 className="text-lg font-semibold mb-4">Share Property</h3>
       <div className="flex flex-wrap gap-2">
         {/* Native Share (Mobile) */}
         {navigator.share && (
           <button
             onClick={handleShare}
-            className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover transition-colors"
           >
             <ShareIcon className="w-5 h-5" />
             <span>Share</span>
@@ -74,7 +74,7 @@ const ShareButtons = ({ property, url }) => {
         {/* Facebook */}
         <button
           onClick={shareToFacebook}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover transition-colors"
           aria-label="Share on Facebook"
         >
           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -86,7 +86,7 @@ const ShareButtons = ({ property, url }) => {
         {/* Twitter */}
         <button
           onClick={shareToTwitter}
-          className="flex items-center gap-2 px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-600 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover transition-colors"
           aria-label="Share on Twitter"
         >
           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -98,7 +98,7 @@ const ShareButtons = ({ property, url }) => {
         {/* Email */}
         <button
           onClick={shareToEmail}
-          className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-surface-2 text-text rounded-md hover:bg-surface-2 transition-colors"
           aria-label="Share via Email"
         >
           <EnvelopeIcon className="w-5 h-5" />
@@ -110,8 +110,8 @@ const ShareButtons = ({ property, url }) => {
           onClick={handleCopyLink}
           className={`flex items-center gap-2 px-4 py-2 border rounded-md transition-colors ${
             copied
-              ? 'bg-green-50 border-green-500 text-green-700'
-              : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
+              ? 'bg-success-soft border-success text-success'
+              : 'bg-surface border-border text-text hover:bg-bg'
           }`}
           aria-label="Copy link"
         >

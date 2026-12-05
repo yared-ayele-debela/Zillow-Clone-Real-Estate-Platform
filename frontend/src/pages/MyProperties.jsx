@@ -82,10 +82,10 @@ const MyProperties = () => {
   if (loading && properties.length === 0) {
     return (
       <AgentLayout>
-        <div className="min-h-[calc(100vh-4rem)] bg-gray-50 flex items-center justify-center">
+        <div className="min-h-[calc(100vh-4rem)] bg-bg flex items-center justify-center">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-            <p className="mt-4 text-gray-600">Loading properties...</p>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
+            <p className="mt-4 text-text-muted">Loading properties...</p>
           </div>
         </div>
       </AgentLayout>
@@ -94,15 +94,15 @@ const MyProperties = () => {
 
   return (
     <AgentLayout>
-      <div className="min-h-[calc(100vh-4rem)] bg-gray-50">
+      <div className="min-h-[calc(100vh-4rem)] bg-bg">
         <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-8 flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">My Properties</h1>
-            <p className="mt-2 text-gray-600">Manage your property listings</p>
+            <h1 className="text-3xl font-bold text-text">My Properties</h1>
+            <p className="mt-2 text-text-muted">Manage your property listings</p>
             {limits?.max_listings != null && limits.max_listings > 0 && (
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-sm text-text-muted mt-1">
                 {limits.current_listings} / {limits.max_listings} active listings
               </p>
             )}
@@ -110,7 +110,7 @@ const MyProperties = () => {
           {limits?.can_add_listing !== false ? (
             <Link
               to="/properties/new"
-              className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+              className="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover"
             >
               <PlusIcon className="h-5 w-5" />
               Add New Property
@@ -118,7 +118,7 @@ const MyProperties = () => {
           ) : (
             <Link
               to="/subscription"
-              className="flex items-center gap-2 px-4 py-2 bg-amber-500 text-white rounded-md hover:bg-amber-600"
+              className="flex items-center gap-2 px-4 py-2 bg-warning-fill text-inverse rounded-md hover:bg-warning-fill"
             >
               <PlusIcon className="h-5 w-5" />
               Listing limit reached — Upgrade
@@ -127,24 +127,24 @@ const MyProperties = () => {
         </div>
 
         {/* Filters */}
-        <div className="bg-white rounded-lg shadow p-6 mb-6">
+        <div className="bg-surface rounded-lg shadow p-6 mb-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Search</label>
+              <label className="block text-sm font-medium text-text mb-1">Search</label>
               <input
                 type="text"
                 value={filters.search}
                 onChange={(e) => setFilters({ ...filters, search: e.target.value })}
                 placeholder="Search properties..."
-                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                className="w-full px-3 py-2 border border-border rounded-md"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+              <label className="block text-sm font-medium text-text mb-1">Status</label>
               <select
                 value={filters.status}
                 onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                className="w-full px-3 py-2 border border-border rounded-md"
               >
                 <option value="">All Statuses</option>
                 <option value="for_sale">For Sale</option>
@@ -154,11 +154,11 @@ const MyProperties = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Approval Status</label>
+              <label className="block text-sm font-medium text-text mb-1">Approval Status</label>
               <select
                 value={filters.is_approved}
                 onChange={(e) => setFilters({ ...filters, is_approved: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                className="w-full px-3 py-2 border border-border rounded-md"
               >
                 <option value="">All</option>
                 <option value="true">Approved</option>
@@ -170,18 +170,18 @@ const MyProperties = () => {
 
         {/* Properties List */}
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-6">
+          <div className="bg-danger-soft border border-danger text-danger px-4 py-3 rounded mb-6">
             {error}
           </div>
         )}
 
         {properties.length === 0 ? (
-          <div className="bg-white rounded-lg shadow p-12 text-center">
-            <p className="text-gray-500 mb-4">No properties found</p>
+          <div className="bg-surface rounded-lg shadow p-12 text-center">
+            <p className="text-text-muted mb-4">No properties found</p>
             {limits?.can_add_listing !== false ? (
               <Link
                 to="/properties/new"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover"
               >
                 <PlusIcon className="h-5 w-5" />
                 Add Your First Property
@@ -189,40 +189,40 @@ const MyProperties = () => {
             ) : (
               <Link
                 to="/subscription"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-amber-500 text-white rounded-md hover:bg-amber-600"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-warning-fill text-inverse rounded-md hover:bg-warning-fill"
               >
                 Upgrade to add properties
               </Link>
             )}
           </div>
         ) : (
-          <div className="bg-white rounded-lg shadow overflow-hidden">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+          <div className="bg-surface rounded-lg shadow overflow-hidden">
+            <table className="min-w-full divide-y divide-border">
+              <thead className="bg-bg">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                     Property
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                     Status
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                     Price
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                     Views
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                     Saves
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                     Actions
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-surface divide-y divide-border">
                 {properties.map((property) => (
-                  <tr key={property.id} className="hover:bg-gray-50">
+                  <tr key={property.id} className="hover:bg-bg">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
                         <img
@@ -237,11 +237,11 @@ const MyProperties = () => {
                         <div>
                           <Link
                             to={`/properties/${propertySlug(property)}`}
-                            className="text-sm font-medium text-gray-900 hover:text-indigo-600"
+                            className="text-sm font-medium text-text hover:text-primary"
                           >
                             {property.title}
                           </Link>
-                          <p className="text-sm text-gray-500">
+                          <p className="text-sm text-text-muted">
                             {property.address}, {property.city}
                           </p>
                         </div>
@@ -252,58 +252,58 @@ const MyProperties = () => {
                         <span
                           className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
                             property.status === 'for_sale'
-                              ? 'bg-emerald-100 text-emerald-700'
+                              ? 'bg-success-soft text-success'
                               : property.status === 'for_rent'
-                              ? 'bg-blue-100 text-blue-800'
+                              ? 'bg-primary-soft text-primary'
                               : property.status === 'sold'
-                              ? 'bg-white text-gray-900'
-                              : 'bg-yellow-100 text-yellow-800'
+                              ? 'bg-surface text-text'
+                              : 'bg-warning-soft text-warning'
                           }`}
                         >
                           {property.status?.replace('_', ' ')}
                         </span>
                         {!property.is_approved && (
-                          <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                          <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-warning-soft text-warning">
                             Pending Approval
                           </span>
                         )}
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-text">
                       ${property.price?.toLocaleString()}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-text-muted">
                       {property.views || 0}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-text-muted">
                       {property.saves || 0}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                       <div className="flex items-center gap-2">
                         <Link
                           to={`/properties/${propertySlug(property)}`}
-                          className="text-indigo-600 hover:text-indigo-600"
+                          className="text-primary hover:text-primary"
                           title="View"
                         >
                           <EyeIcon className="h-5 w-5" />
                         </Link>
                         <Link
                           to={`/properties/${property.id}/edit`}
-                          className="text-gray-600 hover:text-gray-900"
+                          className="text-text-muted hover:text-text"
                           title="Edit"
                         >
                           <PencilIcon className="h-5 w-5" />
                         </Link>
                         <Link
                           to={`/properties/${propertySlug(property)}/stats`}
-                          className="text-purple-600 hover:text-purple-900"
+                          className="text-primary hover:text-primary"
                           title="Stats"
                         >
                           <ChartBarIcon className="h-5 w-5" />
                         </Link>
                         <button
                           onClick={() => handleDelete(property.id)}
-                          className="text-red-600 hover:text-red-900"
+                          className="text-danger hover:text-danger"
                           title="Delete"
                         >
                           <TrashIcon className="h-5 w-5" />
@@ -311,7 +311,7 @@ const MyProperties = () => {
                         <select
                           value={property.status}
                           onChange={(e) => handleStatusChange(property.id, e.target.value)}
-                          className="text-xs border border-gray-300 rounded px-2 py-1"
+                          className="text-xs border border-border rounded px-2 py-1"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <option value="for_sale">For Sale</option>
@@ -334,7 +334,7 @@ const MyProperties = () => {
             <button
               onClick={() => fetchProperties(pagination.current_page - 1)}
               disabled={pagination.current_page <= 1}
-              className="px-4 py-2 border rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+              className="px-4 py-2 border rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-bg"
             >
               Previous
             </button>
@@ -344,8 +344,8 @@ const MyProperties = () => {
                 onClick={() => fetchProperties(page)}
                 className={`px-4 py-2 border rounded ${
                   pagination.current_page === page
-                    ? 'bg-indigo-600 text-white border-indigo-600'
-                    : 'hover:bg-gray-50'
+                    ? 'bg-primary text-on-primary border-primary'
+                    : 'hover:bg-bg'
                 }`}
               >
                 {page}
@@ -354,7 +354,7 @@ const MyProperties = () => {
             <button
               onClick={() => fetchProperties(pagination.current_page + 1)}
               disabled={pagination.current_page >= pagination.last_page}
-              className="px-4 py-2 border rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+              className="px-4 py-2 border rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-bg"
             >
               Next
             </button>

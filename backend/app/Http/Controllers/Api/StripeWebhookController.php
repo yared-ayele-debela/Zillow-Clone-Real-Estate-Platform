@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Payment;
 use App\Models\Property;
+use App\Services\NotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Laravel\Cashier\Http\Controllers\WebhookController as CashierWebhookController;
@@ -90,6 +91,16 @@ class StripeWebhookController extends Controller
                 }
             }
 
+            try {
+                app(NotificationService::class)->sendPaymentConfirmation($payment->fresh());
+            } catch (\Throwable $emailException) {
+                Log::error('Payment confirmation email failed', [
+                    'payment_id' => $payment->id,
+                    'user_id' => $payment->user_id,
+                    'error' => $emailException->getMessage(),
+                ]);
+            }
+
             Log::info('Payment completed via webhook', [
                 'payment_id' => $payment->id,
                 'payment_intent_id' => $paymentIntent->id,
@@ -122,7 +133,7 @@ class StripeWebhookController extends Controller
         $subscription = \Laravel\Cashier\Subscription::where('stripe_id', $invoice->subscription)->first();
 
         if ($subscription) {
-            Payment::create([
+            $payment = Payment::create([
                 'user_id' => $subscription->user_id,
                 'type' => 'subscription',
                 'amount' => $invoice->amount_paid / 100,
@@ -135,6 +146,16 @@ class StripeWebhookController extends Controller
                     'invoice_id' => $invoice->id,
                 ],
             ]);
+
+            try {
+                app(NotificationService::class)->sendPaymentConfirmation($payment);
+            } catch (\Throwable $emailException) {
+                Log::error('Subscription payment confirmation email failed', [
+                    'payment_id' => $payment->id,
+                    'user_id' => $payment->user_id,
+                    'error' => $emailException->getMessage(),
+                ]);
+            }
         }
     }
 

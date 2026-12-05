@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Number;
 use Illuminate\Support\Str;
 
@@ -158,6 +159,11 @@ class Property extends Model
         return $this->hasMany(Review::class);
     }
 
+    public function viewEvents(): HasMany
+    {
+        return $this->hasMany(PropertyView::class);
+    }
+
     /**
      * Get the primary image.
      */
@@ -250,7 +256,10 @@ class Property extends Model
      */
     public function incrementViews(): void
     {
-        $this->increment('views');
+        DB::transaction(function () {
+            $this->viewEvents()->create();
+            $this->increment('views');
+        });
     }
 
     /**

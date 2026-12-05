@@ -42,10 +42,10 @@ const PropertyStats = () => {
   if (loading) {
     return (
       <AgentLayout>
-        <div className="min-h-[calc(100vh-4rem)] bg-gray-50 flex items-center justify-center">
+        <div className="min-h-[calc(100vh-4rem)] bg-bg flex items-center justify-center">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto" />
-            <p className="mt-4 text-gray-600">Loading stats...</p>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto" />
+            <p className="mt-4 text-text-muted">Loading stats...</p>
           </div>
         </div>
       </AgentLayout>
@@ -55,19 +55,19 @@ const PropertyStats = () => {
   if (error) {
     return (
       <AgentLayout>
-        <div className="min-h-[calc(100vh-4rem)] bg-gray-50 flex items-center justify-center">
+        <div className="min-h-[calc(100vh-4rem)] bg-bg flex items-center justify-center">
           <div className="text-center max-w-md mx-auto px-4">
-            <p className="text-red-600 mb-4">{error}</p>
+            <p className="text-danger mb-4">{error}</p>
             <div className="flex gap-3 justify-center">
               <button
                 onClick={() => navigate(-1)}
-                className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50"
+                className="px-4 py-2 border border-border rounded-md text-text hover:bg-bg"
               >
                 Go back
               </button>
               <Link
                 to="/agent/properties"
-                className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+                className="px-4 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover"
               >
                 My Properties
               </Link>
@@ -110,35 +110,35 @@ const PropertyStats = () => {
 
   return (
     <AgentLayout>
-      <div className="min-h-[calc(100vh-4rem)] bg-gray-50">
+      <div className="min-h-[calc(100vh-4rem)] bg-bg">
         <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-6 flex items-center gap-4">
             <Link
               to="/agent/properties"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-900"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-text-muted hover:text-text"
             >
               <ArrowLeftIcon className="h-4 w-4" />
               My Properties
             </Link>
-            <span className="text-gray-400">/</span>
+            <span className="text-text-muted">/</span>
             <Link
               to={`/properties/${id}`}
-              className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
+              className="text-sm font-medium text-primary hover:text-primary"
             >
               View listing
             </Link>
           </div>
 
-          <div className="bg-white rounded-lg shadow border border-gray-200 overflow-hidden">
-            <div className="px-6 py-4 border-b border-gray-200 flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-indigo-50">
-                <ChartBarIcon className="h-6 w-6 text-indigo-600" />
+          <div className="bg-surface rounded-lg shadow border border-border overflow-hidden">
+            <div className="px-6 py-4 border-b border-border flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-primary-soft">
+                <ChartBarIcon className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <h1 className="text-xl font-semibold text-gray-900">
+                <h1 className="text-xl font-semibold text-text">
                   Listing performance
                 </h1>
-                <p className="text-sm text-gray-600 mt-0.5">
+                <p className="text-sm text-text-muted mt-0.5">
                   {data?.property_title || 'Property'}
                 </p>
               </div>
@@ -151,32 +151,32 @@ const PropertyStats = () => {
                   return (
                     <div
                       key={card.label}
-                      className="rounded-xl border border-gray-200 p-4 hover:border-indigo-200 hover:bg-indigo-50/30 transition"
+                      className="rounded-xl border border-border p-4 hover:border-primary hover:bg-primary-soft transition"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-sm font-medium text-gray-600">
+                        <span className="text-sm font-medium text-text-muted">
                           {card.label}
                         </span>
-                        <Icon className="h-5 w-5 text-gray-400" />
+                        <Icon className="h-5 w-5 text-text-muted" />
                       </div>
-                      <p className="mt-2 text-2xl font-bold text-gray-900">
+                      <p className="mt-2 text-2xl font-bold text-text">
                         {typeof card.value === 'number'
                           ? card.value.toLocaleString()
                           : card.value}
                       </p>
                       {card.sub && (
-                        <p className="mt-1 text-xs text-gray-500">{card.sub}</p>
+                        <p className="mt-1 text-xs text-text-muted">{card.sub}</p>
                       )}
                     </div>
                   );
                 })}
               </div>
 
-              <div className="mt-6 pt-6 border-t border-gray-200">
-                <p className="text-xs text-gray-500">
+              <div className="mt-6 pt-6 border-t border-border">
+                <p className="text-xs text-text-muted">
                   Views and saves reflect total engagement. Inquiries are messages
                   received for this listing. For detailed lead history, go to{' '}
-                  <Link to="/agent/leads" className="text-indigo-600 hover:underline">
+                  <Link to="/agent/leads" className="text-primary hover:underline">
                     Leads
                   </Link>
                   .

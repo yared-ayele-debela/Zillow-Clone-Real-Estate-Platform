@@ -4,7 +4,27 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#f5f7f6" />
+    <script>
+      (function () {
+        try {
+          var cached = JSON.parse(localStorage.getItem('zillow-like-theme') || 'null');
+          var root = document.documentElement;
+          var selectedMode = cached ? cached.theme_mode : 'system';
+          var mode = selectedMode === 'system'
+            ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+            : selectedMode;
+          root.dataset.theme = mode === 'dark' ? 'dark' : 'light';
+          Object.keys((cached && cached.tokens) || {}).forEach(function (name) {
+            root.style.setProperty(name, cached.tokens[name]);
+          });
+        } catch (error) {
+          document.documentElement.dataset.theme =
+            window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          console.warn('Cached theme settings could not be applied:', error);
+        }
+      })();
+    </script>
     <meta
       name="description"
       content="Web site created using create-react-app"

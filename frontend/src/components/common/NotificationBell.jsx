@@ -83,49 +83,49 @@ const NotificationBell = () => {
   return (
     <div className="relative">
       {toast && (
-        <div className="fixed top-4 right-4 z-[60] w-80 bg-white border border-indigo-200 shadow-lg rounded-lg p-3">
-          <p className="text-sm font-semibold text-gray-900">{toast.title}</p>
-          <p className="text-xs text-gray-600 mt-1">{toast.message}</p>
+        <div className="fixed top-4 right-4 z-[60] w-80 bg-surface border border-primary shadow-lg rounded-lg p-3">
+          <p className="text-sm font-semibold text-text">{toast.title}</p>
+          <p className="text-xs text-text-muted mt-1">{toast.message}</p>
         </div>
       )}
-      <button onClick={handleBellClick} className="relative p-2 text-gray-500 hover:text-gray-700">
+      <button onClick={handleBellClick} className="relative p-2 text-text-muted hover:text-text">
         <BellIcon className="h-6 w-6" />
         {unreadCount > 0 && (
-          <span className="absolute top-0 right-0 min-w-5 h-5 px-1 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">
+          <span className="absolute top-0 right-0 min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary text-xs flex items-center justify-center">
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-96 bg-white border border-gray-200 rounded-md shadow-lg z-50">
-          <div className="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-gray-900">Notifications</h3>
-            <Link to="/notifications" className="text-xs text-indigo-600 hover:text-indigo-700" onClick={() => setOpen(false)}>
+        <div className="absolute right-0 mt-2 w-96 bg-surface border border-border rounded-md shadow-lg z-50">
+          <div className="px-4 py-3 border-b border-border flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-text">Notifications</h3>
+            <Link to="/notifications" className="text-xs text-primary hover:text-primary" onClick={() => setOpen(false)}>
               View all
             </Link>
           </div>
           <div className="max-h-96 overflow-y-auto">
-            {loading && <p className="p-4 text-sm text-gray-500">Loading...</p>}
+            {loading && <p className="p-4 text-sm text-text-muted">Loading...</p>}
             {!loading && recentNotifications.length === 0 && (
-              <p className="p-4 text-sm text-gray-500">No notifications yet.</p>
+              <p className="p-4 text-sm text-text-muted">No notifications yet.</p>
             )}
             {!loading &&
               recentNotifications.map((item) => (
                 <div
                   key={item.id}
-                  className={`px-4 py-3 border-b border-gray-100 ${item.is_read ? 'bg-white' : 'bg-indigo-50'}`}
+                  className={`px-4 py-3 border-b border-border ${item.is_read ? 'bg-surface' : 'bg-primary-soft'}`}
                 >
-                  <p className="text-sm font-medium text-gray-900">{item.title}</p>
-                  <p className="text-xs text-gray-600 mt-1">{item.message}</p>
+                  <p className="text-sm font-medium text-text">{item.title}</p>
+                  <p className="text-xs text-text-muted mt-1">{item.message}</p>
                   <div className="mt-2 flex items-center justify-between">
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-text-muted">
                       {new Date(item.created_at).toLocaleString()}
                     </span>
                     {!item.is_read && (
                       <button
                         onClick={() => handleMarkAsRead(item.id)}
-                        className="text-xs text-indigo-600 hover:text-indigo-700"
+                        className="text-xs text-primary hover:text-primary"
                       >
                         Mark as read
                       </button>

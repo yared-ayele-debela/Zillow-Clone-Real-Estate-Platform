@@ -45,39 +45,39 @@ const AgentLayout = ({ children }) => {
   const currentTitle = navigation.find((item) => isActive(item.href))?.name || 'Agent';
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-bg">
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 bg-black/40 z-40 lg:hidden"
+          className="fixed inset-0 bg-overlay z-40 lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 transform transition-transform duration-200 ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-surface text-text border-r border-border transform transition-transform duration-200 ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         } lg:translate-x-0`}
       >
-        <div className="h-16 px-4 border-b border-gray-200 flex items-center justify-between">
+        <div className="h-16 px-4 border-b border-border flex items-center justify-between">
           <Link to="/agent/dashboard" className="flex items-center gap-2">
             {logo ? (
               <>
                 <img src={logo} alt={siteName} className="h-8 w-auto max-w-[100px] object-contain" />
-                <span className="text-sm font-semibold text-gray-900 truncate">{siteName}</span>
+                <span className="text-sm font-semibold text-text truncate">{siteName}</span>
               </>
             ) : (
-              <span className="text-lg font-semibold text-gray-900">Agent Panel</span>
+              <span className="text-lg font-semibold text-text">Agent Panel</span>
             )}
           </Link>
           <button
             onClick={() => setMobileMenuOpen(false)}
-            className="lg:hidden text-gray-500 hover:text-gray-700"
+            className="lg:hidden text-text-muted hover:text-text"
           >
             <XMarkIcon className="h-6 w-6" />
           </button>
         </div>
 
-        <nav className="p-3 space-y-1">
+        <nav className="p-3 space-y-1" aria-label="Agent navigation">
           {navigation.map((item) => {
             const Icon = item.icon;
             const active = isActive(item.href);
@@ -87,7 +87,7 @@ const AgentLayout = ({ children }) => {
                 to={item.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium ${
-                  active ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-100'
+                  active ? 'bg-primary-soft text-primary' : 'text-text-muted hover:bg-surface-2 hover:text-text'
                 }`}
               >
                 <Icon className="h-5 w-5" />
@@ -97,17 +97,17 @@ const AgentLayout = ({ children }) => {
           })}
         </nav>
 
-        <div className="mt-auto p-3 border-t border-gray-200">
+        <div className="mt-auto p-3 border-t border-border">
           <div className="flex items-center gap-2 mb-3">
-            <UserCircleIcon className="h-8 w-8 text-gray-400" />
+            <UserCircleIcon className="h-8 w-8 text-text-muted" />
             <div className="min-w-0">
-              <p className="text-sm font-medium text-gray-900 truncate">{user?.name || 'Agent'}</p>
-              <p className="text-xs text-gray-500 truncate">{user?.email || ''}</p>
+              <p className="text-sm font-medium text-text truncate">{user?.name || 'Agent'}</p>
+              <p className="text-xs text-text-muted truncate">{user?.email || ''}</p>
             </div>
           </div>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 text-sm text-red-600 border border-red-200 rounded-md hover:bg-red-50"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 text-sm text-danger border border-danger rounded-md hover:bg-danger-soft"
           >
             <ArrowRightOnRectangleIcon className="h-4 w-4" />
             Logout
@@ -116,19 +116,19 @@ const AgentLayout = ({ children }) => {
       </aside>
 
       <div className="lg:pl-64">
-        <header className="h-16 bg-white border-b border-gray-200 sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6">
+        <header className="h-16 bg-surface border-b border-border sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden text-gray-500 hover:text-gray-700"
+              className="lg:hidden text-text-muted hover:text-text"
             >
               <Bars3Icon className="h-6 w-6" />
             </button>
-            <h1 className="text-lg font-semibold text-gray-900">{currentTitle}</h1>
+            <h1 className="text-lg font-semibold text-text">{currentTitle}</h1>
           </div>
           <div className="flex items-center gap-3">
             <NotificationBell />
-            <Link to="/" className="text-sm text-indigo-600 hover:text-indigo-700">
+            <Link to="/" className="text-sm text-primary hover:text-primary">
               View Site
             </Link>
           </div>

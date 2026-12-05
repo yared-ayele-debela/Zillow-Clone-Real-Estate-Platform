@@ -173,9 +173,9 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
             width:18px;
             height:18px;
             border-radius:9999px;
-            background:#2563eb;
-            border:2px solid #ffffff;
-            box-shadow:0 4px 10px rgba(0,0,0,0.35);
+            background:var(--primary);
+            border:2px solid var(--surface);
+            box-shadow:0 4px 10px var(--overlay);
           "></div>
           <div style="
             position:absolute;
@@ -185,7 +185,7 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
             width:6px;
             height:6px;
             border-radius:9999px;
-            background:rgba(37,99,235,0.35);
+            background:var(--primary-soft);
           "></div>
         </div>
       `,
@@ -408,7 +408,7 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
     return (
       <AgentLayout>
         <div className="flex items-center justify-center min-h-[calc(100vh-4rem)]">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
         </div>
       </AgentLayout>
     );
@@ -417,7 +417,7 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
   return (
     <AgentLayout>
       <div className="max-w-8xl mx-auto px-4 py-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">
+        <h1 className="text-3xl font-bold text-text mb-8">
           {isEditing ? 'Edit Property' : 'Create New Property'}
         </h1>
 
@@ -428,28 +428,28 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
             <div
               key={step}
               className={`flex-1 h-2 mx-1 rounded ${
-                step <= currentStep ? 'bg-indigo-600' : 'bg-gray-200'
+                step <= currentStep ? 'bg-primary' : 'bg-surface-2'
               }`}
             />
           ))}
         </div>
-        <p className="text-sm text-gray-600 text-center">
+        <p className="text-sm text-text-muted text-center">
           Step {currentStep} of {totalSteps}
         </p>
       </div>
 
       {error && (
-        <div className="mb-6 bg-red-50 border border-red-400 text-red-700 px-4 py-3 rounded">
+        <div className="mb-6 bg-danger-soft border border-danger text-danger px-4 py-3 rounded">
           {error}
           {limitReachedError && (
-            <Link to="/subscription" className="block mt-2 underline font-medium text-red-800">
+            <Link to="/subscription" className="block mt-2 underline font-medium text-danger">
               Upgrade your plan →
             </Link>
           )}
         </div>
       )}
       {!isEditing && limits && !limits.can_add_listing && (
-        <div className="mb-6 bg-amber-50 border border-amber-400 text-amber-800 px-4 py-3 rounded">
+        <div className="mb-6 bg-warning-soft border border-warning text-warning px-4 py-3 rounded">
           You have reached your listing limit. <Link to="/subscription" className="underline font-medium">Upgrade your plan</Link> to add more properties.
         </div>
       )}
@@ -457,26 +457,26 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
         <form onSubmit={handleSubmit(onSubmit)}>
         {/* Step 1: Basic Info */}
         {currentStep === 1 && (
-          <div className="bg-white rounded-lg shadow p-6 space-y-6">
+          <div className="bg-surface rounded-lg shadow p-6 space-y-6">
             <h2 className="text-xl font-semibold mb-4">Basic Information</h2>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text mb-1">
                 Title *
               </label>
               <input
                 {...register('title', { required: 'Title is required' })}
                 type="text"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                 placeholder="Beautiful 3 Bedroom House"
               />
               {errors.title && (
-                <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>
+                <p className="mt-1 text-sm text-danger">{errors.title.message}</p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text mb-1">
                 Description *
               </label>
               <textarea
@@ -488,22 +488,22 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
                   },
                 })}
                 rows={6}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                 placeholder="Describe your property in detail..."
               />
               {errors.description && (
-                <p className="mt-1 text-sm text-red-600">{errors.description.message}</p>
+                <p className="mt-1 text-sm text-danger">{errors.description.message}</p>
               )}
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-text mb-1">
                   Property Type *
                 </label>
                 <select
                   {...register('property_type', { required: true })}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                 >
                   <option value="house">House</option>
                   <option value="apartment">Apartment</option>
@@ -514,12 +514,12 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-text mb-1">
                   Status *
                 </label>
                 <select
                   {...register('status', { required: true })}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                 >
                   <option value="for_sale">For Sale</option>
                   <option value="for_rent">For Rent</option>
@@ -530,7 +530,7 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text mb-1">
                 Price *
               </label>
               <input
@@ -540,11 +540,11 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
                 })}
                 type="number"
                 step="0.01"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                 placeholder="500000"
               />
               {errors.price && (
-                <p className="mt-1 text-sm text-red-600">{errors.price.message}</p>
+                <p className="mt-1 text-sm text-danger">{errors.price.message}</p>
               )}
             </div>
           </div>
@@ -552,18 +552,18 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
 
         {/* Step 2: Location */}
         {currentStep === 2 && (
-          <div className="bg-white rounded-lg shadow p-6 space-y-6">
+          <div className="bg-surface rounded-lg shadow p-6 space-y-6">
             <h2 className="text-xl font-semibold mb-4">Location</h2>
 
             <div className="space-y-4">
               <div className="relative">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-text mb-1">
                   Address *
                 </label>
                 <input
                   {...register('address', { required: 'Address is required' })}
                   type="text"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                   placeholder="Start typing an address..."
                   onFocus={() => {
                     if (addressSuggestions.length > 0) {
@@ -576,20 +576,20 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
                   }}
                 />
                 {errors.address && (
-                  <p className="mt-1 text-sm text-red-600">{errors.address.message}</p>
+                  <p className="mt-1 text-sm text-danger">{errors.address.message}</p>
                 )}
 
                 {isAddressLoading && (
-                  <p className="mt-1 text-xs text-gray-400">Searching addresses...</p>
+                  <p className="mt-1 text-xs text-text-muted">Searching addresses...</p>
                 )}
 
                 {isAddressDropdownOpen && addressSuggestions.length > 0 && (
-                  <div className="absolute z-20 mt-1 w-full bg-white border border-gray-200 rounded-md shadow-lg max-h-60 overflow-auto">
+                  <div className="absolute z-20 mt-1 w-full bg-surface border border-border rounded-md shadow-lg max-h-60 overflow-auto">
                     {addressSuggestions.map((item, index) => (
                       <button
                         key={`${item.place_id || index}`}
                         type="button"
-                        className="w-full text-left px-3 py-2 text-sm hover:bg-gray-100"
+                        className="w-full text-left px-3 py-2 text-sm hover:bg-surface-2"
                         onMouseDown={(e) => {
                           e.preventDefault();
                           const lat = item.lat;
@@ -633,10 +633,10 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
                           setIsAddressDropdownOpen(false);
                         }}
                       >
-                        <div className="font-medium text-gray-800 line-clamp-1">
+                        <div className="font-medium text-text line-clamp-1">
                           {item.formatted}
                         </div>
-                        <div className="text-xs text-gray-500 mt-0.5">
+                        <div className="text-xs text-text-muted mt-0.5">
                           {item.country || ''}
                         </div>
                       </button>
@@ -647,62 +647,62 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-text mb-1">
                     City *
                   </label>
                   <input
                     {...register('city', { required: 'City is required' })}
                     type="text"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                     placeholder="New York"
                   />
                   {errors.city && (
-                    <p className="mt-1 text-sm text-red-600">{errors.city.message}</p>
+                    <p className="mt-1 text-sm text-danger">{errors.city.message}</p>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-text mb-1">
                     State *
                   </label>
                   <input
                     {...register('state', { required: 'State is required' })}
                     type="text"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                     placeholder="NY"
                   />
                   {errors.state && (
-                    <p className="mt-1 text-sm text-red-600">{errors.state.message}</p>
+                    <p className="mt-1 text-sm text-danger">{errors.state.message}</p>
                   )}
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-text mb-1">
                     ZIP Code *
                   </label>
                   <input
                     {...register('zip_code', { required: 'ZIP code is required' })}
                     type="text"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                     placeholder="10001"
                   />
                   {errors.zip_code && (
-                    <p className="mt-1 text-sm text-red-600">
+                    <p className="mt-1 text-sm text-danger">
                       {errors.zip_code.message}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-text mb-1">
                     Country
                   </label>
                   <input
                     {...register('country')}
                     type="text"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                   />
                 </div>
               </div>
@@ -710,13 +710,13 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
 
             <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="space-y-3">
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-text-muted">
                   Click on the map to select the exact location of the property. We’ll try
                   to auto-fill the address details from the map.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-text mb-1">
                       Latitude
                     </label>
                     <input
@@ -724,11 +724,11 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
                       type="text"
                       value={latitude || ''}
                       readOnly
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 text-gray-700"
+                      className="w-full px-3 py-2 border border-border rounded-md bg-bg text-text"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-text mb-1">
                       Longitude
                     </label>
                     <input
@@ -736,13 +736,13 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
                       type="text"
                       value={longitude || ''}
                       readOnly
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 text-gray-700"
+                      className="w-full px-3 py-2 border border-border rounded-md bg-bg text-text"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="h-64 md:h-80 w-full rounded-lg overflow-hidden border border-gray-200">
+              <div className="h-64 md:h-80 w-full rounded-lg overflow-hidden border border-border">
                 <div ref={mapContainerRef} className="w-full h-full" />
               </div>
             </div>
@@ -751,24 +751,24 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
 
         {/* Step 3: Details */}
         {currentStep === 3 && (
-          <div className="bg-white rounded-lg shadow p-6 space-y-6">
+          <div className="bg-surface rounded-lg shadow p-6 space-y-6">
             <h2 className="text-xl font-semibold mb-4">Property Details</h2>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-text mb-1">
                   Bedrooms
                 </label>
                 <input
                   {...register('bedrooms', { min: 0 })}
                   type="number"
                   min="0"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-text mb-1">
                   Bathrooms
                 </label>
                 <input
@@ -776,26 +776,26 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
                   type="number"
                   min="0"
                   step="0.5"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-text mb-1">
                   Square Feet
                 </label>
                 <input
                   {...register('square_feet', { min: 0 })}
                   type="number"
                   min="0"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-text mb-1">
                   Year Built
                 </label>
                 <input
@@ -806,50 +806,50 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
                   type="number"
                   min="1800"
                   max={new Date().getFullYear()}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text mb-1">
                 Lot Size (sq ft)
               </label>
               <input
                 {...register('lot_size', { min: 0 })}
                 type="number"
                 min="0"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
               />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-text mb-1">
                   Virtual tour URL (3D / 360°)
                 </label>
                 <input
                   {...register('virtual_tour_url')}
                   type="url"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                   placeholder="https://my-3d-tour.example.com"
                 />
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-text-muted">
                   Link to a Matterport or other interactive 3D/360° tour.
                 </p>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-text mb-1">
                   Video tour URL
                 </label>
                 <input
                   {...register('video_tour_url')}
                   type="url"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                   placeholder="https://youtube.com/..."
                 />
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-text-muted">
                   Public video link (YouTube, Vimeo, or similar).
                 </p>
               </div>
@@ -859,15 +859,15 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
 
         {/* Step 4: Amenities */}
         {currentStep === 4 && (
-          <div className="bg-white rounded-lg shadow p-6 space-y-6">
+          <div className="bg-surface rounded-lg shadow p-6 space-y-6">
             <h2 className="text-xl font-semibold mb-4">Amenities</h2>
 
             {loadingAmenities ? (
-              <div className="text-center py-8 text-gray-500">
+              <div className="text-center py-8 text-text-muted">
                 <p>Loading amenities...</p>
               </div>
             ) : availableAmenities.length === 0 ? (
-              <div className="text-center py-8 text-gray-500">
+              <div className="text-center py-8 text-text-muted">
                 <p>No amenities available. Please add amenities in the admin panel.</p>
               </div>
             ) : (
@@ -875,15 +875,15 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
                 {availableAmenities.map((amenity) => (
                   <label
                     key={amenity.id}
-                    className="flex items-center space-x-2 p-3 border rounded-lg cursor-pointer hover:bg-gray-50"
+                    className="flex items-center space-x-2 p-3 border rounded-lg cursor-pointer hover:bg-bg"
                   >
                     <input
                       type="checkbox"
                       checked={amenities.includes(amenity.id)}
                       onChange={() => handleAmenityToggle(amenity.id)}
-                      className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                      className="rounded border-border text-primary focus:ring-primary"
                     />
-                    <span className="text-sm text-gray-700">{amenity.name}</span>
+                    <span className="text-sm text-text">{amenity.name}</span>
                   </label>
                 ))}
               </div>
@@ -893,9 +893,9 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
 
         {/* Step 5: Images */}
         {currentStep === 5 && (
-          <div className="bg-white rounded-lg shadow p-6 space-y-6">
+          <div className="bg-surface rounded-lg shadow p-6 space-y-6">
             <h2 className="text-xl font-semibold mb-4">Property Images</h2>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-text-muted mb-4">
               Upload at least one image. The first image will be set as primary.
             </p>
 
@@ -912,7 +912,7 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
             type="button"
             onClick={prevStep}
             disabled={currentStep === 1}
-            className="px-6 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-6 py-2 border border-border rounded-md text-text hover:bg-bg disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Previous
           </button>
@@ -921,7 +921,7 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
             <button
               type="button"
               onClick={nextStep}
-              className="px-6 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-600"
+              className="px-6 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover"
             >
               Next
             </button>
@@ -929,7 +929,7 @@ const PropertyForm = ({ property: propData = null, isEdit = false }) => {
             <button
               type="submit"
               disabled={isLoading}
-              className="px-6 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-600 disabled:opacity-50"
+              className="px-6 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover disabled:opacity-50"
             >
               {isLoading ? 'Saving...' : isEditing ? 'Update Property' : 'Create Property'}
             </button>

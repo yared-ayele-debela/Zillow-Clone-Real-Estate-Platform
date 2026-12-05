@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\FeaturedListingPackage;
 use App\Models\Payment;
 use App\Models\Property;
+use App\Services\NotificationService;
 use App\Services\PaymentService;
 use App\Services\SubscriptionLimitService;
 use Illuminate\Http\Request;
@@ -155,7 +156,15 @@ class PaymentController extends Controller
 
                 DB::commit();
 
-                // TODO: Send confirmation email
+                try {
+                    app(NotificationService::class)->sendPaymentConfirmation($payment->fresh());
+                } catch (\Throwable $emailException) {
+                    Log::error('Payment confirmation email failed', [
+                        'payment_id' => $payment->id,
+                        'user_id' => $user->id,
+                        'error' => $emailException->getMessage(),
+                    ]);
+                }
 
                 return response()->json([
                     'message' => 'Payment confirmed successfully',

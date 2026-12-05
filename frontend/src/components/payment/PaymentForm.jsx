@@ -65,15 +65,15 @@ const PaymentFormContent = ({ amount, currency, onSuccess, onError, onCancel }) 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded">
+        <div className="p-3 bg-danger-soft border border-danger text-danger rounded">
           {error}
         </div>
       )}
 
-      <div className="bg-gray-50 p-4 rounded-lg">
+      <div className="bg-bg p-4 rounded-lg">
         <div className="flex justify-between items-center mb-2">
-          <span className="text-sm text-gray-600">Amount</span>
-          <span className="text-lg font-semibold text-gray-900">
+          <span className="text-sm text-text-muted">Amount</span>
+          <span className="text-lg font-semibold text-text">
             {new Intl.NumberFormat('en-US', {
               style: 'currency',
               currency: currency || 'USD',
@@ -88,7 +88,7 @@ const PaymentFormContent = ({ amount, currency, onSuccess, onError, onCancel }) 
         <button
           type="submit"
           disabled={!stripe || loading}
-          className="flex-1 bg-indigo-600 text-white py-3 px-4 rounded-md hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex-1 bg-primary text-on-primary py-3 px-4 rounded-md hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? 'Processing...' : `Pay ${new Intl.NumberFormat('en-US', {
             style: 'currency',
@@ -99,7 +99,7 @@ const PaymentFormContent = ({ amount, currency, onSuccess, onError, onCancel }) 
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-3 border border-gray-300 rounded-md hover:bg-gray-50"
+            className="px-4 py-3 border border-border rounded-md hover:bg-bg"
           >
             Cancel
           </button>
@@ -113,13 +113,13 @@ const PaymentForm = ({ isOpen, onClose, clientSecret, amount, currency = 'USD', 
   if (!isOpen || !clientSecret) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg max-w-md w-full p-6">
+    <div className="fixed inset-0 bg-overlay flex items-center justify-center z-50 p-4">
+      <div className="bg-surface rounded-lg max-w-md w-full p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-semibold text-gray-900">Payment</h2>
+          <h2 className="text-xl font-semibold text-text">Payment</h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600"
+            className="text-text-muted hover:text-text-muted"
           >
             <XMarkIcon className="h-6 w-6" />
           </button>

@@ -136,12 +136,12 @@ const AdminPaymentSettings = () => {
   return (
     <AdminLayout>
       <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Payment Settings</h1>
+        <h1 className="text-3xl font-bold text-text mb-8">Payment Settings</h1>
 
         <div className="space-y-8">
           {/* Subscription Plans */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Subscription Plans</h2>
+          <div className="bg-surface rounded-lg shadow p-6">
+            <h2 className="text-xl font-semibold text-text mb-4">Subscription Plans</h2>
             <div className="space-y-2 mb-4">
               {plans.map((plan) => (
                 <div key={plan.id} className="border rounded-md overflow-hidden">
@@ -150,7 +150,7 @@ const AdminPaymentSettings = () => {
                       <p className="font-medium">
                         {plan.name} ({plan.slug})
                       </p>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-text-muted">
                         ${plan.price} / {plan.currency}
                         {plan.max_listings != null && (
                           <span className="ml-2">
@@ -165,14 +165,14 @@ const AdminPaymentSettings = () => {
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => setEditingPlan(editingPlan?.id === plan.id ? null : { ...plan })}
-                        className="px-3 py-1 text-sm rounded bg-indigo-100 text-indigo-800 hover:bg-indigo-200"
+                        className="px-3 py-1 text-sm rounded bg-primary-soft text-primary hover:bg-primary-soft"
                       >
                         {editingPlan?.id === plan.id ? 'Cancel' : 'Edit'}
                       </button>
                       <button
                         onClick={() => togglePlanActive(plan)}
                         className={`px-3 py-1 text-sm rounded ${
-                          plan.is_active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+                          plan.is_active ? 'bg-success-soft text-success' : 'bg-surface-2 text-text'
                         }`}
                       >
                         {plan.is_active ? 'Active' : 'Inactive'}
@@ -180,10 +180,10 @@ const AdminPaymentSettings = () => {
                     </div>
                   </div>
                   {editingPlan?.id === plan.id && (
-                    <div className="border-t bg-gray-50 p-4 space-y-3">
+                    <div className="border-t bg-bg p-4 space-y-3">
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                         <div>
-                          <label className="block text-xs font-medium text-gray-600 mb-1">Max Listings</label>
+                          <label className="block text-xs font-medium text-text-muted mb-1">Max Listings</label>
                           <input
                             type="number"
                             min="0"
@@ -196,7 +196,7 @@ const AdminPaymentSettings = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-medium text-gray-600 mb-1">Max Featured</label>
+                          <label className="block text-xs font-medium text-text-muted mb-1">Max Featured</label>
                           <input
                             type="number"
                             min="0"
@@ -235,7 +235,7 @@ const AdminPaymentSettings = () => {
                       </div>
                       <button
                         onClick={savePlanEdits}
-                        className="px-3 py-1.5 bg-indigo-600 text-white text-sm rounded hover:bg-indigo-700"
+                        className="px-3 py-1.5 bg-primary text-on-primary text-sm rounded hover:bg-primary-hover"
                       >
                         Save Changes
                       </button>
@@ -245,20 +245,20 @@ const AdminPaymentSettings = () => {
               ))}
             </div>
 
-            <div className="border-t border-gray-200 pt-6">
-              <h3 className="text-sm font-medium text-gray-700 mb-3">Add New Plan</h3>
+            <div className="border-t border-border pt-6">
+              <h3 className="text-sm font-medium text-text mb-3">Add New Plan</h3>
               <div className="grid grid-cols-1 md:grid-cols-4 gap-2">
                 <input
                   placeholder="Plan Name"
                   value={newPlan.name}
                   onChange={(e) => setNewPlan({ ...newPlan, name: e.target.value })}
-                  className="px-3 py-2 border border-gray-300 rounded-md"
+                  className="px-3 py-2 border border-border rounded-md"
                 />
                 <input
                   placeholder="Slug (e.g. premium)"
                   value={newPlan.slug}
                   onChange={(e) => setNewPlan({ ...newPlan, slug: e.target.value })}
-                  className="px-3 py-2 border border-gray-300 rounded-md"
+                  className="px-3 py-2 border border-border rounded-md"
                 />
                 <input
                   placeholder="Price"
@@ -266,7 +266,7 @@ const AdminPaymentSettings = () => {
                   step="0.01"
                   value={newPlan.price}
                   onChange={(e) => setNewPlan({ ...newPlan, price: e.target.value })}
-                  className="px-3 py-2 border border-gray-300 rounded-md"
+                  className="px-3 py-2 border border-border rounded-md"
                 />
                 <input
                   placeholder="Stripe Price ID"
@@ -274,12 +274,12 @@ const AdminPaymentSettings = () => {
                   onChange={(e) =>
                     setNewPlan({ ...newPlan, stripe_price_id: e.target.value })
                   }
-                  className="px-3 py-2 border border-gray-300 rounded-md"
+                  className="px-3 py-2 border border-border rounded-md"
                 />
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-2">
                 <div>
-                  <label className="block text-xs text-gray-600 mb-0.5">Max Listings (0=unlimited)</label>
+                  <label className="block text-xs text-text-muted mb-0.5">Max Listings (0=unlimited)</label>
                   <input
                     type="number"
                     min="0"
@@ -288,11 +288,11 @@ const AdminPaymentSettings = () => {
                     onChange={(e) =>
                       setNewPlan({ ...newPlan, max_listings: e.target.value === '' ? 0 : parseInt(e.target.value, 10) })
                     }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                    className="w-full px-3 py-2 border border-border rounded-md"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-gray-600 mb-0.5">Max Featured (0=unlimited)</label>
+                  <label className="block text-xs text-text-muted mb-0.5">Max Featured (0=unlimited)</label>
                   <input
                     type="number"
                     min="0"
@@ -301,7 +301,7 @@ const AdminPaymentSettings = () => {
                     onChange={(e) =>
                       setNewPlan({ ...newPlan, max_featured_listings: e.target.value === '' ? 0 : parseInt(e.target.value, 10) })
                     }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                    className="w-full px-3 py-2 border border-border rounded-md"
                   />
                 </div>
                 <div className="flex items-center gap-2 pt-5">
@@ -334,17 +334,17 @@ const AdminPaymentSettings = () => {
                   placeholder="Add feature"
                   value={newPlanFeature}
                   onChange={(e) => setNewPlanFeature(e.target.value)}
-                  className="flex-1 px-3 py-2 border border-gray-300 rounded-md"
+                  className="flex-1 px-3 py-2 border border-border rounded-md"
                 />
                 <button
                   onClick={addPlanFeature}
-                  className="px-3 py-2 bg-gray-200 rounded-md hover:bg-gray-300"
+                  className="px-3 py-2 bg-surface-2 rounded-md hover:bg-surface-2"
                 >
                   Add
                 </button>
                 <button
                   onClick={createPlan}
-                  className="px-3 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+                  className="px-3 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover"
                 >
                   Create Plan
                 </button>
@@ -354,12 +354,12 @@ const AdminPaymentSettings = () => {
                   {newPlan.features.map((f, i) => (
                     <span
                       key={i}
-                      className="px-2 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs inline-flex items-center"
+                      className="px-2 py-1 bg-primary-soft text-primary rounded-full text-xs inline-flex items-center"
                     >
                       {f}
                       <button
                         onClick={() => removePlanFeature(i)}
-                        className="ml-2 hover:text-indigo-900"
+                        className="ml-2 hover:text-primary"
                       >
                         ×
                       </button>
@@ -371,8 +371,8 @@ const AdminPaymentSettings = () => {
           </div>
 
           {/* Featured Packages */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Featured Packages</h2>
+          <div className="bg-surface rounded-lg shadow p-6">
+            <h2 className="text-xl font-semibold text-text mb-4">Featured Packages</h2>
             <div className="space-y-2 mb-4">
               {featuredPackages.map((pkg) => (
                 <div
@@ -381,14 +381,14 @@ const AdminPaymentSettings = () => {
                 >
                   <div>
                     <p className="font-medium">{pkg.name}</p>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-text-muted">
                       {pkg.duration_days} days - ${pkg.price}
                     </p>
                   </div>
                   <button
                     onClick={() => togglePackageActive(pkg)}
                     className={`px-3 py-1 text-sm rounded ${
-                      pkg.is_active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+                      pkg.is_active ? 'bg-success-soft text-success' : 'bg-surface-2 text-text'
                     }`}
                   >
                     {pkg.is_active ? 'Active' : 'Inactive'}
@@ -397,14 +397,14 @@ const AdminPaymentSettings = () => {
               ))}
             </div>
 
-            <div className="border-t border-gray-200 pt-6">
-              <h3 className="text-sm font-medium text-gray-700 mb-3">Add New Package</h3>
+            <div className="border-t border-border pt-6">
+              <h3 className="text-sm font-medium text-text mb-3">Add New Package</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                 <input
                   placeholder="Package Name"
                   value={newPackage.name}
                   onChange={(e) => setNewPackage({ ...newPackage, name: e.target.value })}
-                  className="px-3 py-2 border border-gray-300 rounded-md"
+                  className="px-3 py-2 border border-border rounded-md"
                 />
                 <input
                   placeholder="Duration Days"
@@ -413,7 +413,7 @@ const AdminPaymentSettings = () => {
                   onChange={(e) =>
                     setNewPackage({ ...newPackage, duration_days: e.target.value })
                   }
-                  className="px-3 py-2 border border-gray-300 rounded-md"
+                  className="px-3 py-2 border border-border rounded-md"
                 />
                 <input
                   placeholder="Price"
@@ -421,12 +421,12 @@ const AdminPaymentSettings = () => {
                   step="0.01"
                   value={newPackage.price}
                   onChange={(e) => setNewPackage({ ...newPackage, price: e.target.value })}
-                  className="px-3 py-2 border border-gray-300 rounded-md"
+                  className="px-3 py-2 border border-border rounded-md"
                 />
               </div>
               <button
                 onClick={createFeaturedPackage}
-                className="mt-2 px-3 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+                className="mt-2 px-3 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover"
               >
                 Create Package
               </button>

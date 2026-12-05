@@ -106,13 +106,13 @@ const TourRequestForm = ({ isOpen, onClose, property, receiverId, onSuccess }) =
   const minDate = new Date().toISOString().split('T')[0];
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-        <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-          <h2 className="text-xl font-semibold text-gray-900">Request a Tour</h2>
+    <div className="fixed inset-0 bg-overlay flex items-center justify-center z-50 p-4">
+      <div className="bg-surface rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="sticky top-0 bg-surface border-b border-border px-6 py-4 flex items-center justify-between">
+          <h2 className="text-xl font-semibold text-text">Request a Tour</h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600"
+            className="text-text-muted hover:text-text-muted"
           >
             <XMarkIcon className="h-6 w-6" />
           </button>
@@ -120,15 +120,15 @@ const TourRequestForm = ({ isOpen, onClose, property, receiverId, onSuccess }) =
 
         <form onSubmit={handleSubmit} className="p-6">
           {error && (
-            <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded">
+            <div className="mb-4 p-3 bg-danger-soft border border-danger text-danger rounded">
               {error}
             </div>
           )}
 
           {property && (
-            <div className="mb-6 p-4 bg-gray-50 rounded-lg">
-              <h3 className="font-medium text-gray-900 mb-2">{property.title}</h3>
-              <p className="text-sm text-gray-600">
+            <div className="mb-6 p-4 bg-bg rounded-lg">
+              <h3 className="font-medium text-text mb-2">{property.title}</h3>
+              <p className="text-sm text-text-muted">
                 {property.address}, {property.city}, {property.state}
               </p>
             </div>
@@ -137,7 +137,7 @@ const TourRequestForm = ({ isOpen, onClose, property, receiverId, onSuccess }) =
           <div className="space-y-6">
             {/* Preferred Dates */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-text mb-2">
                 <CalendarIcon className="h-5 w-5 inline mr-1" />
                 Preferred Dates *
               </label>
@@ -147,13 +147,13 @@ const TourRequestForm = ({ isOpen, onClose, property, receiverId, onSuccess }) =
                   value={selectedDate}
                   onChange={(e) => setSelectedDate(e.target.value)}
                   min={minDate}
-                  className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500"
+                  className="flex-1 px-3 py-2 border border-border rounded-md focus:ring-primary focus:border-primary"
                 />
                 <button
                   type="button"
                   onClick={handleAddDate}
                   disabled={!selectedDate}
-                  className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Add
                 </button>
@@ -163,13 +163,13 @@ const TourRequestForm = ({ isOpen, onClose, property, receiverId, onSuccess }) =
                   {formData.preferred_dates.map((date) => (
                     <span
                       key={date}
-                      className="inline-flex items-center gap-1 px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm"
+                      className="inline-flex items-center gap-1 px-3 py-1 bg-primary-soft text-primary rounded-full text-sm"
                     >
                       {new Date(date).toLocaleDateString()}
                       <button
                         type="button"
                         onClick={() => handleRemoveDate(date)}
-                        className="text-indigo-600 hover:text-indigo-800"
+                        className="text-primary hover:text-primary"
                       >
                         ×
                       </button>
@@ -181,7 +181,7 @@ const TourRequestForm = ({ isOpen, onClose, property, receiverId, onSuccess }) =
 
             {/* Preferred Times */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-text mb-2">
                 <ClockIcon className="h-5 w-5 inline mr-1" />
                 Preferred Times (Optional)
               </label>
@@ -189,7 +189,7 @@ const TourRequestForm = ({ isOpen, onClose, property, receiverId, onSuccess }) =
                 <select
                   value={selectedTime}
                   onChange={(e) => setSelectedTime(e.target.value)}
-                  className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500"
+                  className="flex-1 px-3 py-2 border border-border rounded-md focus:ring-primary focus:border-primary"
                 >
                   <option value="">Select a time</option>
                   {timeSlots.map((time) => (
@@ -202,7 +202,7 @@ const TourRequestForm = ({ isOpen, onClose, property, receiverId, onSuccess }) =
                   type="button"
                   onClick={handleAddTime}
                   disabled={!selectedTime}
-                  className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Add
                 </button>
@@ -212,13 +212,13 @@ const TourRequestForm = ({ isOpen, onClose, property, receiverId, onSuccess }) =
                   {formData.preferred_times.map((time) => (
                     <span
                       key={time}
-                      className="inline-flex items-center gap-1 px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm"
+                      className="inline-flex items-center gap-1 px-3 py-1 bg-primary-soft text-primary rounded-full text-sm"
                     >
                       {time}
                       <button
                         type="button"
                         onClick={() => handleRemoveTime(time)}
-                        className="text-indigo-600 hover:text-indigo-800"
+                        className="text-primary hover:text-primary"
                       >
                         ×
                       </button>
@@ -230,28 +230,28 @@ const TourRequestForm = ({ isOpen, onClose, property, receiverId, onSuccess }) =
 
             {/* Notes */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text mb-1">
                 Additional Notes
               </label>
               <textarea
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                 rows={3}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 border border-border rounded-md focus:ring-primary focus:border-primary"
                 placeholder="Any special requests or questions..."
               />
             </div>
 
             {/* Message */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text mb-1">
                 Message (Optional)
               </label>
               <textarea
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 rows={4}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 border border-border rounded-md focus:ring-primary focus:border-primary"
                 placeholder="Additional message for the agent..."
               />
             </div>
@@ -261,14 +261,14 @@ const TourRequestForm = ({ isOpen, onClose, property, receiverId, onSuccess }) =
             <button
               type="submit"
               disabled={loading || formData.preferred_dates.length === 0}
-              className="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 bg-primary text-on-primary py-2 px-4 rounded-md hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? 'Submitting...' : 'Submit Tour Request'}
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50"
+              className="px-4 py-2 border border-border rounded-md hover:bg-bg"
             >
               Cancel
             </button>

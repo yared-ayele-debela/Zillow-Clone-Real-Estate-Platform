@@ -107,8 +107,8 @@ const AdminRoles = () => {
   if (loading) {
     return (
       <AdminLayout>
-        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-          <div className="text-gray-500">Loading roles...</div>
+        <div className="min-h-screen bg-bg flex items-center justify-center">
+          <div className="text-text-muted">Loading roles...</div>
         </div>
       </AdminLayout>
     );
@@ -117,12 +117,12 @@ const AdminRoles = () => {
   return (
     <AdminLayout>
       <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Roles</h1>
+        <h1 className="text-3xl font-bold text-text mb-8">Roles</h1>
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           {/* Create/Edit Role Form */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">
+          <div className="bg-surface rounded-lg shadow p-6">
+            <h2 className="text-lg font-semibold text-text mb-4">
               {editingRoleId ? 'Edit Role' : 'Create Role'}
             </h2>
             <div className="space-y-3">
@@ -131,33 +131,33 @@ const AdminRoles = () => {
                 placeholder="Role name (e.g. manager)"
                 value={roleForm.name}
                 onChange={(e) => setRoleForm({ ...roleForm, name: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                className="w-full px-3 py-2 border border-border rounded-md"
               />
               <input
                 type="text"
                 placeholder="Guard name (web/api)"
                 value={roleForm.guard_name}
                 onChange={(e) => setRoleForm({ ...roleForm, guard_name: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                className="w-full px-3 py-2 border border-border rounded-md"
               />
             </div>
 
             <div className="mt-4">
-              <p className="text-sm font-medium text-gray-700 mb-2">Assign Permissions</p>
-              <div className="max-h-48 overflow-y-auto border border-gray-200 rounded-md bg-gray-50 p-3 space-y-2">
+              <p className="text-sm font-medium text-text mb-2">Assign Permissions</p>
+              <div className="max-h-48 overflow-y-auto border border-border rounded-md bg-bg p-3 space-y-2">
                 {permissions.length === 0 && (
-                  <p className="text-sm text-gray-500">No permissions available.</p>
+                  <p className="text-sm text-text-muted">No permissions available.</p>
                 )}
                 {permissions.map((permission) => (
                   <label
                     key={permission.id}
-                    className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"
+                    className="flex items-center gap-2 text-sm text-text cursor-pointer"
                   >
                     <input
                       type="checkbox"
                       checked={roleForm.permission_ids.includes(permission.id)}
                       onChange={() => toggleRolePermission(permission.id)}
-                      className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                      className="rounded border-border text-primary focus:ring-primary"
                     />
                     {permission.name}
                   </label>
@@ -169,14 +169,14 @@ const AdminRoles = () => {
               <button
                 onClick={saveRole}
                 disabled={saving}
-                className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 disabled:opacity-50"
+                className="px-4 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover disabled:opacity-50"
               >
                 {saving ? 'Saving...' : editingRoleId ? 'Update Role' : 'Create Role'}
               </button>
               {editingRoleId && (
                 <button
                   onClick={resetRoleForm}
-                  className="px-4 py-2 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
+                  className="px-4 py-2 bg-surface border border-border rounded-md hover:bg-bg"
                 >
                   Cancel
                 </button>
@@ -185,44 +185,44 @@ const AdminRoles = () => {
           </div>
 
           {/* Roles List */}
-          <div className="bg-white rounded-lg shadow overflow-hidden">
-            <div className="px-4 py-3 bg-gray-50 border-b border-gray-200">
-              <h2 className="font-semibold text-gray-900">All Roles</h2>
+          <div className="bg-surface rounded-lg shadow overflow-hidden">
+            <div className="px-4 py-3 bg-bg border-b border-border">
+              <h2 className="font-semibold text-text">All Roles</h2>
             </div>
-            <div className="divide-y divide-gray-200 max-h-[500px] overflow-y-auto">
+            <div className="divide-y divide-border max-h-[500px] overflow-y-auto">
               {roles.length === 0 && (
-                <div className="px-4 py-6 text-sm text-gray-500">No roles found.</div>
+                <div className="px-4 py-6 text-sm text-text-muted">No roles found.</div>
               )}
               {roles.map((role) => (
                 <div key={role.id} className="px-4 py-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-sm font-semibold text-gray-900">{role.name}</p>
-                      <p className="text-xs text-gray-500">Guard: {role.guard_name}</p>
+                      <p className="text-sm font-semibold text-text">{role.name}</p>
+                      <p className="text-xs text-text-muted">Guard: {role.guard_name}</p>
                       <div className="flex flex-wrap gap-1 mt-2">
                         {(role.permissions || []).map((permission) => (
                           <span
                             key={permission.id}
-                            className="px-2 py-0.5 rounded-full text-xs bg-indigo-50 text-indigo-700"
+                            className="px-2 py-0.5 rounded-full text-xs bg-primary-soft text-primary"
                           >
                             {permission.name}
                           </span>
                         ))}
                         {(role.permissions || []).length === 0 && (
-                          <span className="text-xs text-gray-400">No permissions assigned</span>
+                          <span className="text-xs text-text-muted">No permissions assigned</span>
                         )}
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => editRole(role)}
-                        className="px-2 py-1 text-xs bg-indigo-50 text-indigo-700 rounded hover:bg-indigo-100"
+                        className="px-2 py-1 text-xs bg-primary-soft text-primary rounded hover:bg-primary-soft"
                       >
                         Edit
                       </button>
                       <button
                         onClick={() => deleteRole(role.id)}
-                        className="px-2 py-1 text-xs bg-red-50 text-red-700 rounded hover:bg-red-100"
+                        className="px-2 py-1 text-xs bg-danger-soft text-danger rounded hover:bg-danger-soft"
                       >
                         Delete
                       </button>

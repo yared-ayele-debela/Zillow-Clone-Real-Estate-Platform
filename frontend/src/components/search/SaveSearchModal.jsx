@@ -56,14 +56,14 @@ const SaveSearchModal = ({ isOpen, onClose, filters, onSave, initialName = '' })
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
       <div className="flex items-center justify-center min-h-screen px-4">
-        <div className="fixed inset-0 bg-black bg-opacity-50" onClick={onClose}></div>
+        <div className="fixed inset-0 bg-overlay" onClick={onClose}></div>
         
-        <div className="relative bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+        <div className="relative bg-surface rounded-lg shadow-xl max-w-md w-full p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-semibold text-gray-900">Save Search</h2>
+            <h2 className="text-xl font-semibold text-text">Save Search</h2>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600"
+              className="text-text-muted hover:text-text-muted"
             >
               <XMarkIcon className="w-6 h-6" />
             </button>
@@ -71,13 +71,13 @@ const SaveSearchModal = ({ isOpen, onClose, filters, onSave, initialName = '' })
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
-              <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
+              <div className="bg-danger-soft border border-danger text-danger px-4 py-3 rounded">
                 {error}
               </div>
             )}
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text mb-1">
                 Search Name
               </label>
               <input
@@ -85,7 +85,7 @@ const SaveSearchModal = ({ isOpen, onClose, filters, onSave, initialName = '' })
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g., 3 Bedroom Houses in LA"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                 required
               />
             </div>
@@ -96,9 +96,9 @@ const SaveSearchModal = ({ isOpen, onClose, filters, onSave, initialName = '' })
                 id="email_notifications"
                 checked={emailNotifications}
                 onChange={(e) => setEmailNotifications(e.target.checked)}
-                className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                className="rounded border-border text-primary focus:ring-primary"
               />
-              <label htmlFor="email_notifications" className="ml-2 text-sm text-gray-700">
+              <label htmlFor="email_notifications" className="ml-2 text-sm text-text">
                 Email me when new properties match this search
               </label>
             </div>
@@ -107,14 +107,14 @@ const SaveSearchModal = ({ isOpen, onClose, filters, onSave, initialName = '' })
               <button
                 type="submit"
                 disabled={isLoading}
-                className="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-50"
+                className="flex-1 bg-primary text-on-primary py-2 px-4 rounded-md hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50"
               >
                 {isLoading ? 'Saving...' : 'Save Search'}
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-500"
+                className="px-4 py-2 border border-border rounded-md hover:bg-bg focus:outline-none focus:ring-2 focus:ring-border"
               >
                 Cancel
               </button>

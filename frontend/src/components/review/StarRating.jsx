@@ -34,9 +34,9 @@ const StarRating = ({ rating, onRatingChange, interactive = false, size = 'md' }
           className={interactive ? 'cursor-pointer hover:scale-110 transition-transform' : 'cursor-default'}
         >
           {value <= rating ? (
-            <StarIcon className={`${sizeClass} text-yellow-400`} />
+            <StarIcon className={`${sizeClass} text-warning`} />
           ) : (
-            <StarIconOutline className={`${sizeClass} text-gray-300`} />
+            <StarIconOutline className={`${sizeClass} text-text-muted`} />
           )}
         </button>
       ))}

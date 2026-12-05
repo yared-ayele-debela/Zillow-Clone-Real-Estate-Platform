@@ -61,10 +61,10 @@ const AdminDashboard = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-bg flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading dashboard...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
+          <p className="mt-4 text-text-muted">Loading dashboard...</p>
         </div>
       </div>
     );
@@ -72,12 +72,12 @@ const AdminDashboard = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-bg flex items-center justify-center">
         <div className="text-center">
-          <p className="text-red-600 mb-4">{error}</p>
+          <p className="text-danger mb-4">{error}</p>
           <button
             onClick={fetchDashboard}
-            className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+            className="px-4 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover"
           >
             Retry
           </button>
@@ -124,9 +124,9 @@ const AdminDashboard = () => {
   };
 
   const growthClass = (value) => {
-    if ((value || 0) > 0) return 'text-green-600';
-    if ((value || 0) < 0) return 'text-red-600';
-    return 'text-gray-500';
+    if ((value || 0) > 0) return 'text-success';
+    if ((value || 0) < 0) return 'text-danger';
+    return 'text-text-muted';
   };
 
   const statCards = [
@@ -134,250 +134,275 @@ const AdminDashboard = () => {
       title: 'Total Users',
       value: stats.total_users || 0,
       icon: UsersIcon,
-      color: 'bg-blue-500',
+      color: 'bg-primary-soft',
+      textColor: 'text-primary',
       link: '/admin/users',
     },
     {
       title: 'Total Properties',
       value: stats.total_properties || 0,
       icon: HomeIcon,
-      color: 'bg-green-500',
+      color: 'bg-success-soft',
+      textColor: 'text-success',
       link: '/admin/properties',
     },
     {
       title: 'Active Subscriptions',
       value: stats.active_subscriptions || 0,
       icon: CreditCardIcon,
-      color: 'bg-indigo-500',
+      color: 'bg-primary-soft',
+      textColor: 'text-primary',
     },
     {
       title: 'Active Listings',
       value: stats.active_listings || 0,
       icon: CheckCircleIcon,
-      color: 'bg-purple-500',
+      color: 'bg-success-soft',
+      textColor: 'text-success',
     },
     {
       title: 'Pending Approvals',
       value: stats.pending_approvals || 0,
       icon: ClockIcon,
-      color: 'bg-yellow-500',
+      color: 'bg-warning-soft',
+      textColor: 'text-warning',
       link: '/admin/properties?is_approved=false',
     },
     {
       title: 'Pending Reviews',
       value: stats.pending_reviews || 0,
       icon: ClockIcon,
-      color: 'bg-orange-500',
+      color: 'bg-warning-soft',
+      textColor: 'text-warning',
       link: '/admin/reviews',
     },
     {
       title: 'Total Messages',
       value: stats.total_messages || 0,
       icon: EnvelopeIcon,
-      color: 'bg-pink-500',
+      color: 'bg-surface-2',
+      textColor: 'text-text-muted',
     },
   ];
 
   return (
     <AdminLayout>
-      <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
-          <p className="mt-2 text-gray-600">Overview of your platform</p>
-        </div>
-
-        {/* Quick Actions */}
-        <div className="mb-8 flex gap-4">
+      <div className="mx-auto max-w-8xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight text-text">Admin Dashboard</h1>
+            <p className="mt-2 text-text-muted">Platform performance and recent activity.</p>
+          </div>
           <Link
             to="/admin/analytics"
-            className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
           >
             <ChartBarIcon className="h-5 w-5" />
-            View Analytics
+            Open analytics
           </Link>
         </div>
 
+        <section aria-label="Platform overview" className="mb-8">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-lg font-semibold text-text">Platform overview</h2>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {statCards.map((stat) => {
+              const Icon = stat.icon;
+              const content = (
+                <div className="h-full rounded-xl border border-border bg-surface p-5 shadow-sm transition group-hover:-translate-y-0.5 group-hover:shadow-md">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-medium text-text-muted">{stat.title}</p>
+                      <p className="mt-3 text-3xl font-semibold tracking-tight text-text">
+                        {Number(stat.value).toLocaleString()}
+                      </p>
+                    </div>
+                    <span className={`rounded-xl p-3 ${stat.color}`}>
+                      <Icon className={`h-5 w-5 ${stat.textColor}`} />
+                    </span>
+                  </div>
+                </div>
+              );
+
+              return stat.link ? (
+                <Link
+                  key={stat.title}
+                  to={stat.link}
+                  className="group rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  {content}
+                </Link>
+              ) : (
+                <div key={stat.title}>{content}</div>
+              );
+            })}
+          </div>
+        </section>
+
         {/* Advanced Report */}
-        <div className="bg-white rounded-lg shadow p-6 mb-8">
+        <section className="mb-8 rounded-xl border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
             <div>
-              <h2 className="text-xl font-semibold text-gray-900">Advanced Report</h2>
-              <p className="text-sm text-gray-600">Filter performance by date range and trend grouping.</p>
+              <h2 className="text-xl font-semibold text-text">Performance report</h2>
+              <p className="mt-1 text-sm text-text-muted">Compare platform activity across a selected period.</p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 w-full md:w-auto">
+            <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:w-auto xl:grid-cols-4">
+              <label className="text-xs font-medium text-text-muted">
+                From
               <input
                 type="date"
                 value={reportFilters.start_date}
                 onChange={(e) => setReportFilters((prev) => ({ ...prev, start_date: e.target.value }))}
-                className="px-3 py-2 border border-gray-300 rounded-md text-sm"
+                  className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-sm text-text"
               />
+              </label>
+              <label className="text-xs font-medium text-text-muted">
+                To
               <input
                 type="date"
                 value={reportFilters.end_date}
                 onChange={(e) => setReportFilters((prev) => ({ ...prev, end_date: e.target.value }))}
-                className="px-3 py-2 border border-gray-300 rounded-md text-sm"
+                  className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-sm text-text"
               />
+              </label>
+              <label className="text-xs font-medium text-text-muted">
+                Group by
               <select
                 value={reportFilters.group_by}
                 onChange={(e) => setReportFilters((prev) => ({ ...prev, group_by: e.target.value }))}
-                className="px-3 py-2 border border-gray-300 rounded-md text-sm"
+                  className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-sm text-text"
               >
                 <option value="day">Daily</option>
                 <option value="week">Weekly</option>
                 <option value="month">Monthly</option>
               </select>
+              </label>
               <button
                 onClick={applyReportFilters}
                 disabled={loadingReport}
-                className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 disabled:opacity-50 text-sm"
+                className="self-end rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {loadingReport ? 'Applying...' : 'Apply'}
+                {loadingReport ? 'Updating…' : 'Update report'}
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <div className="border border-gray-200 rounded-lg p-4">
-              <p className="text-sm text-gray-600">New Users</p>
-              <p className="text-2xl font-bold text-gray-900">{reportKpis.current?.new_users || 0}</p>
-              <p className={`text-xs mt-1 ${growthClass(reportKpis.growth?.new_users)}`}>
-                {reportKpis.growth?.new_users ?? 0}% vs previous period
-              </p>
+          <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="rounded-xl border border-border bg-bg p-4">
+              <p className="text-sm text-text-muted">New Users</p>
+              <div className="mt-2 flex items-end justify-between gap-3">
+                <p className="text-2xl font-semibold tracking-tight text-text">{Number(reportKpis.current?.new_users || 0).toLocaleString()}</p>
+                <span className={`rounded-full bg-surface px-2 py-1 text-xs font-medium ${growthClass(reportKpis.growth?.new_users)}`}>
+                  {reportKpis.growth?.new_users ?? 0}% vs prior period
+                </span>
+              </div>
             </div>
-            <div className="border border-gray-200 rounded-lg p-4">
-              <p className="text-sm text-gray-600">New Properties</p>
-              <p className="text-2xl font-bold text-gray-900">{reportKpis.current?.new_properties || 0}</p>
-              <p className={`text-xs mt-1 ${growthClass(reportKpis.growth?.new_properties)}`}>
-                {reportKpis.growth?.new_properties ?? 0}% vs previous period
-              </p>
+            <div className="rounded-xl border border-border bg-bg p-4">
+              <p className="text-sm text-text-muted">New Properties</p>
+              <div className="mt-2 flex items-end justify-between gap-3">
+                <p className="text-2xl font-semibold tracking-tight text-text">{Number(reportKpis.current?.new_properties || 0).toLocaleString()}</p>
+                <span className={`rounded-full bg-surface px-2 py-1 text-xs font-medium ${growthClass(reportKpis.growth?.new_properties)}`}>
+                  {reportKpis.growth?.new_properties ?? 0}% vs prior period
+                </span>
+              </div>
             </div>
-            <div className="border border-gray-200 rounded-lg p-4">
-              <p className="text-sm text-gray-600">Revenue (Completed Payments)</p>
-              <p className="text-2xl font-bold text-gray-900">
-                ${(reportKpis.current?.revenue || 0).toLocaleString()}
-              </p>
-              <p className={`text-xs mt-1 ${growthClass(reportKpis.growth?.revenue)}`}>
-                {reportKpis.growth?.revenue ?? 0}% vs previous period
-              </p>
+            <div className="rounded-xl border border-border bg-bg p-4">
+              <p className="text-sm text-text-muted">Completed payment revenue</p>
+              <div className="mt-2 flex items-end justify-between gap-3">
+                <p className="text-2xl font-semibold tracking-tight text-text">
+                  ${(reportKpis.current?.revenue || 0).toLocaleString()}
+                </p>
+                <span className={`rounded-full bg-surface px-2 py-1 text-xs font-medium ${growthClass(reportKpis.growth?.revenue)}`}>
+                  {reportKpis.growth?.revenue ?? 0}% vs prior period
+                </span>
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-            <div className="border border-gray-200 rounded-lg p-4">
-              <h3 className="text-sm font-semibold text-gray-900 mb-3">Trend Overview</h3>
+          <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
+            <div className="rounded-xl border border-border p-4 xl:col-span-2">
+              <h3 className="mb-3 text-sm font-semibold text-text">Activity trends</h3>
               {combinedTrendData.length > 0 ? (
                 <ResponsiveContainer width="100%" height={260}>
                   <LineChart data={combinedTrendData}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="bucket" />
-                    <YAxis />
-                    <Tooltip />
-                    <Legend />
-                    <Line type="monotone" dataKey="users" stroke="#2563EB" name="Users" />
-                    <Line type="monotone" dataKey="properties" stroke="#10B981" name="Properties" />
-                    <Line type="monotone" dataKey="messages" stroke="#F59E0B" name="Messages" />
+                    <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
+                    <XAxis dataKey="bucket" stroke="var(--text-muted)" />
+                    <YAxis stroke="var(--text-muted)" />
+                    <Tooltip contentStyle={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)', color: 'var(--text)' }} labelStyle={{ color: 'var(--text)' }} itemStyle={{ color: 'var(--text)' }} />
+                    <Legend wrapperStyle={{ color: 'var(--text-muted)' }} />
+                    <Line type="monotone" dataKey="users" stroke="var(--primary)" name="Users" />
+                    <Line type="monotone" dataKey="properties" stroke="var(--success)" name="Properties" />
+                    <Line type="monotone" dataKey="messages" stroke="var(--warning)" name="Messages" />
                   </LineChart>
                 </ResponsiveContainer>
               ) : (
-                <p className="text-sm text-gray-500 py-16 text-center">No trend data in selected period.</p>
+                <p className="text-sm text-text-muted py-16 text-center">No trend data in selected period.</p>
               )}
             </div>
 
-            <div className="border border-gray-200 rounded-lg p-4">
-              <h3 className="text-sm font-semibold text-gray-900 mb-3">Top Locations</h3>
-              {(advancedReport?.top_locations || []).length > 0 ? (
-                <div className="space-y-2 max-h-64 overflow-y-auto">
-                  {advancedReport.top_locations.map((location, index) => (
-                    <div key={`${location.city}-${location.state}-${index}`} className="flex items-center justify-between text-sm">
-                      <span className="text-gray-700">{location.city}, {location.state}</span>
-                      <span className="font-semibold text-gray-900">{location.count}</span>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-sm text-gray-500 py-16 text-center">No location data in selected period.</p>
-              )}
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-1">
+              <div className="rounded-xl border border-border p-4">
+                <h3 className="mb-3 text-sm font-semibold text-text">Top locations</h3>
+                {(advancedReport?.top_locations || []).length > 0 ? (
+                  <div className="space-y-2">
+                    {advancedReport.top_locations.slice(0, 5).map((location, index) => (
+                      <div key={`${location.city}-${location.state}-${index}`} className="flex items-center justify-between gap-3 text-sm">
+                        <span className="min-w-0 truncate text-text">{location.city}, {location.state}</span>
+                        <span className="shrink-0 font-semibold tabular-nums text-text">{location.count}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="py-6 text-center text-sm text-text-muted">No location data for this period.</p>
+                )}
+              </div>
+
+              <div className="rounded-xl border border-border p-4">
+                <h3 className="mb-3 text-sm font-semibold text-text">Top agents</h3>
+                {(advancedReport?.top_agents || []).length > 0 ? (
+                  <div className="space-y-2">
+                    {advancedReport.top_agents.slice(0, 5).map((agent) => (
+                      <div key={agent.id} className="flex items-center justify-between gap-3 text-sm">
+                        <span className="min-w-0 truncate text-text">{agent.name}</span>
+                        <span className="shrink-0 font-semibold tabular-nums text-text">{agent.properties_count}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="py-6 text-center text-sm text-text-muted">No agent activity for this period.</p>
+                )}
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mt-6">
-            <div className="border border-gray-200 rounded-lg p-4">
-              <h3 className="text-sm font-semibold text-gray-900 mb-3">Top Agents by Properties Added</h3>
-              {(advancedReport?.top_agents || []).length > 0 ? (
-                <div className="space-y-2 max-h-64 overflow-y-auto">
-                  {advancedReport.top_agents.map((agent) => (
-                    <div key={agent.id} className="flex items-center justify-between text-sm">
-                      <span className="text-gray-700">{agent.name}</span>
-                      <span className="font-semibold text-gray-900">{agent.properties_count}</span>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-sm text-gray-500 py-16 text-center">No agent activity in selected period.</p>
-              )}
-            </div>
-
-            <div className="border border-gray-200 rounded-lg p-4">
-              <h3 className="text-sm font-semibold text-gray-900 mb-3">Properties by Type</h3>
+          <div className="mt-5 rounded-xl border border-border p-4">
+            <h3 className="mb-3 text-sm font-semibold text-text">Properties by type</h3>
               {(advancedReport?.properties_by_type || []).length > 0 ? (
-                <ResponsiveContainer width="100%" height={240}>
+                <ResponsiveContainer width="100%" height={220}>
                   <BarChart data={advancedReport.properties_by_type}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="property_type" />
-                    <YAxis />
-                    <Tooltip />
-                    <Bar dataKey="count" fill="#4F46E5" />
+                    <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
+                    <XAxis dataKey="property_type" stroke="var(--text-muted)" />
+                    <YAxis stroke="var(--text-muted)" />
+                    <Tooltip contentStyle={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)', color: 'var(--text)' }} labelStyle={{ color: 'var(--text)' }} itemStyle={{ color: 'var(--text)' }} />
+                    <Bar dataKey="count" fill="var(--primary)" />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
-                <p className="text-sm text-gray-500 py-16 text-center">No property type data in selected period.</p>
+                <p className="py-12 text-center text-sm text-text-muted">No property type data for this period.</p>
               )}
-            </div>
           </div>
-        </div>
-
-        {/* Statistics Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 mb-8">
-          {statCards.map((stat, index) => {
-            const Icon = stat.icon;
-            const content = (
-              <div className="bg-white rounded-lg shadow p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-gray-600">{stat.title}</p>
-                    <p className="text-3xl font-bold text-gray-900 mt-2">
-                      {stat.value.toLocaleString()}
-                    </p>
-                  </div>
-                  <div className={`${stat.color} p-3 rounded-lg`}>
-                    <Icon className="h-8 w-8 text-white" />
-                  </div>
-                </div>
-              </div>
-            );
-
-            if (stat.link) {
-              return (
-                <Link key={index} to={stat.link}>
-                  {content}
-                </Link>
-              );
-            }
-
-            return <div key={index}>{content}</div>;
-          })}
-        </div>
+        </section>
 
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
           {/* Recent Properties */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div className="px-6 py-4 border-b border-gray-100 bg-gray-50/50">
+          <div className="bg-surface rounded-xl shadow-sm border border-border overflow-hidden">
+            <div className="px-6 py-4 border-b border-border bg-bg">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-gray-900">Recent Properties</h2>
+                <h2 className="text-lg font-semibold text-text">Recent Properties</h2>
                 <Link
                   to="/admin/properties"
-                  className="text-indigo-600 hover:text-indigo-700 text-sm font-medium"
+                  className="text-primary hover:text-primary text-sm font-medium"
                 >
                   View All
                 </Link>
@@ -385,14 +410,14 @@ const AdminDashboard = () => {
             </div>
             <div className="p-4 max-h-80 overflow-y-auto">
               {dashboardData?.recent_properties?.length === 0 ? (
-                <p className="text-gray-500 text-center py-8 text-sm">No properties yet</p>
+                <p className="text-text-muted text-center py-8 text-sm">No properties yet</p>
               ) : (
                 <div className="space-y-3">
                   {dashboardData?.recent_properties?.map((property) => (
                     <Link
                       key={property.id}
                       to={`/properties/${property.uuid || property.id}`}
-                      className="block p-3 border border-gray-100 rounded-lg hover:border-indigo-200 hover:bg-indigo-50/50 transition"
+                      className="block p-3 border border-border rounded-lg hover:border-primary hover:bg-primary-soft transition"
                     >
                       <div className="flex items-start gap-3">
                         <img
@@ -409,16 +434,16 @@ const AdminDashboard = () => {
                           }}
                         />
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-medium text-gray-900 text-sm truncate">{property.title}</h3>
-                          <p className="text-xs text-gray-500 mt-0.5 truncate">
+                          <h3 className="font-medium text-text text-sm truncate">{property.title}</h3>
+                          <p className="text-xs text-text-muted mt-0.5 truncate">
                             {property.city}, {property.state}
                           </p>
                           <div className="flex items-center gap-2 mt-1.5 flex-wrap">
-                            <span className="text-xs font-semibold text-indigo-600">
+                            <span className="text-xs font-semibold text-primary">
                               ${property.price?.toLocaleString()}
                             </span>
                             {!property.is_approved && (
-                              <span className="text-xs px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
+                              <span className="text-xs px-1.5 py-0.5 rounded bg-warning-soft text-warning">
                                 Pending
                               </span>
                             )}
@@ -433,13 +458,13 @@ const AdminDashboard = () => {
           </div>
 
           {/* Recent Users */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div className="px-6 py-4 border-b border-gray-100 bg-gray-50/50">
+          <div className="bg-surface rounded-xl shadow-sm border border-border overflow-hidden">
+            <div className="px-6 py-4 border-b border-border bg-bg">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-gray-900">Recent Users</h2>
+                <h2 className="text-lg font-semibold text-text">Recent Users</h2>
                 <Link
                   to="/admin/users"
-                  className="text-indigo-600 hover:text-indigo-700 text-sm font-medium"
+                  className="text-primary hover:text-primary text-sm font-medium"
                 >
                   View All
                 </Link>
@@ -447,36 +472,36 @@ const AdminDashboard = () => {
             </div>
             <div className="p-4 max-h-80 overflow-y-auto">
               {dashboardData?.recent_users?.length === 0 ? (
-                <p className="text-gray-500 text-center py-8 text-sm">No users yet</p>
+                <p className="text-text-muted text-center py-8 text-sm">No users yet</p>
               ) : (
                 <div className="space-y-3">
                   {dashboardData?.recent_users?.map((user) => (
                     <Link
                       key={user.id}
                       to="/admin/users"
-                      className="block p-3 border border-gray-100 rounded-lg hover:border-indigo-200 hover:bg-indigo-50/50 transition"
+                      className="block p-3 border border-border rounded-lg hover:border-primary hover:bg-primary-soft transition"
                     >
                       <div className="flex items-start gap-3">
-                        <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0">
-                          <UserCircleIcon className="h-6 w-6 text-gray-500" />
+                        <div className="w-10 h-10 rounded-full bg-surface-2 flex items-center justify-center flex-shrink-0">
+                          <UserCircleIcon className="h-6 w-6 text-text-muted" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="font-medium text-gray-900 text-sm truncate">{user.name}</p>
-                          <p className="text-xs text-gray-500 truncate">{user.email}</p>
+                          <p className="font-medium text-text text-sm truncate">{user.name}</p>
+                          <p className="text-xs text-text-muted truncate">{user.email}</p>
                           <div className="flex items-center gap-1.5 mt-2 flex-wrap">
                             <span
                               className={`text-xs px-1.5 py-0.5 rounded ${
                                 user.role === 'admin'
-                                  ? 'bg-red-100 text-red-700'
+                                  ? 'bg-danger-soft text-danger'
                                   : user.role === 'agent'
-                                  ? 'bg-blue-100 text-blue-700'
-                                  : 'bg-gray-100 text-gray-700'
+                                  ? 'bg-primary-soft text-primary'
+                                  : 'bg-surface-2 text-text'
                               }`}
                             >
                               {user.role}
                             </span>
                             {user.has_active_subscription && (
-                              <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 flex items-center gap-0.5">
+                              <span className="text-xs px-1.5 py-0.5 rounded bg-success-soft text-success flex items-center gap-0.5">
                                 <CreditCardIcon className="h-3 w-3" />
                                 {user.subscription_plan || 'Subscribed'}
                               </span>
@@ -492,43 +517,43 @@ const AdminDashboard = () => {
           </div>
 
           {/* Recent Subscriptions */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div className="px-6 py-4 border-b border-gray-100 bg-gray-50/50">
+          <div className="bg-surface rounded-xl shadow-sm border border-border overflow-hidden">
+            <div className="px-6 py-4 border-b border-border bg-bg">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-gray-900">Active Subscriptions</h2>
+                <h2 className="text-lg font-semibold text-text">Active Subscriptions</h2>
               </div>
             </div>
             <div className="p-4 max-h-80 overflow-y-auto">
               {dashboardData?.recent_subscriptions?.length === 0 ? (
-                <p className="text-gray-500 text-center py-8 text-sm">No active subscriptions</p>
+                <p className="text-text-muted text-center py-8 text-sm">No active subscriptions</p>
               ) : (
                 <div className="space-y-3">
                   {dashboardData?.recent_subscriptions?.map((sub) => (
                     <div
                       key={sub.id}
-                      className="p-3 border border-gray-100 rounded-lg hover:border-indigo-200 hover:bg-indigo-50/30 transition"
+                      className="p-3 border border-border rounded-lg hover:border-primary hover:bg-primary-soft transition"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
-                          <p className="font-medium text-gray-900 text-sm truncate">{sub.user_name}</p>
-                          <p className="text-xs text-gray-500 truncate">{sub.user_email}</p>
+                          <p className="font-medium text-text text-sm truncate">{sub.user_name}</p>
+                          <p className="text-xs text-text-muted truncate">{sub.user_email}</p>
                           <div className="flex items-center gap-1.5 mt-2 flex-wrap">
-                            <span className="text-xs px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700">
+                            <span className="text-xs px-1.5 py-0.5 rounded bg-primary-soft text-primary">
                               {sub.plan}
                             </span>
                             <span
                               className={`text-xs px-1.5 py-0.5 rounded ${
                                 sub.status === 'active'
-                                  ? 'bg-emerald-100 text-emerald-700'
+                                  ? 'bg-success-soft text-success'
                                   : sub.status === 'trialing'
-                                  ? 'bg-blue-100 text-blue-700'
-                                  : 'bg-amber-100 text-amber-700'
+                                  ? 'bg-primary-soft text-primary'
+                                  : 'bg-warning-soft text-warning'
                               }`}
                             >
                               {sub.status}
                             </span>
                             {sub.cancel_at_period_end && (
-                              <span className="text-xs px-1.5 py-0.5 rounded bg-amber-100 text-amber-700">
+                              <span className="text-xs px-1.5 py-0.5 rounded bg-warning-soft text-warning">
                                 Cancelling
                               </span>
                             )}
@@ -546,8 +571,8 @@ const AdminDashboard = () => {
         {/* Charts Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
           {/* Users by Role Chart */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Users by Role</h2>
+          <div className="bg-surface rounded-lg shadow p-6">
+            <h2 className="text-xl font-semibold text-text mb-4">Users by Role</h2>
             {dashboardData?.users_by_role && Object.keys(dashboardData.users_by_role).length > 0 ? (
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart
@@ -556,21 +581,21 @@ const AdminDashboard = () => {
                     count,
                   }))}
                 >
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="name" />
-                  <YAxis />
-                  <Tooltip />
-                  <Bar dataKey="count" fill="#4F46E5" />
+                  <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
+                  <XAxis dataKey="name" stroke="var(--text-muted)" />
+                  <YAxis stroke="var(--text-muted)" />
+                  <Tooltip contentStyle={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)', color: 'var(--text)' }} labelStyle={{ color: 'var(--text)' }} itemStyle={{ color: 'var(--text)' }} />
+                  <Bar dataKey="count" fill="var(--primary)" />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <p className="text-gray-500 text-center py-12">No data available</p>
+              <p className="text-text-muted text-center py-12">No data available</p>
             )}
           </div>
 
           {/* Properties by Status Chart */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Properties by Status</h2>
+          <div className="bg-surface rounded-lg shadow p-6">
+            <h2 className="text-xl font-semibold text-text mb-4">Properties by Status</h2>
             {dashboardData?.properties_by_status && Object.keys(dashboardData.properties_by_status).length > 0 ? (
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart
@@ -579,30 +604,30 @@ const AdminDashboard = () => {
                     count,
                   }))}
                 >
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="name" angle={-45} textAnchor="end" height={100} />
-                  <YAxis />
-                  <Tooltip />
-                  <Bar dataKey="count" fill="#10B981" />
+                  <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
+                  <XAxis dataKey="name" angle={-45} textAnchor="end" height={100} stroke="var(--text-muted)" />
+                  <YAxis stroke="var(--text-muted)" />
+                  <Tooltip contentStyle={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)', color: 'var(--text)' }} labelStyle={{ color: 'var(--text)' }} itemStyle={{ color: 'var(--text)' }} />
+                  <Bar dataKey="count" fill="var(--success)" />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <p className="text-gray-500 text-center py-12">No data available</p>
+              <p className="text-text-muted text-center py-12">No data available</p>
             )}
           </div>
         </div>
 
         {/* Popular Locations */}
         {dashboardData?.popular_locations && dashboardData.popular_locations.length > 0 && (
-          <div className="bg-white rounded-lg shadow p-6 mt-8">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Popular Locations</h2>
+          <div className="bg-surface rounded-lg shadow p-6 mt-8">
+            <h2 className="text-xl font-semibold text-text mb-4">Popular Locations</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
               {dashboardData.popular_locations.slice(0, 10).map((location, index) => (
-                <div key={index} className="p-4 border border-gray-200 rounded-lg">
-                  <p className="font-medium text-gray-900">
+                <div key={index} className="p-4 border border-border rounded-lg">
+                  <p className="font-medium text-text">
                     {location.city}, {location.state}
                   </p>
-                  <p className="text-sm text-gray-600 mt-1">{location.count} properties</p>
+                  <p className="text-sm text-text-muted mt-1">{location.count} properties</p>
                 </div>
               ))}
             </div>

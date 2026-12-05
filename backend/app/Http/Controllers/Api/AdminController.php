@@ -13,15 +13,21 @@ use App\Models\AppSetting;
 use App\Models\WebSetting;
 use App\Models\EmailSetting;
 use App\Models\SubscriptionPlan;
+use App\Services\NotificationService;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
 use Laravel\Cashier\Subscription;
 
 class AdminController extends Controller
 {
+    public function __construct(protected NotificationService $notificationService)
+    {
+    }
+
     /**
      * Get admin dashboard statistics.
      */
@@ -315,8 +321,7 @@ class AdminController extends Controller
 
         $property = Property::findByIdOrUuidOrFail($id);
         $property->update(['is_approved' => true]);
-
-        // TODO: Send notification to agent
+        $this->notifyAgentOfPropertyDecision($property, true);
 
         return response()->json([
             'message' => 'Property approved successfully',
@@ -350,13 +355,77 @@ class AdminController extends Controller
 
         $property = Property::findByIdOrUuidOrFail($id);
         $property->update(['is_approved' => false]);
-
-        // TODO: Send notification to agent with reason
+        $this->notifyAgentOfPropertyDecision($property, false, $request->input('reason'));
 
         return response()->json([
             'message' => 'Property rejected',
             'property' => $property->fresh(['user', 'images']),
         ]);
+    }
+
+    protected function notifyAgentOfPropertyDecision(
+        Property $property,
+        bool $approved,
+        ?string $reason = null
+    ): void {
+        $agent = $property->user;
+        if (!$agent) {
+            Log::warning('Cannot notify property owner about moderation decision', [
+                'property_id' => $property->id,
+            ]);
+
+            return;
+        }
+
+        $decision = $approved ? 'approved' : 'rejected';
+        $title = $approved ? 'Property listing approved' : 'Property listing rejected';
+        $message = sprintf('Your property listing "%s" was %s.', $property->title, $decision);
+        $details = [
+            'Property' => $property->title,
+            'Decision' => ucfirst($decision),
+        ];
+
+        if (!$approved && $reason) {
+            $message .= ' Reason: '.$reason;
+            $details['Reason'] = $reason;
+        }
+
+        $data = [
+            'property_uuid' => $property->uuid,
+            'decision' => $decision,
+            'reason' => $approved ? null : $reason,
+            'details' => $details,
+            'action_url' => rtrim(config('app.frontend_url'), '/').'/properties/'.($property->uuid ?: $property->id),
+        ];
+
+        try {
+            $this->notificationService->sendInApp(
+                $agent,
+                'property_'.$decision,
+                $title,
+                $message,
+                $data,
+                $property->id
+            );
+        } catch (\Exception $exception) {
+            Log::error('Failed to create property moderation notification', [
+                'property_id' => $property->id,
+                'agent_id' => $agent->id,
+                'decision' => $decision,
+                'error' => $exception->getMessage(),
+            ]);
+        }
+
+        try {
+            $this->notificationService->sendEmail($agent, $title, $message, $data);
+        } catch (\Exception $exception) {
+            Log::error('Failed to email property moderation decision', [
+                'property_id' => $property->id,
+                'agent_id' => $agent->id,
+                'decision' => $decision,
+                'error' => $exception->getMessage(),
+            ]);
+        }
     }
 
     /**
@@ -672,6 +741,10 @@ class AdminController extends Controller
         $site = [
             'site_name' => $web->site_name,
             'site_description' => $web->site_description,
+            'primary_color' => $web->primary_color,
+            'theme_mode' => $web->theme_mode,
+            'theme_radius' => $web->theme_radius,
+            'theme_font' => $web->theme_font,
             'maintenance_mode' => $web->maintenance_mode,
             'allow_registration' => $web->allow_registration,
             'require_email_verification' => $web->require_email_verification,
@@ -701,13 +774,17 @@ class AdminController extends Controller
         $validator = Validator::make($request->all(), [
             'site_name' => 'required|string|max:120',
             'site_description' => 'nullable|string|max:1000',
+            'primary_color' => ['sometimes', 'required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
+            'theme_mode' => 'sometimes|required|in:light,dark,system',
+            'theme_radius' => 'sometimes|required|in:sharp,medium,round',
+            'theme_font' => 'sometimes|required|in:system,inter,humanist,serif',
             'maintenance_mode' => 'required',
             'allow_registration' => 'required',
             'require_email_verification' => 'required',
             'logo' => 'nullable|file|mimes:jpeg,jpg,png,gif,svg,webp|max:2048',
-            'favicon' => 'nullable|file|mimes:png,gif,jpeg,jpg|max:1024',
+            'favicon' => 'nullable|file|mimes:png,gif,jpeg,jpg,ico|max:1024',
         ], [
-            'favicon.uploaded' => 'Favicon upload failed. Try a PNG or JPG under 1MB. If using .ico, convert to PNG first.',
+            'favicon.uploaded' => 'Favicon upload failed. Try a PNG, JPG, GIF, or ICO under 1MB.',
             'logo.uploaded' => 'Logo upload failed. Ensure the file is under 2MB.',
         ]);
 
@@ -722,6 +799,12 @@ class AdminController extends Controller
 
         $web->site_name = $request->site_name;
         $web->site_description = $request->site_description;
+        if ($request->has('primary_color')) {
+            $web->primary_color = strtolower($request->input('primary_color'));
+        }
+        $web->theme_mode = $request->input('theme_mode', $web->theme_mode);
+        $web->theme_radius = $request->input('theme_radius', $web->theme_radius);
+        $web->theme_font = $request->input('theme_font', $web->theme_font);
         $web->maintenance_mode = $request->boolean('maintenance_mode');
         $web->allow_registration = $request->boolean('allow_registration');
         $web->require_email_verification = $request->boolean('require_email_verification');
@@ -747,6 +830,10 @@ class AdminController extends Controller
             'site' => [
                 'site_name' => $web->site_name,
                 'site_description' => $web->site_description,
+                'primary_color' => $web->primary_color,
+                'theme_mode' => $web->theme_mode,
+                'theme_radius' => $web->theme_radius,
+                'theme_font' => $web->theme_font,
                 'maintenance_mode' => $web->maintenance_mode,
                 'allow_registration' => $web->allow_registration,
                 'require_email_verification' => $web->require_email_verification,

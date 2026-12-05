@@ -20,10 +20,10 @@ const STATUS_LABELS = {
 };
 
 const STATUS_CLASS = {
-  submitted: 'bg-amber-100 text-amber-800',
-  counter: 'bg-blue-100 text-blue-800',
-  accepted: 'bg-emerald-100 text-emerald-800',
-  rejected: 'bg-red-100 text-red-800',
+  submitted: 'bg-warning-soft text-warning',
+  counter: 'bg-primary-soft text-primary',
+  accepted: 'bg-success-soft text-success',
+  rejected: 'bg-danger-soft text-danger',
 };
 
 const Offers = () => {
@@ -153,17 +153,17 @@ const Offers = () => {
 
   return (
     <AgentLayout>
-      <div className="min-h-[calc(100vh-4rem)] bg-gray-50">
+      <div className="min-h-[calc(100vh-4rem)] bg-bg">
         <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Offers</h1>
-              <p className="mt-2 text-gray-600">Track offers and negotiations by property</p>
+              <h1 className="text-3xl font-bold text-text">Offers</h1>
+              <p className="mt-2 text-text-muted">Track offers and negotiations by property</p>
             </div>
             <button
               type="button"
               onClick={() => { setShowForm(true); loadFormOptions(); }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover"
             >
               <PlusIcon className="h-5 w-5" />
               Add offer
@@ -177,22 +177,22 @@ const Offers = () => {
                 key={status}
                 type="button"
                 onClick={() => setFilters((f) => ({ ...f, status: f.status === status ? '' : status }))}
-                className={`rounded-lg border p-3 text-left ${filters.status === status ? 'ring-2 ring-indigo-500 border-indigo-500' : 'border-gray-200 bg-white'}`}
+                className={`rounded-lg border p-3 text-left ${filters.status === status ? 'ring-2 ring-primary border-primary' : 'border-border bg-surface'}`}
               >
-                <p className="text-xs font-medium text-gray-500 uppercase">{STATUS_LABELS[status]}</p>
-                <p className="text-2xl font-bold text-gray-900">{byStatus[status] ?? 0}</p>
+                <p className="text-xs font-medium text-text-muted uppercase">{STATUS_LABELS[status]}</p>
+                <p className="text-2xl font-bold text-text">{byStatus[status] ?? 0}</p>
               </button>
             ))}
           </div>
 
           {/* Filters */}
-          <div className="bg-white rounded-lg shadow p-4 mb-6 flex flex-wrap gap-4">
+          <div className="bg-surface rounded-lg shadow p-4 mb-6 flex flex-wrap gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Property</label>
+              <label className="block text-sm font-medium text-text mb-1">Property</label>
               <select
                 value={filters.property_id}
                 onChange={(e) => setFilters((f) => ({ ...f, property_id: e.target.value }))}
-                className="w-full min-w-[200px] px-3 py-2 border border-gray-300 rounded-md"
+                className="w-full min-w-[200px] px-3 py-2 border border-border rounded-md"
               >
                 <option value="">All properties</option>
                 {properties.map((p) => (
@@ -201,11 +201,11 @@ const Offers = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+              <label className="block text-sm font-medium text-text mb-1">Status</label>
               <select
                 value={filters.status}
                 onChange={(e) => setFilters((f) => ({ ...f, status: e.target.value }))}
-                className="w-full min-w-[140px] px-3 py-2 border border-gray-300 rounded-md"
+                className="w-full min-w-[140px] px-3 py-2 border border-border rounded-md"
               >
                 <option value="">All statuses</option>
                 {Object.entries(STATUS_LABELS).map(([k, v]) => (
@@ -216,24 +216,24 @@ const Offers = () => {
           </div>
 
           {error && (
-            <div className="mb-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
+            <div className="mb-6 bg-danger-soft border border-danger text-danger px-4 py-3 rounded">
               {error}
             </div>
           )}
 
           {/* Create form */}
           {showForm && (
-            <div className="bg-white rounded-lg shadow p-6 mb-6 border border-indigo-100">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">New offer</h2>
+            <div className="bg-surface rounded-lg shadow p-6 mb-6 border border-primary">
+              <h2 className="text-lg font-semibold text-text mb-4">New offer</h2>
               <form onSubmit={handleCreate} className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Property *</label>
+                    <label className="block text-sm font-medium text-text mb-1">Property *</label>
                     <select
                       required
                       value={form.property_id}
                       onChange={(e) => setForm((f) => ({ ...f, property_id: e.target.value }))}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                      className="w-full px-3 py-2 border border-border rounded-md"
                     >
                       <option value="">Select property</option>
                       {properties.map((p) => (
@@ -242,11 +242,11 @@ const Offers = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Linked lead (optional)</label>
+                    <label className="block text-sm font-medium text-text mb-1">Linked lead (optional)</label>
                     <select
                       value={form.message_id}
                       onChange={(e) => setForm((f) => ({ ...f, message_id: e.target.value }))}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                      className="w-full px-3 py-2 border border-border rounded-md"
                     >
                       <option value="">None</option>
                       {leads.map((m) => (
@@ -259,7 +259,7 @@ const Offers = () => {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Amount *</label>
+                    <label className="block text-sm font-medium text-text mb-1">Amount *</label>
                     <input
                       type="number"
                       min="0"
@@ -267,16 +267,16 @@ const Offers = () => {
                       required
                       value={form.amount}
                       onChange={(e) => setForm((f) => ({ ...f, amount: e.target.value }))}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                      className="w-full px-3 py-2 border border-border rounded-md"
                       placeholder="0.00"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                    <label className="block text-sm font-medium text-text mb-1">Status</label>
                     <select
                       value={form.status}
                       onChange={(e) => setForm((f) => ({ ...f, status: e.target.value }))}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                      className="w-full px-3 py-2 border border-border rounded-md"
                     >
                       {Object.entries(STATUS_LABELS).map(([k, v]) => (
                         <option key={k} value={k}>{v}</option>
@@ -285,20 +285,20 @@ const Offers = () => {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                  <label className="block text-sm font-medium text-text mb-1">Notes</label>
                   <textarea
                     value={form.notes}
                     onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
                     rows={2}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                    className="w-full px-3 py-2 border border-border rounded-md"
                     placeholder="Contingencies, terms..."
                   />
                 </div>
                 <div className="flex gap-2">
-                  <button type="submit" className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">
+                  <button type="submit" className="px-4 py-2 bg-primary text-on-primary rounded-md hover:bg-primary-hover">
                     Save offer
                   </button>
-                  <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50">
+                  <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 border border-border rounded-md hover:bg-bg">
                     Cancel
                   </button>
                 </div>
@@ -308,47 +308,47 @@ const Offers = () => {
 
           {/* List */}
           {loading ? (
-            <div className="bg-white rounded-lg shadow p-12 text-center">
-              <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600 mx-auto" />
-              <p className="mt-4 text-gray-500">Loading offers...</p>
+            <div className="bg-surface rounded-lg shadow p-12 text-center">
+              <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary mx-auto" />
+              <p className="mt-4 text-text-muted">Loading offers...</p>
             </div>
           ) : offers.length === 0 ? (
-            <div className="bg-white rounded-lg shadow p-12 text-center">
-              <BanknotesIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-500">No offers yet</p>
-              <p className="text-sm text-gray-400 mt-1">Add an offer to track negotiations.</p>
+            <div className="bg-surface rounded-lg shadow p-12 text-center">
+              <BanknotesIcon className="h-12 w-12 text-text-muted mx-auto mb-4" />
+              <p className="text-text-muted">No offers yet</p>
+              <p className="text-sm text-text-muted mt-1">Add an offer to track negotiations.</p>
             </div>
           ) : (
-            <div className="bg-white rounded-lg shadow overflow-hidden">
+            <div className="bg-surface rounded-lg shadow overflow-hidden">
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200">
-                  <thead className="bg-gray-50">
+                <table className="min-w-full divide-y divide-border">
+                  <thead className="bg-bg">
                     <tr>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Property / Lead</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Amount</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Dates</th>
-                      <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-text-muted uppercase">Property / Lead</th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-text-muted uppercase">Amount</th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-text-muted uppercase">Status</th>
+                      <th className="px-4 py-3 text-left text-xs font-medium text-text-muted uppercase">Dates</th>
+                      <th className="px-4 py-3 text-right text-xs font-medium text-text-muted uppercase">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200">
+                  <tbody className="divide-y divide-border">
                     {offers.map((offer) => (
-                      <tr key={offer.id} className="hover:bg-gray-50">
+                      <tr key={offer.id} className="hover:bg-bg">
                         <td className="px-4 py-3">
                           <div>
                             {offer.property && (
-                              <Link to={`/properties/${offer.property.uuid || offer.property.id}`} className="font-medium text-indigo-600 hover:underline">
+                              <Link to={`/properties/${offer.property.uuid || offer.property.id}`} className="font-medium text-primary hover:underline">
                                 {offer.property.title}
                               </Link>
                             )}
                             {offer.message?.sender && (
-                              <p className="text-xs text-gray-500 mt-0.5">
+                              <p className="text-xs text-text-muted mt-0.5">
                                 Lead: {offer.message.sender.name}
                               </p>
                             )}
                           </div>
                         </td>
-                        <td className="px-4 py-3 font-medium text-gray-900">
+                        <td className="px-4 py-3 font-medium text-text">
                           ${Number(offer.amount || 0).toLocaleString()}
                         </td>
                         <td className="px-4 py-3">
@@ -356,19 +356,19 @@ const Offers = () => {
                             <select
                               value={editForm.status}
                               onChange={(e) => setEditForm((f) => ({ ...f, status: e.target.value }))}
-                              className="text-sm border border-gray-300 rounded px-2 py-1"
+                              className="text-sm border border-border rounded px-2 py-1"
                             >
                               {Object.entries(STATUS_LABELS).map(([k, v]) => (
                                 <option key={k} value={k}>{v}</option>
                               ))}
                             </select>
                           ) : (
-                            <span className={`inline-flex px-2 py-1 text-xs font-medium rounded ${STATUS_CLASS[offer.status] || 'bg-gray-100 text-gray-800'}`}>
+                            <span className={`inline-flex px-2 py-1 text-xs font-medium rounded ${STATUS_CLASS[offer.status] || 'bg-surface-2 text-text'}`}>
                               {STATUS_LABELS[offer.status] || offer.status}
                             </span>
                           )}
                         </td>
-                        <td className="px-4 py-3 text-sm text-gray-500">
+                        <td className="px-4 py-3 text-sm text-text-muted">
                           {offer.submitted_at && new Date(offer.submitted_at).toLocaleDateString()}
                           {offer.responded_at && ` → ${new Date(offer.responded_at).toLocaleDateString()}`}
                         </td>
@@ -380,17 +380,17 @@ const Offers = () => {
                                 value={editForm.notes}
                                 onChange={(e) => setEditForm((f) => ({ ...f, notes: e.target.value }))}
                                 placeholder="Notes"
-                                className="text-sm border border-gray-300 rounded px-2 py-1 w-32"
+                                className="text-sm border border-border rounded px-2 py-1 w-32"
                               />
-                              <button type="button" onClick={() => handleUpdate(offer.id)} className="text-indigo-600 hover:underline text-sm">Save</button>
-                              <button type="button" onClick={() => setEditingId(null)} className="text-gray-500 hover:underline text-sm">Cancel</button>
+                              <button type="button" onClick={() => handleUpdate(offer.id)} className="text-primary hover:underline text-sm">Save</button>
+                              <button type="button" onClick={() => setEditingId(null)} className="text-text-muted hover:underline text-sm">Cancel</button>
                             </div>
                           ) : (
                             <div className="flex items-center justify-end gap-2">
-                              <button type="button" onClick={() => startEdit(offer)} className="text-gray-600 hover:text-gray-900" title="Edit">
+                              <button type="button" onClick={() => startEdit(offer)} className="text-text-muted hover:text-text" title="Edit">
                                 <PencilIcon className="h-4 w-4" />
                               </button>
-                              <button type="button" onClick={() => handleDelete(offer.id)} className="text-red-600 hover:text-red-900" title="Delete">
+                              <button type="button" onClick={() => handleDelete(offer.id)} className="text-danger hover:text-danger" title="Delete">
                                 <TrashIcon className="h-4 w-4" />
                               </button>
                             </div>
@@ -402,13 +402,13 @@ const Offers = () => {
                 </table>
               </div>
               {pagination.last_page > 1 && (
-                <div className="px-4 py-3 border-t border-gray-200 flex justify-center gap-2">
+                <div className="px-4 py-3 border-t border-border flex justify-center gap-2">
                   {Array.from({ length: pagination.last_page }, (_, i) => i + 1).map((page) => (
                     <button
                       key={page}
                       type="button"
                       onClick={() => fetchOffers(page)}
-                      className={`px-3 py-1 rounded text-sm ${pagination.current_page === page ? 'bg-indigo-600 text-white' : 'bg-gray-100 hover:bg-gray-200'}`}
+                      className={`px-3 py-1 rounded text-sm ${pagination.current_page === page ? 'bg-primary text-on-primary' : 'bg-surface-2 hover:bg-surface-2'}`}
                     >
                       {page}
                     </button>
@@ -419,12 +419,12 @@ const Offers = () => {
           )}
 
           {offers.length > 0 && (
-            <div className="mt-6 p-4 bg-white rounded-lg border border-gray-200">
-              <h3 className="text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+            <div className="mt-6 p-4 bg-surface rounded-lg border border-border">
+              <h3 className="text-sm font-semibold text-text mb-2 flex items-center gap-2">
                 <DocumentTextIcon className="h-4 w-4" />
                 Summary
               </h3>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-text-muted">
                 Total offers: {pagination.total}. Submitted: {byStatus.submitted ?? 0} · Counter: {byStatus.counter ?? 0} · Accepted: {byStatus.accepted ?? 0} · Rejected: {byStatus.rejected ?? 0}
               </p>
             </div>

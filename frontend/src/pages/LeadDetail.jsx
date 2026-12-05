@@ -80,8 +80,8 @@ const LeadDetail = () => {
   if (loading) {
     return (
       <AgentLayout>
-        <div className="min-h-[calc(100vh-4rem)] bg-gray-50 flex items-center justify-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-2 border-indigo-600 border-t-transparent" />
+        <div className="min-h-[calc(100vh-4rem)] bg-bg flex items-center justify-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-2 border-primary border-t-transparent" />
         </div>
       </AgentLayout>
     );
@@ -91,10 +91,10 @@ const LeadDetail = () => {
     return (
       <AgentLayout>
         <div className="max-w-3xl mx-auto px-4 py-8">
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+          <div className="bg-danger-soft border border-danger text-danger px-4 py-3 rounded-lg">
             {error || 'Lead not found'}
           </div>
-          <Link to="/agent/leads" className="inline-flex items-center gap-2 mt-4 text-indigo-600 font-medium">
+          <Link to="/agent/leads" className="inline-flex items-center gap-2 mt-4 text-primary font-medium">
             <ArrowLeftIcon className="w-4 h-4" />
             Back to Leads
           </Link>
@@ -107,32 +107,32 @@ const LeadDetail = () => {
 
   return (
     <AgentLayout>
-      <div className="min-h-[calc(100vh-4rem)] bg-gray-50">
+      <div className="min-h-[calc(100vh-4rem)] bg-bg">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Link
             to="/agent/leads"
-            className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-indigo-600 mb-6"
+            className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-primary mb-6"
           >
             <ArrowLeftIcon className="w-4 h-4" />
             Back to Leads
           </Link>
 
-          <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-            <div className="border-b border-gray-100 px-6 py-4 bg-gray-50">
-              <h1 className="text-xl font-semibold text-gray-900">Reply to inquiry</h1>
-              <p className="text-sm text-gray-500 mt-1">
-                From <span className="font-medium text-gray-700">{lead.sender?.name || 'Unknown'}</span>
+          <div className="bg-surface rounded-xl border border-border shadow-sm overflow-hidden">
+            <div className="border-b border-border px-6 py-4 bg-bg">
+              <h1 className="text-xl font-semibold text-text">Reply to inquiry</h1>
+              <p className="text-sm text-text-muted mt-1">
+                From <span className="font-medium text-text">{lead.sender?.name || 'Unknown'}</span>
                 {lead.sender?.email && (
-                  <span className="text-gray-500"> · {lead.sender.email}</span>
+                  <span className="text-text-muted"> · {lead.sender.email}</span>
                 )}
               </p>
             </div>
 
             {property && (
-              <div className="px-6 py-4 border-b border-gray-100">
+              <div className="px-6 py-4 border-b border-border">
                 <Link
                   to={`/properties/${propertySlug(property)}`}
-                  className="inline-flex items-start gap-2 text-indigo-600 hover:text-indigo-700 text-sm"
+                  className="inline-flex items-start gap-2 text-primary hover:text-primary text-sm"
                 >
                   <MapPinIcon className="w-5 h-5 shrink-0 mt-0.5" />
                   <span>
@@ -145,7 +145,7 @@ const LeadDetail = () => {
 
             <div className="px-6 py-5 space-y-4">
               <div>
-                <h2 className="text-sm font-semibold text-gray-900 mb-3">Conversation</h2>
+                <h2 className="text-sm font-semibold text-text mb-3">Conversation</h2>
                 <div className="space-y-3">
                   {(thread.length > 0 ? thread : [lead]).map((m) => {
                     const isAgent = user?.id && Number(m.sender_id) === Number(user.id);
@@ -154,22 +154,22 @@ const LeadDetail = () => {
                         key={m.id}
                         className={`rounded-lg border p-4 text-sm ${
                           isAgent
-                            ? 'bg-indigo-50 border-indigo-100 ml-4'
-                            : 'bg-gray-50 border-gray-100 mr-4'
+                            ? 'bg-primary-soft border-primary ml-4'
+                            : 'bg-bg border-border mr-4'
                         }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                          <span className="font-medium text-gray-900">
+                          <span className="font-medium text-text">
                             {isAgent ? 'You' : m.sender?.name || 'Contact'}
                           </span>
-                          <span className="text-xs text-gray-500">
+                          <span className="text-xs text-text-muted">
                             {new Date(m.created_at).toLocaleString()}
                           </span>
                         </div>
                         {m.subject && (
-                          <p className="text-xs font-medium text-gray-600 mb-1">{m.subject}</p>
+                          <p className="text-xs font-medium text-text-muted mb-1">{m.subject}</p>
                         )}
-                        <p className="text-gray-800 whitespace-pre-wrap">{m.message}</p>
+                        <p className="text-text whitespace-pre-wrap">{m.message}</p>
                       </div>
                     );
                   })}
@@ -177,9 +177,9 @@ const LeadDetail = () => {
               </div>
 
               {lead.tour_request_data && (
-                <div className="mt-4 rounded-lg bg-amber-50 border border-amber-100 p-4 text-sm">
-                  <p className="font-medium text-amber-900 mb-2">Tour request details</p>
-                  <ul className="text-amber-800 space-y-1">
+                <div className="mt-4 rounded-lg bg-warning-soft border border-warning p-4 text-sm">
+                  <p className="font-medium text-warning mb-2">Tour request details</p>
+                  <ul className="text-warning space-y-1">
                     {lead.tour_request_data.preferred_dates && (
                       <li>
                         <strong>Dates:</strong>{' '}
@@ -206,44 +206,44 @@ const LeadDetail = () => {
               )}
             </div>
 
-            <form onSubmit={handleReply} className="border-t border-gray-100 px-6 py-5 bg-gray-50/50">
-              <h2 className="text-sm font-semibold text-gray-900 mb-3">Your reply</h2>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Subject (optional)</label>
+            <form onSubmit={handleReply} className="border-t border-border px-6 py-5 bg-bg">
+              <h2 className="text-sm font-semibold text-text mb-3">Your reply</h2>
+              <label className="block text-xs font-medium text-text-muted mb-1">Subject (optional)</label>
               <input
                 type="text"
                 value={replySubject}
                 onChange={(e) => setReplySubject(e.target.value)}
-                className="w-full mb-4 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full mb-4 px-3 py-2 border border-border rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary"
               />
-              <label className="block text-xs font-medium text-gray-500 mb-1">Message</label>
+              <label className="block text-xs font-medium text-text-muted mb-1">Message</label>
               <textarea
                 required
                 rows={6}
                 value={replyBody}
                 onChange={(e) => setReplyBody(e.target.value)}
                 placeholder="Write your reply to the prospect..."
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary"
               />
               {sendError && (
-                <p className="mt-2 text-sm text-red-600">{sendError}</p>
+                <p className="mt-2 text-sm text-danger">{sendError}</p>
               )}
               <div className="mt-4 flex flex-wrap gap-3">
                 <button
                   type="submit"
                   disabled={sending || !replyBody.trim()}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-on-primary text-sm font-medium rounded-lg hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <PaperAirplaneIcon className="w-5 h-5" />
                   {sending ? 'Sending…' : 'Send reply'}
                 </button>
                 <Link
                   to="/agent/leads"
-                  className="inline-flex items-center px-4 py-2.5 border border-gray-300 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-50"
+                  className="inline-flex items-center px-4 py-2.5 border border-border text-sm font-medium rounded-lg text-text hover:bg-bg"
                 >
                   Cancel
                 </Link>
               </div>
-              <p className="mt-3 text-xs text-gray-500">
+              <p className="mt-3 text-xs text-text-muted">
                 Your reply is saved as a new message to the prospect. They can read it in their account messages if that flow is enabled.
               </p>
             </form>

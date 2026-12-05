@@ -3,15 +3,22 @@ import { Link } from 'react-router-dom';
 import { CheckIcon, XMarkIcon, StarIcon } from '@heroicons/react/24/outline';
 import adminService from '../services/adminService';
 import AdminLayout from '../components/admin/AdminLayout';
+import Pagination from '../components/common/Pagination';
 
 const AdminProperties = () => {
   const [properties, setProperties] = useState([]);
   const [agents, setAgents] = useState([]);
   const [filters, setFilters] = useState({ status: '', is_approved: '', is_featured: '', search: '', user_id: '' });
+  const [page, setPage] = useState(1);
+  const [pagination, setPagination] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
 
-  const fetchProperties = useCallback(async () => {
+  const fetchProperties = useCallback(async (requestedPage = 1) => {
     try {
-      const params = {};
+      setLoading(true);
+      setLoadError(null);
+      const params = { page: requestedPage };
       if (filters.status) params.status = filters.status;
       if (filters.is_approved !== '') params.is_approved = filters.is_approved;
       if (filters.is_featured !== '') params.is_featured = filters.is_featured;
@@ -19,9 +26,24 @@ const AdminProperties = () => {
       if (filters.user_id) params.user_id = filters.user_id;
 
       const data = await adminService.getProperties(params);
-      setProperties(data.data || []);
+      const lastPage = Number(data.last_page) || 1;
+      if (requestedPage > lastPage) {
+        setPage(lastPage);
+        return;
+      }
+      const rows = Array.isArray(data.data) ? data.data : [];
+      setProperties(rows);
+      setPagination({
+        current_page: Number(data.current_page) || requestedPage,
+        last_page: lastPage,
+        per_page: Number(data.per_page) || 15,
+        total: Number(data.total) || rows.length,
+      });
     } catch (err) {
       console.error('Properties error:', err);
+      setLoadError(err.response?.data?.message || 'Failed to load properties.');
+    } finally {
+      setLoading(false);
     }
   }, [filters]);
 
@@ -39,14 +61,18 @@ const AdminProperties = () => {
   }, []);
 
   useEffect(() => {
-    fetchProperties();
-  }, [fetchProperties]);
+    fetchProperties(page);
+  }, [fetchProperties, page]);
 
+  const updateFilter = (key, value) => {
+    setFilters((current) => ({ ...current, [key]: value }));
+    setPage(1);
+  };
 
   const handleApprove = async (id) => {
     try {
       await adminService.approveProperty(id);
-      fetchProperties();
+      await fetchProperties(page);
     } catch (err) {
       alert(err.response?.data?.message || 'Failed to approve property');
     }
@@ -56,7 +82,7 @@ const AdminProperties = () => {
     const reason = prompt('Enter rejection reason (optional):');
     try {
       await adminService.rejectProperty(id, reason);
-      fetchProperties();
+      await fetchProperties(page);
     } catch (err) {
       alert(err.response?.data?.message || 'Failed to reject property');
     }
@@ -65,7 +91,7 @@ const AdminProperties = () => {
   const handleFeature = async (id) => {
     try {
       await adminService.featureProperty(id);
-      fetchProperties();
+      await fetchProperties(page);
     } catch (err) {
       alert(err.response?.data?.message || 'Failed to update featured status');
     }
@@ -73,28 +99,28 @@ const AdminProperties = () => {
 
   return (
     <AdminLayout>
-      <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Property Management</h1>
+      <div className="mx-auto max-w-8xl px-4 py-8 sm:px-6 lg:px-8">
+        <h1 className="text-3xl font-bold text-text mb-8">Property Management</h1>
 
         {/* Filters */}
-        <div className="bg-white rounded-lg shadow p-6 mb-6">
+        <div className="bg-surface rounded-lg shadow p-6 mb-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Search</label>
+              <label className="block text-sm font-medium text-text mb-1">Search</label>
               <input
                 type="text"
                 value={filters.search}
-                onChange={(e) => setFilters({ ...filters, search: e.target.value })}
+                onChange={(e) => updateFilter('search', e.target.value)}
                 placeholder="Search properties..."
-                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                className="w-full px-3 py-2 border border-border rounded-md"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Agent</label>
+              <label className="block text-sm font-medium text-text mb-1">Agent</label>
               <select
                 value={filters.user_id}
-                onChange={(e) => setFilters({ ...filters, user_id: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                onChange={(e) => updateFilter('user_id', e.target.value)}
+                className="w-full px-3 py-2 border border-border rounded-md"
               >
                 <option value="">All agents</option>
                 {agents.map((u) => (
@@ -103,11 +129,11 @@ const AdminProperties = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+              <label className="block text-sm font-medium text-text mb-1">Status</label>
               <select
                 value={filters.status}
-                onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                onChange={(e) => updateFilter('status', e.target.value)}
+                className="w-full px-3 py-2 border border-border rounded-md"
               >
                 <option value="">All Statuses</option>
                 <option value="for_sale">For Sale</option>
@@ -117,11 +143,11 @@ const AdminProperties = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Approval</label>
+              <label className="block text-sm font-medium text-text mb-1">Approval</label>
               <select
                 value={filters.is_approved}
-                onChange={(e) => setFilters({ ...filters, is_approved: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                onChange={(e) => updateFilter('is_approved', e.target.value)}
+                className="w-full px-3 py-2 border border-border rounded-md"
               >
                 <option value="">All</option>
                 <option value="true">Approved</option>
@@ -129,11 +155,11 @@ const AdminProperties = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Featured</label>
+              <label className="block text-sm font-medium text-text mb-1">Featured</label>
               <select
                 value={filters.is_featured}
-                onChange={(e) => setFilters({ ...filters, is_featured: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                onChange={(e) => updateFilter('is_featured', e.target.value)}
+                className="w-full px-3 py-2 border border-border rounded-md"
               >
                 <option value="">All</option>
                 <option value="true">Featured</option>
@@ -144,25 +170,41 @@ const AdminProperties = () => {
         </div>
 
         {/* Properties Table */}
-        <div className="bg-white rounded-lg shadow overflow-hidden">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+        <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+          {loadError && (
+            <div role="alert" className="flex items-center justify-between gap-4 border-b border-danger bg-danger-soft px-6 py-3 text-sm text-danger">
+              <span>{loadError}</span>
+              <button type="button" onClick={() => fetchProperties(page)} className="font-semibold underline underline-offset-2">
+                Retry
+              </button>
+            </div>
+          )}
+          <table className="min-w-full divide-y divide-border">
+            <thead className="bg-bg">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Property</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Owner</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Price</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase">Property</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase">Owner</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase">Status</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase">Price</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase">Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {properties.map((property) => (
+            <tbody className="bg-surface divide-y divide-border">
+              {loading ? (
+                <tr>
+                  <td colSpan="5" className="px-6 py-12 text-center text-sm text-text-muted">Loading properties…</td>
+                </tr>
+              ) : properties.length === 0 ? (
+                <tr>
+                  <td colSpan="5" className="px-6 py-12 text-center text-sm text-text-muted">No properties found for these filters.</td>
+                </tr>
+              ) : properties.map((property) => (
                 <tr key={property.id}>
                   <td className="px-6 py-4">
-                    <Link to={`/properties/${property.uuid || property.id}`} className="text-indigo-600 hover:text-indigo-700">
+                    <Link to={`/properties/${property.uuid || property.id}`} className="text-primary hover:text-primary">
                       {property.title}
                     </Link>
-                    <p className="text-sm text-gray-500">{property.address}</p>
+                    <p className="text-sm text-text-muted">{property.address}</p>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">{property.user?.name || 'N/A'}</td>
                   <td className="px-6 py-4 whitespace-nowrap">
@@ -170,21 +212,21 @@ const AdminProperties = () => {
                       <span
                         className={`inline-flex px-2 py-1 text-xs rounded ${
                           property.status === 'for_sale'
-                            ? 'bg-green-100 text-green-800'
+                            ? 'bg-success-soft text-success'
                             : property.status === 'for_rent'
-                            ? 'bg-blue-100 text-blue-800'
-                            : 'bg-gray-100 text-gray-800'
+                            ? 'bg-primary-soft text-primary'
+                            : 'bg-surface-2 text-text'
                         }`}
                       >
                         {property.status?.replace('_', ' ')}
                       </span>
                       {!property.is_approved && (
-                        <span className="inline-flex px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-800">
+                        <span className="inline-flex px-2 py-1 text-xs rounded bg-warning-soft text-warning">
                           Pending
                         </span>
                       )}
                       {property.is_featured && (
-                        <span className="inline-flex px-2 py-1 text-xs rounded bg-purple-100 text-purple-800">
+                        <span className="inline-flex px-2 py-1 text-xs rounded bg-primary-soft text-primary">
                           Featured
                         </span>
                       )}
@@ -197,14 +239,14 @@ const AdminProperties = () => {
                         <>
                           <button
                             onClick={() => handleApprove(property.uuid || property.id)}
-                            className="text-green-600 hover:text-green-900"
+                            className="text-success hover:text-success"
                             title="Approve"
                           >
                             <CheckIcon className="h-5 w-5" />
                           </button>
                           <button
                             onClick={() => handleReject(property.id)}
-                            className="text-red-600 hover:text-red-900"
+                            className="text-danger hover:text-danger"
                             title="Reject"
                           >
                             <XMarkIcon className="h-5 w-5" />
@@ -213,7 +255,7 @@ const AdminProperties = () => {
                       )}
                       <button
                         onClick={() => handleFeature(property.uuid || property.id)}
-                        className={`${property.is_featured ? 'text-yellow-600' : 'text-gray-400'} hover:text-yellow-900`}
+                        className={`${property.is_featured ? 'text-warning' : 'text-text-muted'} hover:text-warning`}
                         title="Feature"
                       >
                         <StarIcon className="h-5 w-5" />
@@ -224,6 +266,14 @@ const AdminProperties = () => {
               ))}
             </tbody>
           </table>
+          {!loading && !loadError && (
+            <Pagination
+              pagination={pagination}
+              onPageChange={setPage}
+              loading={loading}
+              itemLabel="properties"
+            />
+          )}
         </div>
       </div>
     </AdminLayout>

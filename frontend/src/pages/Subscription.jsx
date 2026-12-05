@@ -131,26 +131,26 @@ const Subscription = () => {
 
   if (checking) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-bg flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
+          <p className="mt-4 text-text-muted">Loading...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-bg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Subscription Plans</h1>
+        <h1 className="text-3xl font-bold text-text mb-8">Subscription Plans</h1>
 
         {checkoutMessage && (
           <div
             className={`mb-6 rounded-lg p-4 ${
               checkoutMessage.type === 'success'
-                ? 'bg-green-50 text-green-800 border border-green-200'
-                : 'bg-blue-50 text-blue-800 border border-blue-200'
+                ? 'bg-success-soft text-success border border-success'
+                : 'bg-primary-soft text-primary border border-primary'
             }`}
           >
             {checkoutMessage.text}
@@ -159,11 +159,11 @@ const Subscription = () => {
 
         {/* Current Subscription */}
         {currentSubscription?.has_subscription && currentSubscription?.plan && (
-          <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-6 mb-8">
+          <div className="bg-primary-soft border border-primary rounded-lg p-6 mb-8">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex items-center gap-3 flex-wrap">
-                  <h2 className="text-xl font-semibold text-gray-900">
+                  <h2 className="text-xl font-semibold text-text">
                     {(() => {
                       const planData = plans.find((p) => p.slug === currentSubscription.plan);
                       return planData ? planData.name : currentSubscription.plan.charAt(0).toUpperCase() + currentSubscription.plan.slice(1);
@@ -173,9 +173,9 @@ const Subscription = () => {
                     className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium ${
                       currentSubscription.is_active
                         ? currentSubscription.cancel_at_period_end
-                          ? 'bg-amber-100 text-amber-800'
-                          : 'bg-green-100 text-green-800'
-                        : 'bg-gray-100 text-gray-800'
+                          ? 'bg-warning-soft text-warning'
+                          : 'bg-success-soft text-success'
+                        : 'bg-surface-2 text-text'
                     }`}
                   >
                     {currentSubscription.cancel_at_period_end ? 'Cancelling at period end' : currentSubscription.status || 'Active'}
@@ -184,13 +184,13 @@ const Subscription = () => {
                 {(() => {
                   const planData = plans.find((p) => p.slug === currentSubscription.plan);
                   return planData ? (
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-text-muted">
                       ${planData.price}/month
                     </p>
                   ) : null;
                 })()}
                 {currentSubscription.ends_at && (
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-text-muted">
                     {currentSubscription.cancel_at_period_end ? 'Access until' : 'Current period ends'}:{' '}
                     {new Date(currentSubscription.ends_at).toLocaleDateString(undefined, {
                       year: 'numeric',
@@ -200,7 +200,7 @@ const Subscription = () => {
                   </p>
                 )}
                 {currentSubscription.days_remaining != null && currentSubscription.days_remaining > 0 && (
-                  <p className="text-sm font-medium text-indigo-700">
+                  <p className="text-sm font-medium text-primary">
                     {currentSubscription.days_remaining} day{currentSubscription.days_remaining !== 1 ? 's' : ''} remaining
                   </p>
                 )}
@@ -208,7 +208,7 @@ const Subscription = () => {
               {currentSubscription.is_active && !currentSubscription.cancel_at_period_end && (
                 <button
                   onClick={handleCancel}
-                  className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 self-start sm:self-center"
+                  className="px-4 py-2 bg-danger-fill text-inverse rounded-md hover:bg-danger-fill self-start sm:self-center"
                 >
                   Cancel Subscription
                 </button>
@@ -227,32 +227,32 @@ const Subscription = () => {
             return (
               <div
                 key={plan.id}
-                className={`bg-white rounded-lg shadow-lg p-6 relative ${
-                  plan.sort_order === 2 ? 'ring-2 ring-indigo-600' : ''
-                } ${isCurrentPlan ? 'bg-indigo-50' : ''}`}
+                className={`bg-surface rounded-lg shadow-lg p-6 relative ${
+                  plan.sort_order === 2 ? 'ring-2 ring-primary' : ''
+                } ${isCurrentPlan ? 'bg-primary-soft' : ''}`}
               >
                 {plan.sort_order === 2 && (
-                  <span className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-indigo-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                  <span className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-primary text-on-primary px-3 py-1 rounded-full text-sm font-medium">
                     Most Popular
                   </span>
                 )}
                 {isCurrentPlan && (
-                  <span className="absolute top-4 right-4 bg-green-100 text-green-800 px-2 py-1 rounded text-xs font-medium">
+                  <span className="absolute top-4 right-4 bg-success-soft text-success px-2 py-1 rounded text-xs font-medium">
                     Current Plan
                   </span>
                 )}
 
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">{plan.name}</h3>
+                <h3 className="text-2xl font-bold text-text mb-2">{plan.name}</h3>
                 <div className="mb-6">
-                  <span className="text-4xl font-bold text-gray-900">${plan.price}</span>
-                  <span className="text-gray-600">/month</span>
+                  <span className="text-4xl font-bold text-text">${plan.price}</span>
+                  <span className="text-text-muted">/month</span>
                 </div>
 
                 <ul className="space-y-3 mb-6">
                   {(plan.features || []).map((feature, index) => (
                     <li key={index} className="flex items-start gap-2">
-                      <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">{feature}</span>
+                      <CheckIcon className="h-5 w-5 text-success flex-shrink-0 mt-0.5" />
+                      <span className="text-text">{feature}</span>
                     </li>
                   ))}
                 </ul>
@@ -260,7 +260,7 @@ const Subscription = () => {
                 {isCurrentPlan ? (
                   <button
                     disabled
-                    className="w-full px-4 py-2 bg-gray-300 text-gray-600 rounded-md cursor-not-allowed"
+                    className="w-full px-4 py-2 bg-surface-2 text-text-muted rounded-md cursor-not-allowed"
                   >
                     Current Plan
                   </button>
@@ -270,8 +270,8 @@ const Subscription = () => {
                     disabled={loading}
                     className={`w-full px-4 py-2 rounded-md font-medium transition ${
                       plan.sort_order === 2
-                        ? 'bg-indigo-600 text-white hover:bg-indigo-700'
-                        : 'bg-gray-200 text-gray-900 hover:bg-gray-300'
+                        ? 'bg-primary text-on-primary hover:bg-primary-hover'
+                        : 'bg-surface-2 text-text hover:bg-surface-2'
                     } disabled:opacity-50 disabled:cursor-not-allowed`}
                   >
                     {loading && isSelected ? 'Processing...' : 'Subscribe'}

@@ -111,13 +111,21 @@ const adminService = {
   },
 
   updateSiteSettings: async (payload, logoFile = null, faviconFile = null) => {
+    const siteSettings = {
+      site_name: payload.site_name,
+      site_description: payload.site_description || '',
+      primary_color: payload.primary_color,
+      theme_mode: payload.theme_mode,
+      theme_radius: payload.theme_radius,
+      theme_font: payload.theme_font,
+      maintenance_mode: payload.maintenance_mode,
+      allow_registration: payload.allow_registration,
+      require_email_verification: payload.require_email_verification,
+    };
+
     if (logoFile || faviconFile) {
       const formData = new FormData();
-      formData.append('site_name', payload.site_name);
-      formData.append('site_description', payload.site_description || '');
-      formData.append('maintenance_mode', payload.maintenance_mode);
-      formData.append('allow_registration', payload.allow_registration);
-      formData.append('require_email_verification', payload.require_email_verification);
+      Object.entries(siteSettings).forEach(([key, value]) => formData.append(key, value));
       if (logoFile) formData.append('logo', logoFile, logoFile.name);
       if (faviconFile) formData.append('favicon', faviconFile, faviconFile.name);
       const response = await api.post('/admin/settings/site', formData, {
@@ -125,7 +133,7 @@ const adminService = {
       });
       return response.data;
     }
-    const response = await api.put('/admin/settings/site', payload);
+    const response = await api.put('/admin/settings/site', siteSettings);
     return response.data;
   },
 

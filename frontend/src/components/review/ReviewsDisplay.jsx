@@ -5,7 +5,7 @@ import ReviewForm from './ReviewForm';
 import { reviewService } from '../../services/reviewService';
 import useAuthStore from '../../store/authStore';
 
-const ReviewsDisplay = ({ reviews = [], pagination, propertyId, agentId, onRefresh }) => {
+const ReviewsDisplay = ({ reviews = [], pagination, propertyId, agentId, onRefresh, onPageChange }) => {
   const { user, isAuthenticated } = useAuthStore();
   const [editingReview, setEditingReview] = useState(null);
   const [showEditForm, setShowEditForm] = useState(false);
@@ -54,23 +54,23 @@ const ReviewsDisplay = ({ reviews = [], pagination, propertyId, agentId, onRefre
 
   if (!reviews || reviews.length === 0) {
     return (
-      <div className="bg-white rounded-lg shadow p-6">
+      <div className="bg-surface rounded-lg shadow p-6">
         <h2 className="text-xl font-semibold mb-4">Reviews</h2>
-        <p className="text-gray-500">No reviews yet. Be the first to review!</p>
+        <p className="text-text-muted">No reviews yet. Be the first to review!</p>
       </div>
     );
   }
 
   return (
     <>
-      <div className="bg-white rounded-lg shadow p-6">
+      <div className="bg-surface rounded-lg shadow p-6">
         <h2 className="text-xl font-semibold mb-4">
           Reviews ({pagination?.total || reviews.length})
         </h2>
 
         <div className="space-y-6">
           {reviews.map((review) => (
-            <div key={review.id} className="border-b border-gray-200 pb-6 last:border-0 last:pb-0">
+            <div key={review.id} className="border-b border-border pb-6 last:border-0 last:pb-0">
               <div className="flex items-start justify-between mb-2">
                 <div className="flex items-center gap-3">
                   {review.user?.avatar ? (
@@ -80,15 +80,15 @@ const ReviewsDisplay = ({ reviews = [], pagination, propertyId, agentId, onRefre
                       className="w-10 h-10 rounded-full object-cover"
                     />
                   ) : (
-                    <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center">
-                      <span className="text-indigo-600 font-semibold">
+                    <div className="w-10 h-10 rounded-full bg-primary-soft flex items-center justify-center">
+                      <span className="text-primary font-semibold">
                         {review.user?.name?.charAt(0).toUpperCase() || 'U'}
                       </span>
                     </div>
                   )}
                   <div>
-                    <p className="font-semibold text-gray-900">{review.user?.name || 'Anonymous'}</p>
-                    <p className="text-sm text-gray-500">{formatDate(review.created_at)}</p>
+                    <p className="font-semibold text-text">{review.user?.name || 'Anonymous'}</p>
+                    <p className="text-sm text-text-muted">{formatDate(review.created_at)}</p>
                   </div>
                 </div>
 
@@ -96,14 +96,14 @@ const ReviewsDisplay = ({ reviews = [], pagination, propertyId, agentId, onRefre
                   <div className="flex gap-2">
                     <button
                       onClick={() => handleEdit(review)}
-                      className="p-2 text-gray-600 hover:text-indigo-600 hover:bg-indigo-50 rounded"
+                      className="p-2 text-text-muted hover:text-primary hover:bg-primary-soft rounded"
                       title="Edit review"
                     >
                       <PencilIcon className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => handleDelete(review.id)}
-                      className="p-2 text-gray-600 hover:text-red-600 hover:bg-red-50 rounded"
+                      className="p-2 text-text-muted hover:text-danger hover:bg-danger-soft rounded"
                       title="Delete review"
                     >
                       <TrashIcon className="w-4 h-4" />
@@ -117,7 +117,7 @@ const ReviewsDisplay = ({ reviews = [], pagination, propertyId, agentId, onRefre
               </div>
 
               {review.review && (
-                <p className="text-gray-700 whitespace-pre-line">{review.review}</p>
+                <p className="text-text whitespace-pre-line">{review.review}</p>
               )}
             </div>
           ))}
@@ -141,13 +141,16 @@ const ReviewsDisplay = ({ reviews = [], pagination, propertyId, agentId, onRefre
                   )}
                   <button
                     onClick={() => {
-                      // Handle pagination - would need to be passed as prop
-                      console.log('Page:', page);
+                      if (onPageChange) {
+                        onPageChange(page);
+                      } else if (onRefresh) {
+                        onRefresh(page);
+                      }
                     }}
                     className={`px-3 py-1 border rounded ${
                       pagination.current_page === page
-                        ? 'bg-indigo-600 text-white'
-                        : 'hover:bg-gray-50'
+                        ? 'bg-primary text-on-primary'
+                        : 'hover:bg-bg'
                     }`}
                   >
                     {page}
